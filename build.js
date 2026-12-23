@@ -11,6 +11,7 @@ const path = require('path');
 const crypto = require('crypto');
 const YAML = require('yaml');
 const { marked } = require('marked');
+const { foldParts, readPicturePage } = require('./lib/pictures.js');
 
 // sharp is optional — OG generation degrades gracefully if unavailable
 let sharp = null;
@@ -77,14 +78,13 @@ function renderTemplate(template, data) {
   // Phase 1b: sections {{#key}}...{{/key}} and {{^key}}...{{/key}}
   result = result.replace(/\{\{#(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (_, key, inner) => data[key] ? inner : '');
   result = result.replace(/\{\{\^(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (_, key, inner) => data[key] ? '' : inner);
-  // Phase 2a: trusted HTML {{{variableName}}} (markup this build generated)
-  result = result.replace(/\{\{\{(\w+)\}\}\}/g, (match, key) => {
-    return data[key] !== undefined ? String(data[key]) : '';
-  });
-  // Phase 2b: text {{variableName}}, escaped. Page titles, deks and descriptions
-  // come from author frontmatter and must never be able to open a tag.
-  result = result.replace(/\{\{(\w+)\}\}/g, (match, key) => {
-    return data[key] !== undefined ? escHtml(data[key]) : '';
+  // Phase 2: {{{variableName}}} is trusted HTML (markup this build generated).
+  // {{variableName}} is text, escaped: page titles, deks and descriptions come from
+  // author frontmatter and must never be able to open a tag. Both in one pass, so
+  // braces inside the text of a page are left as they were written.
+  result = result.replace(/\{\{\{(\w+)\}\}\}|\{\{(\w+)\}\}/g, (match, html, text) => {
+    const value = data[html || text];
+    return value === undefined ? '' : html ? String(value) : escHtml(value);
   });
   return result;
 }
@@ -306,6 +306,9 @@ function inlineDiagram(hash) {
   const idMatch = svg.match(/<svg[^>]*\sid="([^"]+)"/);
   const newId = 'diagram-' + hash;
   if (idMatch) svg = svg.split(idMatch[1]).join(newId);
+  svg = svg.replace(/\sid="node-undefined"/g, ''); // timelines give every box this same empty name
+  // boxes and arrows carry short ids of their own ("L-A-B-0") that repeat from diagram to diagram
+  svg = svg.replace(/(\sid="|url\(#)([\w-]+)/g, (all, before, id) => id.startsWith(newId) ? all : `${before}${newId}-${id}`);
   svg = svg.replace(/<svg([^>]*)>/, (all, attrs) => {
     let a = attrs.replace(/\s(width|height|style)="[^"]*"/g, '') + diagramSize(attrs);
     if (!/\sid="/.test(a)) a += ` id="${newId}"`;
@@ -1016,6 +1019,10 @@ async function build() {
       }
     }
 
+    // A page with a file in pictures/ is told in pictures, with its text folded below
+    const told = readPicturePage(page.outputPath, BASE_PATH);
+    if (told) layoutName = 'pictured';
+
     const layoutPath = path.join(LAYOUTS_DIR, `${layoutName}.html`);
     if (!fs.existsSync(layoutPath)) {
       console.error(`  ERROR: Layout "${layoutName}" not found, skipping ${page.filePath}`);
@@ -1032,8 +1039,10 @@ async function build() {
     contentHtml = convertMdLinks(contentHtml, activePages);
     contentHtml = convertTaskCheckboxes(contentHtml);
     if (layoutName === 'cover') contentHtml = contentHtml.replace('<!-- seven places -->', renderPlaces);
+    if (told) contentHtml = foldParts(contentHtml, told.folds, page.outputPath);
 
     const data = pageData(page, nav, cfg, pagesBySlug, contentHtml, layoutName, common);
+    if (told) Object.assign(data, { pictured: true, lede: told.lede, pictures: told.html });
     const html = renderTemplate(layout, data);
 
     const distPath = computeDistPath(page.outputPath);

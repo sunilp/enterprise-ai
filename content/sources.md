@@ -28,7 +28,7 @@ Large-scale survey-based studies covering thousands of enterprises across indust
 | Source | Study | Sample | Date |
 |---|---|---|---|
 | McKinsey & Company | The State of AI in 2025: Agents, Innovation, and Transformation | 1,993 respondents across 105 countries, fielded 25 June to 29 July 2025 | November 5, 2025 |
-| Boston Consulting Group | Are You Generating Value from AI? The Widening Gap | 1,250 CxOs and senior executives across 68 countries (Build for the Future 2025 Global Study) | September 17, 2025 |
+| Boston Consulting Group | Are You Generating Value from AI? The Widening Gap | 1,250 CxOs and senior executives across 68 countries (Build for the Future 2025 Global Study) | September 2025 |
 | Deloitte AI Institute | State of AI in the Enterprise: The Untapped Edge (8th edition) | 3,235 business and technology leaders across 24 countries, fielded August to September 2025 | January 2026 |
 | Deloitte | AI ROI: The Paradox of Rising Investment and Elusive Returns | 1,854 senior executives across Europe and the Middle East | October 22, 2025 |
 | IBM Institute for Business Value | How Chief AI Officers Deliver AI ROI | More than 600 CAIOs across 22 countries and 21 industries, first quarter 2025, with Oxford Economics and the Dubai Future Foundation | July 2025 |
@@ -71,7 +71,7 @@ The following statistics appear throughout the playbook. Each is cited with its 
 | 95% of enterprise GenAI pilots deliver no measurable P&L impact | MIT NANDA, "The GenAI Divide: State of AI in Business 2025," 2025 |
 | The share of businesses scrapping most of their AI initiatives rose to 42% in 2025, up from 17% in the prior wave | S&P Global Market Intelligence, Voice of the Enterprise: AI & Machine Learning, Use Cases 2025 (1,006 respondents, North America and Europe) |
 | At least 30% of generative AI projects abandoned after proof of concept by the end of 2025 (prediction) | Gartner prediction, press release, July 29, 2024 |
-| Only 5% of companies are generating value from AI at scale, the group BCG calls future-built | BCG, September 17, 2025 (study of more than 1,250 companies) |
+| Only 5% of companies are generating value from AI at scale, the group BCG calls future-built | BCG, September 2025 (study of more than 1,250 companies) |
 | 39% of respondents attribute any enterprise-level EBIT impact to AI, and most of those put it below 5% of EBIT | McKinsey, November 5, 2025 (1,993 respondents, 105 countries) |
 | Only 25% of respondents have moved 40% or more of their AI experiments into production; another 54% expect to reach that level within three to six months | Deloitte, January 2026 |
 | Only 6% of respondents report AI payback in under a year, and most report satisfactory ROI on a typical use case within two to four years, against the seven to twelve months expected of a technology investment | Deloitte, October 22, 2025 |
@@ -140,7 +140,7 @@ The following statistics appear throughout the playbook. Each is cited with its 
 ### Reports and Studies
 
 1. McKinsey & Company. "The State of AI in 2025: Agents, Innovation, and Transformation." November 5, 2025. Survey of 1,993 respondents across 105 countries, fielded 25 June to 29 July 2025.
-2. Boston Consulting Group. "Are You Generating Value from AI? The Widening Gap." September 17, 2025. BCG Build for the Future 2025 Global Study, n = 1,250.
+2. Boston Consulting Group. "Are You Generating Value from AI? The Widening Gap." September 2025. BCG Build for the Future 2025 Global Study, n = 1,250.
 3. Boston Consulting Group. "AI Leaders Outpace Laggards with Double the Revenue Growth and 40% More Cost Savings." Press release, September 30, 2025.
 4. Deloitte AI Institute. "State of AI in the Enterprise: The Untapped Edge." 8th edition, January 2026. Survey of 3,235 business and technology leaders across 24 countries, fielded August to September 2025.
 5. Deloitte. "AI ROI: The Paradox of Rising Investment and Elusive Returns." October 22, 2025. Survey of 1,854 senior executives across Europe and the Middle East.
@@ -203,6 +203,13 @@ The pictures compare the seven disciplines with seven places on the Roman aquedu
 51. Pont du Gard, the official site. [Guide to the works along the aqueduct](https://pontdugard.fr/sites/default/files/2023-05/parcoursbd.pdf), in French. The gates at Uzès that sent the water back to the Alzon during repairs, the order of the works along the route, and lime almost 50 cm thick on each wall near the bridge.
 52. Wikipedia. [Pont du Gard](https://en.wikipedia.org/wiki/Pont_du_Gard). The 35 kilometres below ground, the stones left out to hold the frames, the tunnels near Sernhac, the fall of 7 millimetres in 100 metres between the bridge and St Bonnet, and the workers who crawled along the channel to clean it.
 53. Wikipedia. [Castellum divisorium de Nîmes](https://fr.wikipedia.org/wiki/Castellum_divisorium_de_N%C3%AEmes), in French. The round basin and its ten openings.
+
+### Old Stories on the Pages Told in Pictures
+
+Some pages open with a story from the Roman water supply. Each one is in an ancient text, and these are the translations used. The drawings beside them are imagined.
+
+54. Frontinus. [On the Water Supply of Rome](https://homepages.uc.edu/~martinj/Latin/LacusCurtius%20-%20Frontinus%20on%20the%20Water%20Supply%20of%20Rome.txt), sections 102 and 115. The year he took office, which was AD 97, the secret pipes under the pavements, the businesses they fed, and the small quantity left for public use.
+55. Pliny the Younger. [Letters to Trajan](https://www.attalus.org/pliny/ep10a.html), Book 10, letters 37 and 38. The two unfinished aqueducts of Nicomedia, the pure spring, the request for an engineer, and the emperor's question of who was to blame. Editions differ on the exact sum of the first aqueduct, so the page says more than three million sesterces. The notes there date letter 17 to AD 111 and letter 35 to January 112, so the page says around AD 111.
 
 ## About the Author
 

@@ -113,7 +113,7 @@ It is: "what organizational system do we need to build to convert AI capability 
 2. Gartner. "Gartner Forecasts Worldwide GenAI Spending to Reach $644 Billion in 2025." Press release, March 31, 2025.
 3. McKinsey & Company. "The State of AI in 2025: Agents, Innovation, and Transformation." November 5, 2025. Survey of 1,993 respondents across 105 countries.
 4. S&P Global Market Intelligence. "Voice of the Enterprise: AI & Machine Learning, Use Cases 2025." Survey of 1,006 respondents in North America and Europe, 2025.
-5. Boston Consulting Group. "Are You Generating Value from AI? The Widening Gap." September 17, 2025. Study of more than 1,250 companies.
+5. Boston Consulting Group. "Are You Generating Value from AI? The Widening Gap." September 2025. Study of more than 1,250 companies.
 6. Gartner. "Gartner Predicts 30% of Generative AI Projects Will Be Abandoned After Proof of Concept By End of 2025." Press release, July 29, 2024.
 
 For the complete source list and methodology, see [Sources & Methodology](../sources.md).

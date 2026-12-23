@@ -1,0 +1,195 @@
+/* Pages told in pictures first, with the full text folded underneath */
+
+/* Opening */
+.told-head { padding-top:clamp(26px,3.4vw,54px) }
+.told-head .breadcrumb { color:var(--soft); font-size:17px }
+.told-head h1 { font-size:clamp(40px,5.4vw,78px); line-height:1.04; margin-top:.12em }
+.told-head .lede { max-width:36em; margin-top:16px; font-size:clamp(19px,1.6vw,23px); line-height:1.45 }
+.opening { margin-top:clamp(10px,1.6vw,26px) }
+.opening figure, .idea figure { margin:0 }
+.stage { position:relative }
+.stage img, .idea img, .faults img { width:100%; height:auto }
+.marks li { position:absolute; left:var(--x); top:var(--y); width:var(--w); font-size:clamp(14px,1.18vw,17px); line-height:1.25; font-weight:600; background:#fffffff2; padding:7px 10px }
+.stage .main { position:absolute; left:50%; top:84.4%; transform:translate(-50%,-50%); background:var(--ink); color:#fff; font:400 clamp(17px,1.5vw,22px)/1 Marcellus,"Marcellus Local",Georgia,serif; padding:9px 16px; white-space:nowrap }
+.opening figcaption { color:var(--soft); font-size:17px; line-height:1.5; max-width:46rem; margin-top:4px }
+.opening :is(small,cite) { display:block; font-size:16px; font-style:normal; margin-top:6px }
+
+/* One number */
+.stat { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:24px clamp(32px,5vw,80px); align-items:center; margin-top:clamp(52px,6vw,96px) }
+.stat p { font-size:clamp(19px,1.5vw,22px); line-height:1.45 }
+.stat p b { display:block; font:400 clamp(38px,4.2vw,64px)/1 Marcellus,"Marcellus Local",Georgia,serif; margin-bottom:10px }
+.stat small { display:block; color:var(--soft); font-size:16px; margin-top:8px }
+.dots { display:block; width:100%; height:auto; fill:var(--river) }
+.dots .off { fill:var(--slate) }
+.stat.pair { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; margin-top:clamp(64px,8vw,130px) }
+.stat.pair h2 { grid-column:1/-1; font-size:clamp(31px,3.4vw,52px) }
+.stat.pair div p { margin-top:18px }
+.stat.pair .under-line { grid-column:1/-1 }
+
+/* One idea, one drawing */
+.idea { margin-top:clamp(64px,8vw,130px) }
+.idea.first { margin-top:clamp(30px,3.6vw,56px) }
+.idea>h2, .road h2 { font-size:clamp(31px,3.4vw,52px); margin:0 0 clamp(14px,2vw,30px) }
+.under-line { font-size:clamp(19px,1.5vw,22px); line-height:1.45; max-width:40em; margin-top:clamp(20px,2.4vw,36px) }
+.four { display:grid; grid-template-columns:21fr 32fr 27fr 16fr 4fr; text-align:center }
+.four li { padding:0 10px }
+.four b { font:400 clamp(21px,1.75vw,27px)/1.2 Marcellus,"Marcellus Local",Georgia,serif; display:block }
+.four.five { grid-template-columns:23fr 20fr 21fr 15.5fr 20.5fr; text-align:left; margin-top:14px }
+.four.five li { padding:0 clamp(12px,1.4vw,22px) 0 0 }
+.four span { display:block; font-size:18px; line-height:1.42; margin-top:8px }
+.three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px clamp(20px,2.6vw,44px) }
+.three.two { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.three b { display:block; font:400 clamp(25px,2.2vw,34px)/1.1 Marcellus,"Marcellus Local",Georgia,serif; margin-top:10px }
+.three span { display:block; font-size:18px; line-height:1.45; margin-top:8px; max-width:32ch }
+.three.two span { max-width:46ch }
+.three .best b { color:var(--river) }
+
+/* Steps along a channel */
+.road { background:var(--river); color:#fff; margin-top:clamp(64px,8vw,130px); padding:clamp(44px,5vw,84px) 0 clamp(48px,5.4vw,90px) }
+.road ol { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); position:relative }
+.road ol::before { content:""; position:absolute; left:0; right:calc(50% - 50vw); top:0; height:10px; background:var(--pale) }
+.road li { padding:34px clamp(16px,2vw,34px) 0 0; position:relative }
+.road li::before { content:""; position:absolute; left:0; top:-7px; width:24px; height:24px; border-radius:50%; background:#fff }
+.road b { display:block; font:400 clamp(27px,2.5vw,38px)/1.1 Marcellus,"Marcellus Local",Georgia,serif }
+.road span { display:block; font-size:18px; line-height:1.42; margin-top:8px; max-width:24ch }
+
+/* Places to look: branches off one pipe */
+.pipes { display:flex; flex-direction:column-reverse }
+.pipes svg { width:100%; height:clamp(90px,9vw,130px); overflow:visible }
+.pipes path { fill:none; vector-effect:non-scaling-stroke }
+.pipes .p { stroke:#5d6d6b; stroke-width:30 }
+.pipes .w { stroke:#4fb3a8; stroke-width:18 }
+.pipes .b { stroke:#5d6d6b; stroke-width:9 }
+.pipes ol { margin:0 0 14px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); text-align:center; align-items:end }
+.pipes li { padding:0 8px }
+.pipes b { display:block; font:400 clamp(21px,1.8vw,28px)/1.15 Marcellus,"Marcellus Local",Georgia,serif }
+.pipes li span { display:block; color:var(--soft); font-size:17px; line-height:1.35; margin-top:5px }
+
+/* Many set out, few arrive */
+.arrive { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:0 clamp(14px,2vw,30px); align-items:center }
+.arrive .from { order:1 } .arrive svg { order:2 } .arrive .to { order:3 }
+.arrive b { font:400 clamp(27px,2.8vw,42px)/1.1 Marcellus,"Marcellus Local",Georgia,serif }
+.arrive .to b { color:var(--river) }
+.streams { display:block; width:100%; height:clamp(240px,26vw,380px) }
+.streams path { fill:none; stroke:#b4c8c5; stroke-width:4; vector-effect:non-scaling-stroke; stroke-linecap:round }
+.streams .through { stroke:var(--river); stroke-width:7 }
+
+/* Faults: a drawing, how you notice it, what to do */
+.faults { margin-top:clamp(30px,4vw,64px); display:grid; gap:clamp(48px,5.6vw,92px) }
+.faults li { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:20px clamp(28px,4.6vw,76px); align-items:center }
+.faults h2 { font-size:clamp(28px,2.7vw,42px) }
+.faults h2 a { text-decoration:none }
+.faults h2 a:hover { text-decoration:underline; text-decoration-thickness:1px }
+.faults p { font-size:clamp(19px,1.5vw,22px); line-height:1.42; margin-top:14px; max-width:26em }
+.faults .do b { display:block; font-weight:600; color:var(--river) }
+
+/* Roots that run together */
+.roots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px clamp(32px,6vw,100px) }
+.roots ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; text-align:center; align-items:end }
+.roots li { font-size:clamp(18px,1.5vw,21px); line-height:1.3 }
+.roots svg { display:block; width:100%; height:clamp(70px,8vw,110px); margin:12px 0 }
+.roots path { fill:none; stroke:#4fb3a8; stroke-width:12; vector-effect:non-scaling-stroke }
+.roots p { text-align:center }
+.roots b { font:400 clamp(25px,2.4vw,36px)/1.12 Marcellus,"Marcellus Local",Georgia,serif; color:var(--river) }
+
+/* Questions as gates: a no leaves by the side channel */
+.gates { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.86fr); grid-template-rows:auto 18px auto }
+.gates li { display:grid; grid-row:span 3; grid-template-rows:subgrid }
+.gates b { font:400 clamp(22px,1.95vw,30px)/1.16 Marcellus,"Marcellus Local",Georgia,serif; align-self:end; padding:0 24px 18px 0 }
+.gates li::before { content:""; order:1; height:18px; background:#4fb3a8 }
+.gates .no { order:2; border-left:12px solid #b4c8c5; margin-left:26px; padding:40px 18px 4px 18px; font-size:18px; line-height:1.42 }
+.gates .no i { display:block; font-style:normal; font-weight:600 }
+.gates .yes b { color:var(--river) }
+.gates .yes::before { margin-right:calc(min(620px,50vw - var(--side)) - 50vw) }
+.gates .yes span { order:2; padding-top:20px; font-size:18px; line-height:1.42 }
+
+/* The full text, folded */
+.essay.full { margin-top:clamp(64px,8vw,130px); border-top:1px solid var(--line) }
+.article .full-head { max-width:none }
+.article .full-head h2 { font-size:clamp(31px,3.4vw,52px); margin:0 }
+.article .full-head .page-actions { margin-top:8px }
+.article .part { max-width:900px; border-top:1px solid var(--line) }
+.article .part:last-of-type { border-bottom:1px solid var(--line); margin-bottom:2.4em }
+.part summary { cursor:pointer; list-style:none; padding:18px 44px 18px 0; position:relative }
+.part summary::-webkit-details-marker { display:none }
+.part summary::after { content:""; position:absolute; right:8px; top:30px; width:11px; height:11px; border:solid var(--river); border-width:0 2px 2px 0; transform:rotate(45deg); transition:transform .2s }
+.part[open] summary::after { transform:rotate(-135deg); top:36px }
+.article .part summary h2 { margin:0; font-size:clamp(23px,1.9vw,28px) }
+.part summary:hover h2 { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.16em }
+.part summary span { display:block; color:var(--soft); font-size:17px; line-height:1.4; margin-top:4px }
+.part>div { padding:6px 0 26px }
+.part>div>* { max-width:44rem }
+@media (prefers-reduced-motion:reduce) { .part summary::after { transition:none } }
+
+@media (max-width:1000px) {
+  .stage { counter-reset:n; display:flex; flex-direction:column }
+  .marks { display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; margin:8px 0 14px }
+  .marks li { position:relative; left:auto; top:auto; width:auto; font-size:17px; padding:0 0 0 30px; counter-increment:n }
+  .marks li::before { content:counter(n); position:absolute; left:0; top:0; width:22px; height:22px; border-radius:50%; background:var(--river); color:#fff; font-size:14px; line-height:22px; text-align:center }
+  .stage .main { position:static; transform:none; order:1; align-self:flex-start; margin:8px 0 4px }
+  .marks { order:2 }
+}
+@media (max-width:820px) {
+  .stat, .three, .three.two, .faults li, .roots { grid-template-columns:minmax(0,1fr) }
+  .stat.pair { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 24px }
+  .stat.pair b { font-size:clamp(25px,8vw,44px); white-space:nowrap }
+  .four { grid-template-columns:1fr 1fr; gap:18px 24px; text-align:left; margin-top:14px }
+  .four li { padding:0 }
+  .four.five { grid-template-columns:minmax(0,1fr); gap:20px }
+  .four.five li { padding:0 }
+  .road ol { grid-auto-flow:row }
+  .road ol::before { left:7px; right:auto; top:0; bottom:0; width:10px; height:auto }
+  .road li { padding:0 0 30px 44px }
+  .road li:last-child { padding-bottom:0 }
+  .road li::before { left:0; top:6px }
+  .pipes { flex-direction:row }
+  .pipes svg { display:none }
+  .pipes ol { grid-template-columns:minmax(0,1fr); text-align:left; margin:0; border-left:14px solid #4fb3a8; width:100% }
+  .pipes li { padding:12px 0 12px 40px; position:relative }
+  .pipes li::before { content:""; position:absolute; left:0; top:24px; width:28px; height:6px; background:#5d6d6b }
+  .arrive { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end }
+  .arrive b { font-size:clamp(20px,6vw,34px) }
+  .arrive .to { text-align:right }
+  .arrive svg { order:3; grid-column:1/-1; margin-top:14px } .arrive .to { order:2 }
+  .gates { grid-template-columns:minmax(0,1fr); grid-template-rows:none; border-left:18px solid #4fb3a8 }
+  .gates li { display:block; padding:0 0 30px 24px }
+  .gates li::before { display:none }
+  .gates b { display:block; padding:0 0 8px }
+  .gates .no { margin:0 0 0 -24px; padding:0 0 0 58px; border:0; position:relative }
+  .gates .no::before { content:""; position:absolute; left:0; top:8px; width:42px; height:10px; background:#b4c8c5 }
+  .gates .yes { padding-bottom:6px }
+  .gates .yes span { padding:0 }
+}
+.four b, .five b { text-wrap:balance }
+
+@media print {
+  .pipes, .road ol { break-inside:avoid }
+  .open-all { display:none }
+  .part::details-content { content-visibility:visible; block-size:auto } /* opened for print even without scripts */
+  .told-head { padding:0 }
+  .opening, .stat, .idea, .faults, .road { margin-top:14pt }
+  .road { background:none; color:#000; padding:0 }
+  .road ol::before { background:#888; right:0 }
+  .road li::before { border:1pt solid #000 }
+  .stage, .faults li, .three li, .stat, .roots, .gates, .arrive { break-inside:avoid }
+  .faults { display:block }
+  .faults li { grid-template-columns:60mm 1fr; margin-bottom:8mm }
+  .idea>h2, .road h2, .stat.pair h2 { font-size:17pt; margin-bottom:6pt }
+  .stat { grid-template-columns:1fr 1fr; gap:6mm }
+  .stat p, .under-line { font-size:11pt; margin-top:4pt }
+  .stat p b { font-size:22pt; margin-bottom:4pt }
+  .three { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6mm }
+  .three.two { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .three b, .four b, .gates b { font-size:13pt; margin-top:4pt }
+  .three span, .four span, .road span, .gates .no, .gates .yes span { font-size:10pt; margin-top:3pt }
+  .four, .four.five { grid-template-columns:repeat(auto-fit,minmax(28mm,1fr)); gap:5mm }
+  .road b { font-size:14pt }
+  .road li { padding-bottom:8pt }
+  .gates li { padding-bottom:8pt }
+  .streams { height:45mm }
+  .faults h2 { font-size:15pt }
+  .faults p { font-size:11pt; margin-top:5pt }
+  .essay.full { margin-top:18pt; padding-top:12pt }
+  .part summary { padding:10pt 0 4pt; break-after:avoid }
+  .part summary::after, .part summary span { display:none }
+}
