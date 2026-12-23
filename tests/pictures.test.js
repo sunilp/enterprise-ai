@@ -199,10 +199,43 @@ test('a number in a chart or a list stands beside its own name in the text', () 
     const limits = t => ranges(t).toLowerCase().replace(/\b(above|over|more than)\b/g, '>').replace(/\b(below|under|fewer than|less than)\b/g, '<');
     const say = limits(html.replace(/<(figcaption|cite|small)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' '));
     for (const [limit] of say.matchAll(/(?:[<>]|grew by) \d[\d.]*%?/g)) assert.ok(new RegExp(`${limit.replace('.', '\\.')}(?![\\d%]|\\.\\d)`).test(limits(md)), `${at}: the text does not say "${limit}"`);
-    for (const [, name, say] of html.matchAll(/<li><b>([^<]+)<\/b><span>([^<]*\d[^<]*)<\/span>/g)) {
+    for (const [, name, say] of (at === MILES ? html.replace(/<ol class="miles">[\s\S]*?<\/ol>/, '') : html).matchAll(/<li><b>([^<]+)<\/b><span>([^<]*\d[^<]*)<\/span>/g)) {
       const values = ranges(say).match(/\d+(?:-\d+)?%?/g);
       assert.ok(together(name, values, md), `${at}: the text does not say ${values} for "${name}"`);
     }
+  }
+});
+
+const MILES = 'governance/regulatory-readiness';
+test('a milestone stands at the date the timeline gives it', () => {
+  const at = MILES, md = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8'), when = {};
+  let date = '';
+  for (const l of md.match(/```mermaid\ntimeline([\s\S]*?)```/)[1].split('\n')) { const m = l.match(/^\s*(?:([A-Z][a-z]{2} 20\d\d) )?: (.+)$/); if (m) { date = m[1] || date; when[date] = `${when[date] || ''} ${m[2]}`.toLowerCase(); } }
+  const stones = readPicturePage(at).html.match(/<ol class="miles">([\s\S]*?)<\/ol>/)[1].match(/<li\b[\s\S]*?<\/li>/g).map(li => li.match(/^<li><b>([^<]+)<\/b><span>([^<]+)<\/span><\/li>$/) || assert.fail(`a stone without a date or a text: ${li}`));
+  // what the stone says, and the words of the timeline it stands for
+  const SAYS = { 'Feb 2025': [/^prohibited practices$/, 'prohibited ai practices'], 'Aug 2025': [/^duties for providers of general-purpose models$/, 'gpai provider obligations'], 'Aug 2026': [/^transparency duties under article 50$/, 'article 50 transparency'], 'Dec 2026': [/^one more prohibition$/, 'new prohibition on ai'], 'Dec 2027': [/^high-risk systems, such as in hiring and credit$/, 'annex iii'], 'Aug 2028': [/^high-risk ai in regulated products$/, 'annex i regulated products'] };
+  assert.deepEqual(stones.map(s => s[1]), Object.keys(SAYS), 'every date once, in the order of time');
+  for (const [, d, say] of stones) assert.ok(SAYS[d][0].test(digits(say).toLowerCase()) && (when[d] || '').includes(SAYS[d][1]), `${d}: the timeline says "${when[d]}", not "${say}"`);
+});
+
+test('each layer of the governance architecture leads a leader to one file and the team to one step', () => {
+  const { html } = readPicturePage('governance/architecture'), names = part => [...part.matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]);
+  const build = html.match(/<section class="in idea build">[\s\S]*?<\/section>/)?.[0] || assert.fail('no section "build"');
+  assert.deepEqual(names(build), names(html.match(/<section class="in opening">[\s\S]*?<\/section>/)[0]), 'the same three layers in the same order');
+  for (const li of build.match(/<li\b[\s\S]*?<\/li>/g)) {
+    const L = 'https://agenticlab.sunilprakash.com/governance/', F = 'https://github.com/sunilp/ai-governance-framework/';
+    assert.deepEqual([...li.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2]]), {
+      Policy: [[`${F}blob/main/templates/ai-policy.md`, 'AI policy template'], [`${L}02-mandate-and-one-page-policy/`, 'For your team: step 2']],
+      Process: [[`${F}blob/main/framework/operating-model/roles-responsibilities.md#approvals-by-tier`, 'Who approves what'], [`${L}09-gates-between-idea-and-production/`, 'For your team: step 9']],
+      Technical: [[`${F}blob/main/templates/board-ai-risk-report.md`, 'Quarterly report for the board'], [`${L}10-evidence-that-blocks-releases/`, 'For your team: step 10']],
+    }[names(li)[0]]);
+  }
+});
+
+test('a link that leaves the site from the pictures is in the text too', () => {
+  for (const at of told()) {
+    const md = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8');
+    for (const [, to] of readPicturePage(at).html.matchAll(/href="(https?:[^"]+)"/g)) assert.ok(md.includes(`](${to})`) && page(at).split('<details class="part">').filter((p, i) => i === 0 || p.split('</details>')[0].includes(`href="${to}"`)).length > 1 && page(at).split('<details class="part">')[0].includes(`href="${to}"`), `${at}: ${to}`); // above and inside the full text, unchanged
   }
 });
 
@@ -230,10 +263,18 @@ test('every number and every old story on show has its source', () => {
     const named = (line, who) => line.includes(who) || (who === 'BCG' && line.includes('Boston Consulting Group'));
     for (const [part] of html.matchAll(/<section[\s\S]*?<\/section>/g)) {
       const plainPart = part.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/&amp;/g, '&'), seen = plainPart.replace(/<[^>]+>/g, ' ');
-      const figures = [...plainPart.matchAll(/<b>(\d+) in 100<\/b>/g)].map(m => `${m[1]}%`).concat(seen.match(/\$[\d.]+ (?:trillion|billion)|\b\d+%/g) || []);
+      const figures = [...seen.matchAll(/\b(\d+) in 100\b/g)].map(m => `${m[1]}%`).concat(seen.match(/\$[\d.]+ (?:trillion|billion)|\b\d+(?:\.\d+)?%/g) || []);
       const credit = plainPart.match(/<small>([^<]*)<\/small>/)?.[1];
       if (figures.length) assert.ok(credit, `${at}: ${figures} without a source`);
       if (!credit || /^This playbook's /.test(credit)) continue; // its own numbers only have to be in the text, see below
+      const law = credit.match(/^Regulation \(EU\) \d+\/\d+/)?.[0];
+      if (law) {
+        assert.ok(new RegExp(`${law.replace(/[()]/g, '\\$&')}(?!\\d)`).test(list), `${at}: ${law} is not in the source list of the page`);
+        // one paragraph on the law gives the whole penalty, the sum with its unit
+        const sums = (seen.match(/€[\d.,]*\d(?: (?:thousand|million|billion))?/g) || []).concat(figures);
+        assert.ok(sums.length && body.split(/\n\n/).some(p => /penalt/i.test(p) && !/```/.test(p) && sums.every(s => new RegExp(`(?<![\\d.])${s.replace('.', '\\.')}(?![\\d%]|[.,]\\d| (?:thousand|million|billion))`).test(p))), `${at}: no paragraph on penalties says ${sums}`);
+        continue;
+      }
       const [, who, year, count] = credit.match(/^(?:[^:]+: )?([A-Z][\w& ]+), (20\d\d)(?:, (?:survey|study) of (?:more than )?([\d,]+) .+)?$/) || assert.fail(`${at}: "${credit}" does not say who and when`);
       assert.ok(list.split('\n').some(l => named(l, who) && l.includes(year) && (!count || (figure(count, l) && [l, ...all.filter(x => named(x, who) && figure(count, x))].some(x => credit.split(count)[1].split(/\W+/).filter(w => w.length > 4).every(w => x.toLowerCase().includes(w.toLowerCase())))))), `${at}: "${credit}" is not in the source list of the page`);
       for (const f of figures) assert.ok(claims.some(c => c.by === `${who}, ${year}` && figure(f, c.said)), `${at}: the text does not give ${f} to ${who}, ${year}`);
@@ -245,10 +286,14 @@ test('every number and every old story on show has its source', () => {
     // an old story names the passage, and the sources page lists that passage
     for (const [, , story] of html.replace(/<li\b[\s\S]*?<\/li>/g, ' ').matchAll(/<(figcaption|p)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
       if (!/\bAD \d|\b(Frontinus|Pliny|Vitruvius|Rome|Romans?|Nicomedia)\b/.test(story)) continue;
-      const [, author, work, book, kind, n] = story.match(/<cite>(\w+), ([^,<]+), (?:book (\d+), )?(section|letter|chapter) (\d+)<\/cite>/) || assert.fail(`${at}: an old story without its passage: ${story.slice(0, 80)}`);
-      assert.ok(books.some(l => l.includes(author) && l.includes(work) && (!book || new RegExp(`Book ${book}\\b`).test(l)) && new RegExp(`${kind}s? [^.]*\\b${n}\\b`).test(l)), `${at}: ${author}, ${kind} ${n} is not on the sources page`);
+      const [, author, work, book, kind, n] = story.match(/<cite>(\w+), ([^,<]+), (?:book (\d+), )?(section|letter|chapter)s? (\d+(?:(?:, | and )\d+)*)<\/cite>/) || assert.fail(`${at}: an old story without its passage: ${story.slice(0, 80)}`);
+      assert.equal(new Set(n.match(/\d+/g)).size, n.match(/\d+/g).length, `${at}: a passage is named twice: ${n}`);
+      for (const x of n.match(/\d+/g)) assert.ok(books.some(l => l.includes(author) && l.includes(work) && (!book || new RegExp(`Book ${book}\\b`).test(l)) && new RegExp(`${kind}s? [^.]*\\b${x}\\b`).test(l)), `${at}: ${author}, ${kind} ${x} is not on the sources page`);
       const told = digits(books.find(l => l.includes(author) && l.includes(work)));
-      for (const [old] of digits(story.replace(/<cite>[\s\S]*/, '')).matchAll(/\d[\d,]*/g)) assert.ok(figure(old, told), `${at}: the sources page does not say ${old} for ${author}`);
+      for (const [, old, what] of digits(story.replace(/<cite>[\s\S]*/, '')).matchAll(/(\d[\d,]*)(?: ([a-z]+))?/g)) {
+        assert.ok(figure(old, told), `${at}: the sources page does not say ${old} for ${author}`);
+        if (/^(feet|miles|years|sesterces|pipe|days)$/.test(what)) assert.ok(new RegExp(`(?<!\\d)${old} (?:(?!hundred|thousand|million|billion)\\w+ )?${what}`).test(told), `${at}: the sources page does not say ${old} ${what} for ${author}`);
+      }
     }
   }
 });

@@ -496,8 +496,8 @@ function safeJson(value) {
 // ─── Markdown Link Converter ──────────────────────────────────────────────
 
 function convertMdLinks(html, pages) {
-  // Convert href="...something.md" (with an optional #fragment) to a site path
-  return html.replace(/href="([^"#]*\.md)(#[^"]*)?"/g, function(match, mdLink, fragment) {
+  // Convert href="...something.md" (with an optional #fragment) to a site path. A link to another site stays as it is.
+  return html.replace(/href="(?!https?:|\/\/)([^"#]*\.md)(#[^"]*)?"/gi, function(match, mdLink, fragment) {
     var frag = fragment || '';
     // Strip ../ prefixes and normalize
     var cleaned = mdLink.replace(/^(\.\.\/)+/, '');

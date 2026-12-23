@@ -1,0 +1,24 @@
+---
+lede: A chatbot gives advice. An agent acts. Decide what it may do alone, and build the limits into the system, not just into its instructions.
+folds:
+  introduction: How far governance is behind, in numbers.
+  why-agents-are-categorically-different: Why the rules you have for chatbots don't carry over.
+  the-agent-governance-framework: The six controls in detail, with a table of actions and what each one needs.
+  authorization-and-escalation-flow: One action, followed from the request to the log.
+  governance-maturity-levels: Five levels, and the priority at each.
+  getting-started: The five things every agent needs before production.
+  sources: Where the numbers come from.
+---
+<section class="in opening"><figure>[[pic agent-acts | A gatekeeper has just pulled up a sluice gate. Water already rushes down the street between the stalls. An official hurries up with a raised hand, too late. | first]]</figure>
+<p class="under-line">Bad advice is caught when a person decides. A bad action is already out in the world before anyone looks at it.</p></section>
+
+<section class="in stat pair"><h2>Many expect agents, few govern them well</h2><div>[[dots 21]]<p><b>21 in 100</b> say their company has a mature governance model for agents</p></div><div>[[dots 74]]<p><b>74 in 100</b> expect their company to use agents at least moderately by 2027</p></div><small>Deloitte, 2026, survey of 3,235 leaders</small></section>
+
+<section class="in idea"><h2>Six controls</h2><figure><div class="stage">[[pic agent-six | A gatekeeper with two small keys. Beside him in a row: a bell with a rope, a writing tablet on a stand, a sluice gate with one long lever, a high wall without a door, and a basin with measuring notches and one small outlet.]]
+<ol class="pins" aria-hidden="true"><li style="--x:8.7%;--y:3%"></li><li style="--x:20.6%;--y:3%"></li><li style="--x:30%;--y:20%"></li><li style="--x:46.5%;--y:3%"></li><li style="--x:69%;--y:3%"></li><li style="--x:90.5%;--y:20%"></li></ol></div></figure>
+<ol class="named"><li><b>Authorization</b><span>Only the keys it needs</span></li><li><b>Escalation</b><span>A bell to call a person</span></li><li><b>Audit trail</b><span>Every move written down, and why</span></li><li><b>Incident response</b><span>One lever that stops it at once</span></li><li><b>Trust boundaries</b><span>A wall, not a request</span></li><li><b>Cost controls</b><span>So much, and no more</span></li></ol></section>
+
+<section class="in idea"><h2>Alone, ask first, or never</h2><ul class="three"><li>[[pic agent-may | A gatekeeper with one small key fills a jar at a street fountain, alone and at ease.]]<b>May do alone</b><span>Read files, call approved services, write drafts.</span></li><li>[[pic agent-ask | A gatekeeper beside a big shut gate holds out a tablet to a seated official and waits.]]<b>Must ask first</b><span>Write to a customer, change live data, spend above a limit.</span></li><li>[[pic agent-never | A board full of keys hangs behind a locked grille. The gatekeeper outside has one small key.]]<b>May never do</b><span>Leave its own area, raise its own rights, switch off its own monitoring.</span></li></ul>
+<p class="under-line">Rome kept a rule of the second kind. Even on the days of the games, the Circus Maximus could not be watered without permission. <cite>Frontinus, On the Water Supply of Rome, section 97</cite></p></section>
+
+<section class="in ask"><p>Can you stop this agent right now?</p><ul><li><b>Yes</b>One switch, no new code, and you test it regularly.</li><li><b>No</b>Then it should not be in production.</li></ul></section>
