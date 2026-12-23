@@ -70,7 +70,7 @@
 /* Piers that should carry the channel */
 .piers { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:0 clamp(20px,5vw,90px); border-top:16px solid #4fb3a8; padding:0 clamp(10px,3vw,48px) }
 .piers li { display:grid; grid-template-rows:clamp(210px,24vw,330px) auto; text-align:center; position:relative }
-.piers i { grid-area:1/1; align-self:end; height:calc(var(--h)*1%); background:#d9cfb8; border-top:6px solid #b7a985 }
+.piers i { grid-area:1/1; align-self:end; height:calc(var(--h)*1%); background:linear-gradient(#b7a985 6px,#d9cfb8 6px) }
 .piers b { grid-area:1/1; align-self:end; margin-bottom:calc(var(--h)*clamp(210px,24vw,330px)/100 + 10px); font:400 clamp(27px,3vw,46px)/1 Marcellus,"Marcellus Local",Georgia,serif }
 .piers span { padding-top:12px; font-size:clamp(17px,1.4vw,20px); line-height:1.3 }
 

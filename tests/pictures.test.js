@@ -61,7 +61,7 @@ test('bars, piers and scales are drawn to the numbers written on them, and stay 
   assert.match(piers, /<ol class="piers"><li style="--h:42"><b>42%<\/b><i><\/i><span>Strategy<\/span><\/li><li style="--h:20">/);
   const scale = draw('[[score | 4-8 = Not ready: Fix the foundations | 9-11 = Ready: Run a portfolio ]]');
   assert.match(scale, /<ol class="score" style="grid-template-columns:5fr 3fr"><li><b>4 to 8<\/b><strong>Not ready<\/strong><span>Fix the foundations<\/span><\/li>/);
-  for (const bad of ['[[score | 4-8 = Low: Wait | 8-20 = High: Go ]]', '[[score | 4-8 = Low: Wait | 10-20 = High: Go ]]', '[[bars months | AI = 24-48 (2 to 5 years) ]]', '[[bars % | Data ]]', '[[bars % 10 | Data = 20 ]]', '[[bars % ]]', '[[piers | Strategy = 142 ]]', '[[score | Ready = 18 ]]', '[[score | 8-4 = x: y ]]']) assert.throws(() => draw(bad), undefined, bad);
+  for (const bad of ['[[piers Strategy = 42 | Data = 40 ]]', '[[score 4-8 = Low: Wait | 9-20 = High: Go ]]', '[[bars % | Data = 20 Risk = 5 ]]', '[[bars % 15% | IT = 13 ]]', '[[bars % | A = 0 ]]', '[[constructor <em>oops]]', '[[score | 4-8 = Low: Wait | 8-20 = High: Go ]]', '[[score | 4-8 = Low: Wait | 10-20 = High: Go ]]', '[[bars months | AI = 24-48 (2 to 5 years) ]]', '[[bars % | Data ]]', '[[bars % 10 | Data = 20 ]]', '[[bars % ]]', '[[piers | Strategy = 142 ]]', '[[score | Ready = 18 ]]', '[[score | 8-4 = x: y ]]']) assert.throws(() => draw(bad), undefined, bad);
 });
 
 test('every page told in pictures belongs to a real page, and says it in few words', () => {
@@ -171,7 +171,7 @@ test('the reader of sources knows who said what', () => {
 // Names that are said in plainer words in the pictures than in the text
 const SAME = { 'What it earns or saves': 'Revenue or cost impact', 'How often the decision is made': 'Decision frequency', 'Whether the data is there': 'Data availability', 'How steady the process is': 'Process maturity', 'How soon it pays': 'Time to value', 'How low the risk is': 'Risk level (inverse)',
   'The AI project you planned': 'AI project', 'The data repair it turns into': 'data remediation', 'What leaders expect from other technology': 'expect from a standard technology investment', 'Core functions': '**Total core**', 'Support functions': '**Total support**', 'What most report for a typical AI use case': 'typical AI use case' };
-const ranges = t => digits(t).replace(/(\d)(?:-to-| to |-)(\d)/g, '$1-$2');
+const ranges = t => digits(t).replace(/(\d)(?:-to-| to |-)(\d)/g, '$1-$2').replace(/(\d)-(month|week|year)/g, '$1 $2');
 // a row of a table, a box of a diagram, a line like "**Duration:** 2-4 weeks" with the heading above it, or the part of a sentence between two commas
 const pieces = text => { let head = ''; return ranges(text).split('\n').flatMap(l => {
   if (l.startsWith('#')) head = l;
@@ -180,24 +180,25 @@ const pieces = text => { let head = ''; return ranges(text).split('\n').flatMap(
   if (l.includes('["')) return [...l.matchAll(/\["([^"]*)"\]/g)].map(m => m[1].replace(/\\n/g, ' '));
   return l.split(/[,:;()]|\. /);
 }); };
-const together = (name, values, text) => pieces(text).some(x => new RegExp(`(^|\\W)${(SAME[name] || name).replace(/[()+*]/g, '\\$&')}(?!\\w)`, name.length < 3 ? '' : 'i').test(x) && values.every(v => figure(v, x)));
+const together = (name, values, text) => pieces(text).some(x => new RegExp(`(^|(?<!\\bnot)\\W)${(SAME[name] || name).replace(/[()+*]/g, '\\$&')}(?!\\w)`, name.length < 3 ? '' : 'i').test(x) && values.every(v => figure(v, x)));
 
 test('a number in a chart or a list stands beside its own name in the text', () => {
   const text = '42% on strategy, 40% on data (Deloitte, 2026).\n| HR | Support | 3% |\nA["Pilot\\n8-16 weeks"] --> B["Scale\\n2-4 weeks"]\na six-to-twelve-month data remediation';
   assert.ok(together('Data', ['40%'], text) && together('HR', ['3%'], text) && together('Pilot', ['8-16'], text) && together('Discovery', ['3-5'], `${text}\n### Stage 1: Discovery\n\n**Duration:** 3-5 weeks`) && together('The data repair it turns into', ['6-12'], text));
+  assert.ok(!together('Ready', ['4-8'], '| 4-8 | Not Ready |') && together('Not ready', ['4-8'], '| 4-8 | Not Ready |'));
   assert.ok(!together('Data', ['42%'], text) && !together('HR', ['40%'], text) && !together('Pilot', ['2-4'], text));
   for (const at of told()) {
     const { html, source } = readPicturePage(at), md = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8').replace(/^---[\s\S]*?\n---\n/, '');
     for (const [, kind, unit, list] of source.matchAll(/\[\[(bars|piers|score)([^|\]]*)\|([^\]]+)\]\]/g)) for (const line of list.split('|')) {
-      const [left, right] = line.split(' = ').map(x => x.trim()), [name, value] = kind === 'score' ? [right.split(':')[0], left] : [left, unit.includes('months') ? right : `${right}%`], years = value.match(/^(\d+)-(\d+)$/);
+      const [left, right] = line.split(' = ').map(x => x.trim()), [name, value] = kind === 'score' ? [right.split(':')[0], left] : [left, unit.includes('months') ? `${right} month` : `${right}%`], years = value.match(/^(\d+)-(\d+) month$/);
       const shown = kind === 'bars' && years && years[1] >= 24 ? [`${years[1] / 12}-${years[2] / 12} years`] : [value];
       assert.ok(together(name, shown, md), `${at}: the text does not say ${shown} for "${name}"`);
     }
     for (const [, name, value] of html.matchAll(/<h3>([^<,]+), (\d+%)<\/h3>/g)) assert.ok(together(name, [value], md), `${at}: the text does not say ${value} for "${name}"`);
-    for (const [part] of source.matchAll(/<section[\s\S]*?<\/section>/g)) assert.ok(new Set([...part.matchAll(/\[\[bars ([^|]+)\|/g)].map(m => m[1].trim())).size <= 1, `${at}: bars side by side need one scale`);
+    for (const [part] of source.matchAll(/<section[\s\S]*?<\/section>/g)) assert.ok(new Set([...part.matchAll(/\[\[bars (\S+) ?([\d.]*)\s*\|([^\]]*)/g)].map(m => +m[2] || Math.max(...m[3].match(/= [\d.-]+/g).map(v => +v.slice(2).split('-').pop())))).size <= 1, `${at}: bars side by side need one scale`);
     const limits = t => ranges(t).toLowerCase().replace(/\b(above|over|more than)\b/g, '>').replace(/\b(below|under|fewer than|less than)\b/g, '<');
     const say = limits(html.replace(/<(figcaption|cite|small)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' '));
-    for (const [limit] of say.matchAll(/(?:[<>]|grew by) \d[\d.]*%?/g)) assert.ok(limits(md).includes(limit), `${at}: the text does not say "${limit}"`);
+    for (const [limit] of say.matchAll(/(?:[<>]|grew by) \d[\d.]*%?/g)) assert.ok(new RegExp(`${limit.replace('.', '\\.')}(?![\\d%]|\\.\\d)`).test(limits(md)), `${at}: the text does not say "${limit}"`);
     for (const [, name, say] of html.matchAll(/<li><b>([^<]+)<\/b><span>([^<]*\d[^<]*)<\/span>/g)) {
       const values = ranges(say).match(/\d+(?:-\d+)?%?/g);
       assert.ok(together(name, values, md), `${at}: the text does not say ${values} for "${name}"`);
