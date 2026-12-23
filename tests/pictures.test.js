@@ -39,15 +39,29 @@ test('a picture without a description or without a file stops the build', () => 
 });
 
 test('dots and streams draw exactly the number they are given', () => {
-  const dots = expandPictures('[[dots 39 | 39 of 100 dots filled]]', { dir: '', url: '' });
+  const dots = expandPictures('[[dots 39]]', { dir: '', url: '' });
   assert.equal((dots.match(/<circle/g) || []).length, 100);
   assert.equal((dots.match(/class="off"/g) || []).length, 61);
-  assert.ok(dots.includes('aria-label="39 of 100 dots filled"'));
+  assert.ok(dots.includes('aria-label="100 dots, 39 of them filled"'));
   const streams = expandPictures('[[streams 40 3 | 3 of 40 lines arrive]]', { dir: '', url: '' });
   assert.equal((streams.match(/<path class="s/g) || []).length, 40);
   assert.equal((streams.match(/<path class="s through"/g) || []).length, 3);
   for (const [all, through] of [[1, 1], [3, 3], [43, 3], [7, 5]]) assert.equal((expandPictures(`[[streams ${all} ${through} | x]]`, { dir: '', url: '' }).match(/through/g) || []).length, through, `${through} of ${all}`);
-  for (const bad of ['[[dots 101 | x]]', '[[dots 5 | ]]', '[[streams 3 40 | x]]']) assert.throws(() => expandPictures(bad, { dir: '', url: '' }), undefined, bad);
+  for (const bad of ['[[dots 101]]', '[[dots ]]', '[[streams 40 3 | ]]', '[[streams 3 40 | x]]']) assert.throws(() => expandPictures(bad, { dir: '', url: '' }), undefined, bad);
+});
+
+test('bars, piers and scales are drawn to the numbers written on them, and stay real text', () => {
+  const draw = x => expandPictures(x, { dir: '', url: '' });
+  const bars = draw('[[bars months | The project you planned = 3 | The repair it became = 6-12 ]]');
+  assert.match(bars, /<ul class="bars"><li><span>The project you planned<\/span><i style="--from:25;--to:25"><\/i><b>3 months<\/b><\/li>/);
+  assert.match(bars, /<i style="--from:50;--to:100"><\/i><b>6 to 12 months<\/b>/);
+  assert.match(draw('[[bars % 50 | Data = 20 ]]'), /--to:40"><\/i><b>20%<\/b>/, 'a scale can be given, so that two lists compare');
+  assert.match(draw('[[bars months | Normal = 7-12 | AI = 24-48 ]]'), /--from:50;--to:100"><\/i><b>2 to 4 years<\/b>/);
+  const piers = draw('[[piers | Strategy = 42 | Talent = 20 ]]');
+  assert.match(piers, /<ol class="piers"><li style="--h:42"><b>42%<\/b><i><\/i><span>Strategy<\/span><\/li><li style="--h:20">/);
+  const scale = draw('[[score | 4-8 = Not ready: Fix the foundations | 9-11 = Ready: Run a portfolio ]]');
+  assert.match(scale, /<ol class="score" style="grid-template-columns:5fr 3fr"><li><b>4 to 8<\/b><strong>Not ready<\/strong><span>Fix the foundations<\/span><\/li>/);
+  for (const bad of ['[[score | 4-8 = Low: Wait | 8-20 = High: Go ]]', '[[score | 4-8 = Low: Wait | 10-20 = High: Go ]]', '[[bars months | AI = 24-48 (2 to 5 years) ]]', '[[bars % | Data ]]', '[[bars % 10 | Data = 20 ]]', '[[bars % ]]', '[[piers | Strategy = 142 ]]', '[[score | Ready = 18 ]]', '[[score | 8-4 = x: y ]]']) assert.throws(() => draw(bad), undefined, bad);
 });
 
 test('every page told in pictures belongs to a real page, and says it in few words', () => {
@@ -67,7 +81,7 @@ test('the whole text of the page is still on it', () => {
     let n = 0;
     for (const line of md.split('\n')) {
       if (/^\s*(:::|---|\|[-:| ]+\|\s*$)/.test(line) || !line.trim()) continue;
-      for (const piece of line.replace(/^\s*(#+|[-*]|\d+\.)\s+/, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*|__|`/g, '').replace(/(^|\W)\*([^*]+)\*/g, '$1$2').split('|')) {
+      for (const piece of line.replace(/^\s*(#+|[-*]|\d+\.)\s+(\[[ x]\]\s+)?/, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*|__|`/g, '').replace(/(^|\W)\*([^*]+)\*/g, '$1$2').split('|')) {
         const t = piece.replace(/\s+/g, ' ').trim(); if (!t) continue; n++;
         assert.ok(seen.includes(tight(t)), `${at} lost: ${t.slice(0, 90)}`);
       }
@@ -100,44 +114,124 @@ test('pictures are light, each used, and carry their true size', () => {
   }
 });
 
+// "Fifty-seven percent" -> 57%, "six-to-twelve-month" -> 6-to-12-month
+const digits = t => {
+  const ones = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'], tens = ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  return t.replace(new RegExp(`\\b(${tens.join('|')})(?:-(${ones.slice(0, 9).join('|')}))?\\b`, 'gi'), (_, a, b) => (tens.indexOf(a.toLowerCase()) + 2) * 10 + (b ? ones.indexOf(b.toLowerCase()) + 1 : 0))
+    .replace(new RegExp(`\\b(${ones.slice(1).join('|')})\\b`, 'gi'), w => ones.indexOf(w.toLowerCase()) + 1).replace(/(\d) percent\b/g, '$1%');
+};
+
+// What the text of a page says, and who it gives as the source: the sentence that ends with "(McKinsey, 2025)" and
+// the ones just before it, back to the last source or to a sentence about somebody else; a sentence like "BCG's 2025
+// study puts 70%"; and the rows of a table with "Source: BCG, ..., 2025" under it.
+function claimsOf(text) {
+  const CREDIT = /\(([A-Z][^(),]+), (?:[A-Z][a-z]+ )?(20\d\d)\)/, claims = [];
+  const whos = [...new Set([...text.matchAll(new RegExp(CREDIT, 'g'))].map(m => m[1]))];
+  let table = '';
+  for (const paragraph of text.split('\n')) {
+    if (paragraph.startsWith('|')) { table += ` ${paragraph}`; continue; }
+    const under = paragraph.match(/^Source: ([A-Z]\w+), .*?\b(20\d\d)\b/);
+    if (under && table) claims.push({ said: table, by: `${under[1]}, ${under[2]}` });
+    if (paragraph.trim()) table = '';
+    let said = '';
+    for (const sentence of paragraph.split(/(?<=[.)]) (?=[A-Z0-9])/)) {
+      const credit = sentence.match(CREDIT), named = whos.filter(w => sentence.includes(w));
+      if (named.some(w => w !== credit?.[1])) said = '';
+      said += ` ${sentence}`;
+      if (credit) { claims.push({ said, by: `${credit[1]}, ${credit[2]}` }); said = ''; continue; }
+      for (const w of named) for (const [year] of sentence.matchAll(/\b20\d\d\b/g)) claims.push({ said: sentence, by: `${w}, ${year}` });
+      if (named.length) said = '';
+    }
+  }
+  return claims;
+}
+const figure = (f, text) => new RegExp(`(^|[^\\d.])${f.replace(/[$.]/g, '\\$&')}(?!\\d|\\.\\d)`).test(text);
+
+test('dots take whole numbers only and describe themselves', () => {
+  const draw = x => expandPictures(x, { dir: '', url: '' });
+  assert.match(draw('[[dots 57]]'), /aria-label="100 dots, 57 of them filled"/);
+  assert.throws(() => draw('[[dots 57.5]]'));
+  assert.throws(() => draw('[[piers | Strategy = 0 ]]'), undefined, 'a pier of nothing would still show its edge');
+});
+
+test('the picture pages do not borrow a style name from the rest of the site by accident', () => {
+  const styled = new Set([...fs.readFileSync(path.join(ROOT, 'css', 'site.css'), 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.([a-z][a-z-]*)(?=[ ,.:{>)[])/g)].map(m => m[1]));
+  for (const at of told()) for (const [, names] of readPicturePage(at).html.matchAll(/class="([^"]+)"/g))
+    // "in" is the page width, on purpose; "two" is only styled together with another name in site.css
+    for (const n of names.split(' ')) assert.ok(!styled.has(n) || ['in', 'two'].includes(n), `${at}: "${n}" is styled in site.css as well`);
+});
+
+test('the reader of sources knows who said what', () => {
+  const claims = claimsOf(digits('Fifty-seven percent are not ready (Gartner, 2025). Others say 12% (Wipro, 2025), against 79% who do. BCG said 9%. We think 30% (Gartner, February 2025).\n\n| R&D | 15% |\n| IT | 13% |\n\nSource: BCG, "A title," September 2025, Exhibit 3.\n\nBCG\'s 2025 study puts 70% there. It is (BCG, 2025).'));
+  const by = (f, who) => claims.some(c => c.by === who && figure(f, c.said));
+  assert.ok(by('57%', 'Gartner, 2025') && by('12%', 'Wipro, 2025') && by('15%', 'BCG, 2025') && by('70%', 'BCG, 2025') && by('30%', 'Gartner, 2025'));
+  assert.ok(!by('57%', 'Wipro, 2025') && !by('9%', 'Gartner, 2025') && !by('13%', 'Gartner, 2025') && !by('5%', 'BCG, 2025'));
+});
+
+// Names that are said in plainer words in the pictures than in the text
+const SAME = { 'What it earns or saves': 'Revenue or cost impact', 'How often the decision is made': 'Decision frequency', 'Whether the data is there': 'Data availability', 'How steady the process is': 'Process maturity', 'How soon it pays': 'Time to value', 'How low the risk is': 'Risk level (inverse)',
+  'The AI project you planned': 'AI project', 'The data repair it turns into': 'data remediation', 'What leaders expect from other technology': 'expect from a standard technology investment', 'Core functions': '**Total core**', 'Support functions': '**Total support**', 'What most report for a typical AI use case': 'typical AI use case' };
+const ranges = t => digits(t).replace(/(\d)(?:-to-| to |-)(\d)/g, '$1-$2');
+// a row of a table, a box of a diagram, a line like "**Duration:** 2-4 weeks" with the heading above it, or the part of a sentence between two commas
+const pieces = text => { let head = ''; return ranges(text).split('\n').flatMap(l => {
+  if (l.startsWith('#')) head = l;
+  if (/^\*\*\w+:\*\* /.test(l)) return [`${head} ${l}`];
+  if (l.startsWith('|')) return [l];
+  if (l.includes('["')) return [...l.matchAll(/\["([^"]*)"\]/g)].map(m => m[1].replace(/\\n/g, ' '));
+  return l.split(/[,:;()]|\. /);
+}); };
+const together = (name, values, text) => pieces(text).some(x => new RegExp(`(^|\\W)${(SAME[name] || name).replace(/[()+*]/g, '\\$&')}(?!\\w)`, name.length < 3 ? '' : 'i').test(x) && values.every(v => figure(v, x)));
+
+test('a number in a chart or a list stands beside its own name in the text', () => {
+  const text = '42% on strategy, 40% on data (Deloitte, 2026).\n| HR | Support | 3% |\nA["Pilot\\n8-16 weeks"] --> B["Scale\\n2-4 weeks"]\na six-to-twelve-month data remediation';
+  assert.ok(together('Data', ['40%'], text) && together('HR', ['3%'], text) && together('Pilot', ['8-16'], text) && together('Discovery', ['3-5'], `${text}\n### Stage 1: Discovery\n\n**Duration:** 3-5 weeks`) && together('The data repair it turns into', ['6-12'], text));
+  assert.ok(!together('Data', ['42%'], text) && !together('HR', ['40%'], text) && !together('Pilot', ['2-4'], text));
+  for (const at of told()) {
+    const { html, source } = readPicturePage(at), md = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8').replace(/^---[\s\S]*?\n---\n/, '');
+    for (const [, kind, unit, list] of source.matchAll(/\[\[(bars|piers|score)([^|\]]*)\|([^\]]+)\]\]/g)) for (const line of list.split('|')) {
+      const [left, right] = line.split(' = ').map(x => x.trim()), [name, value] = kind === 'score' ? [right.split(':')[0], left] : [left, unit.includes('months') ? right : `${right}%`], years = value.match(/^(\d+)-(\d+)$/);
+      const shown = kind === 'bars' && years && years[1] >= 24 ? [`${years[1] / 12}-${years[2] / 12} years`] : [value];
+      assert.ok(together(name, shown, md), `${at}: the text does not say ${shown} for "${name}"`);
+    }
+    for (const [, name, value] of html.matchAll(/<h3>([^<,]+), (\d+%)<\/h3>/g)) assert.ok(together(name, [value], md), `${at}: the text does not say ${value} for "${name}"`);
+    for (const [part] of source.matchAll(/<section[\s\S]*?<\/section>/g)) assert.ok(new Set([...part.matchAll(/\[\[bars ([^|]+)\|/g)].map(m => m[1].trim())).size <= 1, `${at}: bars side by side need one scale`);
+    const limits = t => ranges(t).toLowerCase().replace(/\b(above|over|more than)\b/g, '>').replace(/\b(below|under|fewer than|less than)\b/g, '<');
+    const say = limits(html.replace(/<(figcaption|cite|small)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' '));
+    for (const [limit] of say.matchAll(/[<>] \d[\d.]*%?/g)) assert.ok(limits(md).includes(limit), `${at}: the text does not say "${limit}"`);
+    for (const [, name, say] of html.matchAll(/<li><b>([^<]+)<\/b><span>([^<]*\d[^<]*)<\/span>/g)) {
+      const values = ranges(say).match(/\d+(?:-\d+)?%?/g);
+      assert.ok(together(name, values, md), `${at}: the text does not say ${values} for "${name}"`);
+    }
+  }
+});
+
 test('every number and every old story on show has its source', () => {
-  const books = fs.readFileSync(path.join(ROOT, 'content', 'sources.md'), 'utf-8').split('\n').filter(l => /^\d+\. /.test(l));
+  const all = fs.readFileSync(path.join(ROOT, 'content', 'sources.md'), 'utf-8').split('\n'), books = all.filter(l => /^\d+\. /.test(l));
   for (const at of told()) {
     const { html, source } = readPicturePage(at), md = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8');
-    const [text, list] = md.replace(/^---[\s\S]*?\n---\n/, '').split(/^## Sources$/m);
-    // The text says "39% of ... (McKinsey, 2025)". A claim is the sentence that ends with its source, and the
-    // sentences just before it, back to the last source given or to a sentence about somebody else.
-    const CREDIT = /\(([A-Z][^(),]+), (20\d\d)\)/, whos = [...new Set([...text.matchAll(new RegExp(CREDIT, 'g'))].map(m => m[1]))], claims = [];
-    for (const paragraph of text.split('\n')) {
-      let said = '';
-      for (const sentence of paragraph.split(/(?<=[.)]) (?=[A-Z])/)) {
-        const credit = sentence.match(CREDIT);
-        if (whos.some(w => sentence.includes(w) && w !== credit?.[1])) said = '';
-        said += ` ${sentence}`;
-        if (credit) { claims.push({ said, by: `${credit[1]}, ${credit[2]}` }); said = ''; }
-        else if (whos.some(w => sentence.includes(w))) said = '';
-      }
-    }
+    const [body, list] = md.replace(/^---[\s\S]*?\n---\n/, '').split(/^## Sources$/m), text = digits(body), claims = claimsOf(text);
     const named = (line, who) => line.includes(who) || (who === 'BCG' && line.includes('Boston Consulting Group'));
     for (const [part] of html.matchAll(/<section[\s\S]*?<\/section>/g)) {
-      const plainPart = part.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/&amp;/g, '&');
-      const figures = [...plainPart.matchAll(/<b>(\d+) in 100<\/b>/g)].map(m => `${m[1]}%`).concat(plainPart.replace(/<[^>]+>/g, ' ').match(/\$[\d.]+ (?:trillion|billion)|\b\d+%/g) || []);
+      const plainPart = part.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/&amp;/g, '&'), seen = plainPart.replace(/<[^>]+>/g, ' ');
+      const figures = [...plainPart.matchAll(/<b>(\d+) in 100<\/b>/g)].map(m => `${m[1]}%`).concat(seen.match(/\$[\d.]+ (?:trillion|billion)|\b\d+%/g) || []);
       const credit = plainPart.match(/<small>([^<]*)<\/small>/)?.[1];
       if (figures.length) assert.ok(credit, `${at}: ${figures} without a source`);
-      if (!credit) continue;
+      if (!credit || /^This playbook's /.test(credit)) continue; // its own numbers only have to be in the text, see below
       const [, who, year, count] = credit.match(/^(?:[^:]+: )?([A-Z][\w& ]+), (20\d\d)(?:, (?:survey|study) of (?:more than )?([\d,]+) .+)?$/) || assert.fail(`${at}: "${credit}" does not say who and when`);
-      assert.ok(list.split('\n').some(l => named(l, who) && l.includes(year) && (!count || l.includes(` ${count} `))), `${at}: "${credit}" is not in the source list of the page`);
-      for (const f of figures) assert.ok(claims.some(c => c.by === `${who}, ${year}` && ` ${c.said}`.includes(` ${f}`)), `${at}: the text does not give ${f} to ${who}, ${year}`);
+      assert.ok(list.split('\n').some(l => named(l, who) && l.includes(year) && (!count || (figure(count, l) && [l, ...all.filter(x => named(x, who) && figure(count, x))].some(x => credit.split(count)[1].split(/\W+/).filter(w => w.length > 4).every(w => x.toLowerCase().includes(w.toLowerCase())))))), `${at}: "${credit}" is not in the source list of the page`);
+      for (const f of figures) assert.ok(claims.some(c => c.by === `${who}, ${year}` && figure(f, c.said)), `${at}: the text does not give ${f} to ${who}, ${year}`);
     }
     // any other figure on show is in the text too
-    const shown = html.replace(/<(svg|small)[\s\S]*?<\/\1>/g, ' ').replace(/<figcaption>[\s\S]*?<\/figcaption>/g, ' ').replace(/<[^>]+>/g, ' ');
-    for (const [n] of shown.matchAll(/\$?\d[\d.,]*\d|\d/g)) if (n !== '100') assert.ok(new RegExp(`(^|[^\\d.])${n.replace(/[$.]/g, '\\$&')}(?![\\d]|\\.\\d)`).test(text), `${at}: ${n} is not in the text`);
+    const shown = html.replace(/<(svg|small)[\s\S]*?<\/\1>/g, ' ').replace(/<(figcaption|p)\b[^>]*>(?:(?!<\/\1>)[\s\S])*<cite>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+    for (const [n] of digits(shown).matchAll(/\$?\d[\d.,]*\d|\d/g)) if (n !== '100') assert.ok(figure(n, text), `${at}: ${n} is not in the text`);
     assert.deepEqual([...source.matchAll(/\[\[dots (\d+)/g)].map(m => m[1]), [...source.matchAll(/<b>(\d+) in 100<\/b>/g)].map(m => m[1]), `${at}: the dots and the numbers beside them, in order`);
     // an old story names the passage, and the sources page lists that passage
-    for (const [, story] of html.matchAll(/<figcaption>([\s\S]*?)<\/figcaption>/g)) {
-      if (!/\bAD \d/.test(story)) continue;
-      const [, author, work, book, kind, n] = story.match(/<cite>(\w+), ([^,<]+), (?:book (\d+), )?(section|letter) (\d+)<\/cite>/) || assert.fail(`${at}: an old story without its passage`);
+    for (const [, , story] of html.replace(/<li\b[\s\S]*?<\/li>/g, ' ').matchAll(/<(figcaption|p)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+      if (!/\bAD \d|\b(Frontinus|Pliny|Vitruvius|Rome|Romans?|Nicomedia)\b/.test(story)) continue;
+      const [, author, work, book, kind, n] = story.match(/<cite>(\w+), ([^,<]+), (?:book (\d+), )?(section|letter|chapter) (\d+)<\/cite>/) || assert.fail(`${at}: an old story without its passage: ${story.slice(0, 80)}`);
       assert.ok(books.some(l => l.includes(author) && l.includes(work) && (!book || new RegExp(`Book ${book}\\b`).test(l)) && new RegExp(`${kind}s? [^.]*\\b${n}\\b`).test(l)), `${at}: ${author}, ${kind} ${n} is not on the sources page`);
+      const told = digits(books.find(l => l.includes(author) && l.includes(work)));
+      for (const [old] of digits(story.replace(/<cite>[\s\S]*/, '')).matchAll(/\d[\d,]*/g)) assert.ok(figure(old, told), `${at}: the sources page does not say ${old} for ${author}`);
     }
   }
 });

@@ -8,7 +8,7 @@
 .opening { margin-top:clamp(10px,1.6vw,26px) }
 .opening figure, .idea figure { margin:0 }
 .stage { position:relative }
-.stage img, .idea img, .faults img { width:100%; height:auto }
+.opening img, .idea img, .faults img { width:100%; height:auto }
 .marks li { position:absolute; left:var(--x); top:var(--y); width:var(--w); font-size:clamp(14px,1.18vw,17px); line-height:1.25; font-weight:600; background:#fffffff2; padding:7px 10px }
 .stage .main { position:absolute; left:50%; top:84.4%; transform:translate(-50%,-50%); background:var(--ink); color:#fff; font:400 clamp(17px,1.5vw,22px)/1 Marcellus,"Marcellus Local",Georgia,serif; padding:9px 16px; white-space:nowrap }
 .opening figcaption { color:var(--soft); font-size:17px; line-height:1.5; max-width:46rem; margin-top:4px }
@@ -30,12 +30,19 @@
 .idea { margin-top:clamp(64px,8vw,130px) }
 .idea.first { margin-top:clamp(30px,3.6vw,56px) }
 .idea>h2, .road h2 { font-size:clamp(31px,3.4vw,52px); margin:0 0 clamp(14px,2vw,30px) }
+.over-line { font-size:clamp(19px,1.5vw,22px); line-height:1.45; max-width:40em; margin:0 0 clamp(20px,2.4vw,36px) }
+.under-line small { display:block; color:var(--soft); font-size:16px; margin-top:8px }
 .under-line { font-size:clamp(19px,1.5vw,22px); line-height:1.45; max-width:40em; margin-top:clamp(20px,2.4vw,36px) }
 .four { display:grid; grid-template-columns:21fr 32fr 27fr 16fr 4fr; text-align:center }
 .four li { padding:0 10px }
 .four b { font:400 clamp(21px,1.75vw,27px)/1.2 Marcellus,"Marcellus Local",Georgia,serif; display:block }
 .four.five { grid-template-columns:23fr 20fr 21fr 15.5fr 20.5fr; text-align:left; margin-top:14px }
 .four.five li { padding:0 clamp(12px,1.4vw,22px) 0 0 }
+.four.even { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.four.basins { grid-template-columns:repeat(5,minmax(0,1fr)); margin-top:10px }
+.four.bench { grid-template-columns:42fr 13fr 12.5fr 13.5fr 13fr 1fr; margin-top:8px }
+.four.bench li { padding:0 6px }
+.four.bench b { font-size:clamp(17px,1.75vw,27px) }
 .four span { display:block; font-size:18px; line-height:1.42; margin-top:8px }
 .three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px clamp(20px,2.6vw,44px) }
 .three.two { grid-template-columns:repeat(2,minmax(0,1fr)) }
@@ -51,7 +58,62 @@
 .road li { padding:34px clamp(16px,2vw,34px) 0 0; position:relative }
 .road li::before { content:""; position:absolute; left:0; top:-7px; width:24px; height:24px; border-radius:50%; background:#fff }
 .road b { display:block; font:400 clamp(27px,2.5vw,38px)/1.1 Marcellus,"Marcellus Local",Georgia,serif }
+.road small { display:block; font-size:16px; margin:-12px 0 26px; color:#e3f4f2 }
 .road span { display:block; font-size:18px; line-height:1.42; margin-top:8px; max-width:24ch }
+
+/* Bars to one scale: a length you can compare. A range is dark up to its least and light up to its most */
+.bars { display:grid; gap:14px }
+.bars li { display:grid; grid-template-columns:minmax(0,17em) minmax(0,1fr) 9.5em; gap:0 20px; align-items:center; font-size:clamp(18px,1.4vw,20px); line-height:1.3 }
+.bars i { height:20px; background:linear-gradient(90deg,var(--river) calc(var(--from)*1%),#a9ccc6 calc(var(--from)*1%) calc(var(--to)*1%),transparent calc(var(--to)*1%)) }
+.bars b { font:400 clamp(20px,1.7vw,26px)/1.1 Marcellus,"Marcellus Local",Georgia,serif }
+
+/* Piers that should carry the channel */
+.piers { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:0 clamp(20px,5vw,90px); border-top:16px solid #4fb3a8; padding:0 clamp(10px,3vw,48px) }
+.piers li { display:grid; grid-template-rows:clamp(210px,24vw,330px) auto; text-align:center; position:relative }
+.piers i { grid-area:1/1; align-self:end; height:calc(var(--h)*1%); background:#d9cfb8; border-top:6px solid #b7a985 }
+.piers b { grid-area:1/1; align-self:end; margin-bottom:calc(var(--h)*clamp(210px,24vw,330px)/100 + 10px); font:400 clamp(27px,3vw,46px)/1 Marcellus,"Marcellus Local",Georgia,serif }
+.piers span { padding-top:12px; font-size:clamp(17px,1.4vw,20px); line-height:1.3 }
+
+/* The bands of a score */
+.score { display:grid }
+.score li { border-top:18px solid var(--band); padding:16px 18px 0 0 }
+.score li:nth-child(1) { --band:#c9d8d6 } .score li:nth-child(2) { --band:#93bdb6 } .score li:nth-child(3) { --band:#4c938a } .score li:nth-child(4) { --band:var(--river) }
+.score b { display:block; font:400 clamp(25px,2.4vw,38px)/1.1 Marcellus,"Marcellus Local",Georgia,serif }
+.score strong { display:block; font-weight:600; font-size:18px; margin-top:8px }
+.score span { display:block; font-size:18px; line-height:1.4; margin-top:2px }
+
+/* One question to ask, and what the answer tells you */
+.ask { margin-top:clamp(64px,8vw,130px); display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:28px clamp(32px,5vw,80px); align-items:center; background:var(--marble); padding:clamp(28px,3.6vw,56px) }
+.ask p { font:400 clamp(27px,2.6vw,40px)/1.2 Marcellus,"Marcellus Local",Georgia,serif }
+.ask ul { display:grid; gap:18px }
+.ask li { font-size:clamp(18px,1.4vw,20px); line-height:1.4 }
+.ask li b { display:block; font-weight:600; color:var(--river) }
+
+/* A drawing with a few words beside it */
+.pictalk { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:20px clamp(28px,4.6vw,76px); align-items:center; margin-top:clamp(64px,8vw,130px) }
+.pictalk figure { margin:0 }
+.pictalk img { width:100%; height:auto }
+.pictalk h2 { font-size:clamp(31px,3.4vw,52px) }
+.pictalk p { font-size:clamp(19px,1.5vw,22px); line-height:1.45; margin-top:14px; max-width:28em }
+.pictalk small { display:block; color:var(--soft); font-size:16px; margin-top:6px }
+
+/* Short questions to go through */
+.checks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(28px,4.6vw,76px) }
+.checks li { font:400 clamp(22px,1.95vw,30px)/1.2 Marcellus,"Marcellus Local",Georgia,serif; padding:18px 0 18px 46px; border-top:1px solid var(--line); position:relative }
+.checks li::before { content:""; position:absolute; left:2px; top:calc(18px + .6em - 11px); width:22px; height:22px; border:2px solid var(--river) }
+.checks.steps { counter-reset:step }
+.checks.steps li { counter-increment:step }
+.checks.steps li::before { content:counter(step); border:0; width:auto; height:auto; top:18px; color:var(--river) }
+
+/* An old story on its own line */
+.told-story { max-width:36em; color:var(--soft); font-size:clamp(18px,1.4vw,20px); line-height:1.5; margin-top:14px }
+.told-story cite, .under-line cite { display:block; font-size:16px; font-style:normal; color:var(--soft); margin-top:6px }
+
+/* Two groups of bars to one scale */
+.twobars { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px clamp(32px,5vw,80px); align-items:start }
+.twobars h3 { font-size:clamp(24px,2vw,31px); margin:0 0 16px }
+.twobars .bars { gap:9px }
+.twobars .bars li { grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 3em; gap:0 14px; font-size:18px }
 
 /* Places to look: branches off one pipe */
 .pipes { display:flex; flex-direction:column-reverse }
@@ -142,6 +204,20 @@
   .road li { padding:0 0 30px 44px }
   .road li:last-child { padding-bottom:0 }
   .road li::before { left:0; top:6px }
+  .four.even { grid-template-columns:1fr 1fr }
+  .four.basins, .four.bench { grid-template-columns:minmax(0,1fr); gap:14px }
+  .pictalk, .checks, .twobars { grid-template-columns:minmax(0,1fr) }
+  .twobars .bars li { grid-template-columns:minmax(0,1fr) auto; gap:4px 14px }
+  .four.basins { gap:0 }
+  .four.basins li { display:flex; justify-content:space-between; align-items:baseline; padding:9px 0; border-top:1px solid var(--line) }
+  .four.basins span { margin:0 }
+  .bars li { grid-template-columns:minmax(0,1fr) auto; gap:6px 14px }
+  .bars i { order:3; grid-column:1/-1 }
+  .piers { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:auto; gap:0 14px; padding:0 4px }
+  .piers i { width:min(100%,60px); justify-self:center }
+  .score { grid-template-columns:minmax(0,1fr)!important; gap:16px }
+  .score li { border-top:0; border-left:18px solid var(--band); padding:2px 0 4px 18px }
+  .ask { grid-template-columns:minmax(0,1fr) }
   .pipes { flex-direction:row }
   .pipes svg { display:none }
   .pipes ol { grid-template-columns:minmax(0,1fr); text-align:left; margin:0; border-left:14px solid #4fb3a8; width:100% }
@@ -162,6 +238,11 @@
 }
 .four b, .five b { text-wrap:balance }
 
+@media (max-width:360px) {
+  .piers { gap:0 6px; padding:0 }
+  .piers span { font-size:15px }
+  .piers b { font-size:21px }
+}
 @media print {
   .pipes, .road ol { break-inside:avoid }
   .open-all { display:none }
@@ -187,6 +268,18 @@
   .road li { padding-bottom:8pt }
   .gates li { padding-bottom:8pt }
   .streams { height:45mm }
+  .bars, .piers, .score, .ask, .pictalk, .checks { break-inside:avoid }
+  .pictalk { margin-top:14pt; grid-template-columns:60mm 1fr } .pictalk h2 { font-size:17pt } .pictalk p, .told-story { font-size:11pt; margin-top:4pt }
+  .checks li { font-size:12pt; padding:5pt 0 5pt 18pt } .checks li::before { width:8pt; height:8pt; top:7pt; left:0 } .checks.steps li::before { width:auto; height:auto; top:5pt }
+  .road small { color:var(--soft); margin:0 0 6pt; font-size:9pt }
+  .bars i { order:0; grid-column:auto } .bars li { gap:0 4mm }
+  .twobars { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8mm }
+  .twobars .bars li { font-size:9pt; grid-template-columns:29mm 1fr 9mm; gap:0 2mm } .twobars h3 { font-size:12pt } .over-line { font-size:11pt; margin-bottom:6pt }
+  .bars li { font-size:11pt; grid-template-columns:55mm 1fr 30mm } .bars b { font-size:12pt }
+  .piers li { grid-template-rows:45mm auto } .piers b { font-size:14pt; margin-bottom:calc(var(--h)*.45mm + 2mm) }
+  .score b { font-size:14pt } .score strong, .score span, .ask li { font-size:10pt }
+  .ask { margin-top:14pt; padding:6mm } .ask p { font-size:15pt }
+  .bars i, .piers, .piers i, .score li, .ask { print-color-adjust:exact; -webkit-print-color-adjust:exact }
   .faults h2 { font-size:15pt }
   .faults p { font-size:11pt; margin-top:5pt }
   .essay.full { margin-top:18pt; padding-top:12pt }
