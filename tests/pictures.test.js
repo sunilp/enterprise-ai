@@ -222,7 +222,7 @@ test('each layer of the governance architecture leads a leader to one file and t
   const { html } = readPicturePage('governance/architecture'), names = part => [...part.matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]);
   const build = html.match(/<section class="in idea build">[\s\S]*?<\/section>/)?.[0] || assert.fail('no section "build"');
   assert.deepEqual(names(build), names(html.match(/<section class="in opening">[\s\S]*?<\/section>/)[0]), 'the same three layers in the same order');
-  for (const li of build.match(/<li>[\s\S]*?<\/li>/g)) {
+  for (const li of build.match(/<li\b[\s\S]*?<\/li>/g)) {
     const L = 'https://agenticlab.sunilprakash.com/governance/', F = 'https://github.com/sunilp/ai-governance-framework/';
     assert.deepEqual([...li.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2]]), {
       Policy: [[`${F}blob/main/templates/ai-policy.md`, 'AI policy template'], [`${L}02-mandate-and-one-page-policy/`, 'For your team: step 2']],
@@ -235,7 +235,7 @@ test('each layer of the governance architecture leads a leader to one file and t
 test('a link that leaves the site from the pictures is in the text too', () => {
   for (const at of told()) {
     const md = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8');
-    for (const [, to] of readPicturePage(at).html.matchAll(/href="(https?:[^"]+)"/g)) assert.ok(md.includes(`](${to})`) && page(at).split('<details class="part">').filter((p, i) => i === 0 || p.includes(`href="${to}"`)).length > 1 && page(at).split('<details class="part">')[0].includes(`href="${to}"`), `${at}: ${to}`); // above and inside the full text, unchanged
+    for (const [, to] of readPicturePage(at).html.matchAll(/href="(https?:[^"]+)"/g)) assert.ok(md.includes(`](${to})`) && page(at).split('<details class="part">').filter((p, i) => i === 0 || p.split('</details>')[0].includes(`href="${to}"`)).length > 1 && page(at).split('<details class="part">')[0].includes(`href="${to}"`), `${at}: ${to}`); // above and inside the full text, unchanged
   }
 });
 
@@ -263,7 +263,7 @@ test('every number and every old story on show has its source', () => {
     const named = (line, who) => line.includes(who) || (who === 'BCG' && line.includes('Boston Consulting Group'));
     for (const [part] of html.matchAll(/<section[\s\S]*?<\/section>/g)) {
       const plainPart = part.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/&amp;/g, '&'), seen = plainPart.replace(/<[^>]+>/g, ' ');
-      const figures = [...plainPart.matchAll(/<b>(\d+) in 100<\/b>/g)].map(m => `${m[1]}%`).concat(seen.match(/\$[\d.]+ (?:trillion|billion)|\b\d+(?:\.\d+)?%/g) || []);
+      const figures = [...seen.matchAll(/\b(\d+) in 100\b/g)].map(m => `${m[1]}%`).concat(seen.match(/\$[\d.]+ (?:trillion|billion)|\b\d+(?:\.\d+)?%/g) || []);
       const credit = plainPart.match(/<small>([^<]*)<\/small>/)?.[1];
       if (figures.length) assert.ok(credit, `${at}: ${figures} without a source`);
       if (!credit || /^This playbook's /.test(credit)) continue; // its own numbers only have to be in the text, see below
@@ -272,7 +272,7 @@ test('every number and every old story on show has its source', () => {
         assert.ok(new RegExp(`${law.replace(/[()]/g, '\\$&')}(?!\\d)`).test(list), `${at}: ${law} is not in the source list of the page`);
         // one paragraph on the law gives the whole penalty, the sum with its unit
         const sums = (seen.match(/€[\d.,]*\d(?: (?:thousand|million|billion))?/g) || []).concat(figures);
-        assert.ok(sums.length && body.split(/\n\n/).some(p => /penalt/i.test(p) && !/```/.test(p) && sums.every(s => new RegExp(`(?<![\\d.])${s.replace('.', '\\.')}(?![\\d%]| (?:thousand|million|billion))`).test(p))), `${at}: no paragraph on penalties says ${sums}`);
+        assert.ok(sums.length && body.split(/\n\n/).some(p => /penalt/i.test(p) && !/```/.test(p) && sums.every(s => new RegExp(`(?<![\\d.])${s.replace('.', '\\.')}(?![\\d%]|[.,]\\d| (?:thousand|million|billion))`).test(p))), `${at}: no paragraph on penalties says ${sums}`);
         continue;
       }
       const [, who, year, count] = credit.match(/^(?:[^:]+: )?([A-Z][\w& ]+), (20\d\d)(?:, (?:survey|study) of (?:more than )?([\d,]+) .+)?$/) || assert.fail(`${at}: "${credit}" does not say who and when`);
@@ -292,7 +292,7 @@ test('every number and every old story on show has its source', () => {
       const told = digits(books.find(l => l.includes(author) && l.includes(work)));
       for (const [, old, what] of digits(story.replace(/<cite>[\s\S]*/, '')).matchAll(/(\d[\d,]*)(?: ([a-z]+))?/g)) {
         assert.ok(figure(old, told), `${at}: the sources page does not say ${old} for ${author}`);
-        if (/^(feet|miles|years|sesterces|pipe|days)$/.test(what)) assert.ok(new RegExp(`(?<!\\d)${old} (?:(?!thousand|million|hundred)\\w+ )?${what}`).test(told), `${at}: the sources page does not say ${old} ${what} for ${author}`);
+        if (/^(feet|miles|years|sesterces|pipe|days)$/.test(what)) assert.ok(new RegExp(`(?<!\\d)${old} (?:(?!hundred|thousand|million|billion)\\w+ )?${what}`).test(told), `${at}: the sources page does not say ${old} ${what} for ${author}`);
       }
     }
   }

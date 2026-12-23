@@ -95,7 +95,7 @@ The policy layer must be reviewed on a cadence that matches the pace of the AI m
 
 **Ask for:** one page, with one executive who owns it.
 
-**For your team:** [Step 2 of the governance guide](https://agenticlab.sunilprakash.com/governance/02-mandate-and-one-page-policy/) on the Agentic Lab gets one executive to own AI risk and puts the policy on one page. The open [AI Governance Framework](https://github.com/sunilp/ai-governance-framework) has the [AI policy template](https://github.com/sunilp/ai-governance-framework/blob/main/templates/ai-policy.md) to fill in, and a [risk matrix for generative AI](https://github.com/sunilp/ai-governance-framework/blob/main/framework/risk-classification/genai-risk-matrix.md) with four tiers instead of high or low.
+**For your team:** [Step 2 of the governance guide](https://agenticlab.sunilprakash.com/governance/02-mandate-and-one-page-policy/) on the Agentic Lab gets one executive to own AI risk and puts the policy on one page. The open [AI Governance Framework](https://github.com/sunilp/ai-governance-framework) has the [AI policy template](https://github.com/sunilp/ai-governance-framework/blob/main/templates/ai-policy.md), which opens with that page and has the full policy for the board behind it, and a [risk matrix for generative AI](https://github.com/sunilp/ai-governance-framework/blob/main/framework/risk-classification/genai-risk-matrix.md) with four tiers instead of high or low.
 
 ### Layer 2: Process
 
@@ -149,7 +149,7 @@ This is the governing principle of the architecture. It is also the most commonl
 
 There is a real tradeoff here. Lightweight governance enables speed but misses edge cases. Heavy governance catches everything but teams route around it. Neither extreme works.
 
-The answer is tiered governance by risk level. Low-risk systems get fast-track or self-service approval. High-risk systems get full review. The tiers are defined in policy, not decided case by case. This preserves thoroughness where it matters and removes friction where it does not.
+The answer is tiered governance by risk level. Lower-risk systems get fast-track or self-service approval. High-risk systems get full review. The tiers are defined in policy, not decided case by case. This preserves thoroughness where it matters and removes friction where it does not.
 
 Governance teams often frame their role as providing friction: slowing deployment to ensure adequate review. That framing is wrong, and it is why governance teams lose influence over time.
 
