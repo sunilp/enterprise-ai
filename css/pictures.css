@@ -167,6 +167,21 @@
   .stage, .faults li, .three li, .stat, .roots, .gates, .arrive { break-inside:avoid }
   .faults { display:block }
   .faults li { grid-template-columns:60mm 1fr; margin-bottom:8mm }
+  .idea>h2, .road h2, .stat.pair h2 { font-size:17pt; margin-bottom:6pt }
+  .stat { grid-template-columns:1fr 1fr; gap:6mm }
+  .stat p, .under-line { font-size:11pt; margin-top:4pt }
+  .stat p b { font-size:22pt; margin-bottom:4pt }
+  .three { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6mm }
+  .three.two { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .three b, .four b, .gates b { font-size:13pt; margin-top:4pt }
+  .three span, .four span, .road span, .gates .no, .gates .yes span { font-size:10pt; margin-top:3pt }
+  .four, .four.five { grid-template-columns:repeat(auto-fit,minmax(28mm,1fr)); gap:5mm }
+  .road b { font-size:14pt }
+  .road li { padding-bottom:8pt }
+  .gates li { padding-bottom:8pt }
+  .streams { height:45mm }
+  .faults h2 { font-size:15pt }
+  .faults p { font-size:11pt; margin-top:5pt }
   .essay.full { margin-top:18pt; padding-top:12pt }
   .part summary { padding:10pt 0 4pt; break-after:avoid }
   .part summary::after, .part summary span { display:none }
