@@ -3,114 +3,93 @@
 **System name:** _[Name of the AI system being classified]_
 **Assessed by:** _[Name, Role]_
 **Date:** _[Date]_
-**Next reclassification due:** _[Date -- typically 12 months or on material change]_
+**Next check of the level due:** _[Date -- critical: every quarter, high: twice a year, medium and low: once a year]_
 
 ---
 
 ## How to Use This Worksheet
 
-Score the AI system across four dimensions. Each dimension uses a 1-4 scale. Sum the four scores to produce a raw total (4-16). Apply the tier assignment table to determine the system's risk tier.
+First check whether the law or your own policy prohibits this use (for the EU: Article 5 of the AI Act). If it does, it gets no level. Turn it down and write down why. Nobody can waive this check.
 
-Complete one worksheet per AI system. If a single platform hosts multiple distinct AI use cases with materially different risk profiles, complete a separate worksheet for each.
+Then answer five questions about the system. Each answer is low, medium, high or critical. **The worst answer sets the level.** Do not add the answers up.
+
+Three kinds of system need a few questions more. The higher of the two results counts:
+
+- It writes, summarizes or talks: https://github.com/sunilp/ai-governance-framework/blob/main/framework/risk-classification/genai-risk-matrix.md
+- It makes or reads pictures, sound or video: https://github.com/sunilp/ai-governance-framework/blob/main/framework/risk-classification/multimodal-risk-matrix.md
+- It is an agent: https://github.com/sunilp/ai-governance-framework/blob/main/framework/risk-classification/agentic-ai-risk.md
+
+Answer again at every formal review, and whenever the model, the supplier, the instructions, the purpose, the data, the freedom to act or the rules change.
+
+Complete one worksheet per AI system. If one platform hosts several uses with different risks, complete a separate worksheet for each.
+
+The questions, levels and signatures are those of the open AI Governance Framework: https://github.com/sunilp/ai-governance-framework/blob/main/framework/risk-classification/risk-matrix.md
 
 ---
 
-## Dimension 1: Consequence of Failure
+## Step 1: Is It Allowed, and Five Questions
 
-_What is the worst credible harm if this system fails, produces incorrect output, or is misused?_
+**Is this use prohibited by law or by our own policy?** _[ No / Yes: stop here ]_. Checked by: _[Name, date]_
 
-| Level | Score | Definition |
+| Question | Low | Medium | High | Critical |
+|---|---|---|---|---|
+| **How much does it decide alone?** | Background work, no direct effect on a decision | Gives input. A person decides | Recommends, and people nearly always follow | Decides, and nobody checks |
+| **What data does it use?** | Public or synthetic data | Internal or pseudonymized data | Personal data, customer behavior, transactions | Highly sensitive data: financial records, health, biometric data |
+| **Which rules apply?** | None | It supports a regulated process from a distance | General supervision, data protection law | EU AI Act high-risk, model risk rules for banks, laws against discrimination |
+| **Can a mistake be undone?** | Easily | With some effort, little harm done | Yes, but customers or the business feel it | No, or only at great cost |
+| **How far does it reach?** | Fewer than 1,000 customers and less than $1M | More than 1,000 customers or $1M | More than 10,000 customers or $10M | More than 100,000 customers or $100M |
+
+**Your answers**
+
+| Question | Answer | Why (one sentence) |
 |---|---|---|
-| Minimal | 1 | Errors affect internal operations only. No customer, patient, or third-party harm. Easily corrected before any downstream impact. |
-| Moderate | 2 | Errors may cause inconvenience or minor financial loss to individuals. Harm is reversible. A human review layer is in place. |
-| Significant | 3 | Errors could cause material financial harm, operational disruption, or affect a protected characteristic. Partial reversibility. |
-| Severe | 4 | Errors could cause physical harm, irreversible financial loss, denial of essential services, or legal consequences for individuals. |
-
-**Score selected:** _[ 1 / 2 / 3 / 4 ]_
-
-**Justification:** _[One sentence explaining why this score was chosen for this specific system.]_
-
----
-
-## Dimension 2: Autonomy and Human Oversight
-
-_To what degree does this system act without human review before its output has effect?_
-
-| Level | Score | Definition |
-|---|---|---|
-| Human-in-the-loop | 1 | Every system output is reviewed and approved by a human before any action is taken. |
-| Human-on-the-loop | 2 | A human monitors system decisions and can intervene. Automated action occurs unless overridden within a defined window. |
-| Human-in-the-exception | 3 | The system acts autonomously in normal cases. Humans review only flagged or anomalous cases. |
-| Fully autonomous | 4 | The system acts without human review. No routine human checkpoint exists in the operational workflow. |
-
-**Score selected:** _[ 1 / 2 / 3 / 4 ]_
-
-**Justification:** _[One sentence explaining why this score was chosen for this specific system.]_
+| How much does it decide alone? | _[Low / Medium / High / Critical]_ | |
+| What data does it use? | _[Low / Medium / High / Critical]_ | |
+| Which rules apply? | _[Low / Medium / High / Critical]_ | |
+| Can a mistake be undone? | _[Low / Medium / High / Critical]_ | |
+| How far does it reach? | _[Low / Medium / High / Critical]_ | |
+| **Worst answer** | _[Low / Medium / High / Critical]_ | |
+| **Extra questions (language, pictures and sound, agents)** | _[Not needed / Low / Medium / High / Critical]_ | |
 
 ---
 
-## Dimension 3: Data Sensitivity
+## Step 2: Exceptions That Only Go Up
 
-_What is the sensitivity of the data the system processes, stores, or accesses?_
+Tick what applies. One tick in the first group makes the system **critical**. One tick in the second makes it **at least high**.
 
-| Level | Score | Definition |
-|---|---|---|
-| Public or anonymised | 1 | Data is publicly available or fully anonymised in a way that cannot be reasonably reversed. No personal data. |
-| Internal or pseudonymised | 2 | Internal business data. May include pseudonymised personal data where re-identification is unlikely without additional keys. |
-| Personal or confidential | 3 | Personally identifiable information (PII), commercially sensitive data, or data subject to a specific contractual confidentiality obligation. |
-| Special category or regulated | 4 | Health data, biometric data, financial account data, criminal records, or any data classified as special category under applicable law. |
+**Always critical**
 
-**Score selected:** _[ 1 / 2 / 3 / 4 ]_
+- [ ] It decides or directly influences who gets credit or insurance and at what price, who gets a job, or who is stopped by checks for money laundering and sanctions
+- [ ] It sends customers content that no person has read
+- [ ] It sends personal data of customers to an outside language model, and one of these is missing: nothing is stored there, the right region, a signed data processing agreement, personal details removed or reduced first
+- [ ] It is an agent that may change live systems, move money, contact customers or change who has access
+- [ ] It recognises or sorts people by their body or voice, can imitate a real person or a voice, or works with medical images
 
-**Justification:** _[One sentence explaining why this score was chosen for this specific system.]_
+**At least high**
 
----
+- [ ] It is an agent that uses tools, even if it only reads, or several agents that work together
+- [ ] It sends personal data of customers to an outside language model, with all four safeguards in place
+- [ ] It makes other artificial pictures, sound or video
+- [ ] It works with pictures that show personal data
 
-## Dimension 4: Regulatory Exposure
-
-_What is the organisation's exposure to regulatory enforcement or compliance obligation arising from this system?_
-
-| Level | Score | Definition |
-|---|---|---|
-| Minimal | 1 | No specific AI regulation applies. General data protection and corporate governance obligations only. |
-| Indirect | 2 | The system operates in a regulated sector (e.g., financial services, healthcare) but is not itself subject to specific AI regulation. |
-| Direct -- emerging | 3 | Specific AI regulation applies or is anticipated within 12 months. Compliance programme underway but not complete. |
-| Direct -- active | 4 | Subject to active regulatory requirement with defined compliance deadlines and potential enforcement action for non-compliance. |
-
-**Score selected:** _[ 1 / 2 / 3 / 4 ]_
-
-**Justification:** _[One sentence explaining why this score was chosen for this specific system.]_
+The full list: https://github.com/sunilp/ai-governance-framework/blob/main/framework/risk-classification/genai-risk-matrix.md#tier-override-rules
 
 ---
 
-## Scoring Formula and Tier Assignment
+## Step 3: The Level
 
-**Raw score:** _[Sum of Dimension 1 + 2 + 3 + 4]_ = _[ _ ]_
+**Level:** _[ Low / Medium / High / Critical ]_
 
-| Raw Score | Risk Tier | Governance Requirement |
-|---|---|---|
-| 4-6 | **Tier 1: Standard** | Standard data handling, documented use case, named owner. Annual review. |
-| 7-10 | **Tier 2: Enhanced** | Tier 1 plus: monitoring dashboard, defined metrics, quarterly review. Change approval required. |
-| 11-13 | **Tier 3: Senior Approval and Audit** | Tier 2 plus: CAIO sign-off, CISO review, documented audit trail, annual external review. Independent validation before production. CISO and risk committee sign-off. |
-| 14-16 | **Tier 4: Board Oversight** | Tier 3 plus: board-level reporting, external audit before production, legal opinion. Continuous monitoring. Regulatory notification where required. |
+| Level | Who Confirms the Level | Who Signs the Release | What It Needs |
+|---|---|---|---|
+| Low | Team lead | Team lead | Short documentation, a yearly self-check |
+| Medium | Team lead | Team lead and business owner | Review by colleagues, automatic monitoring, a yearly review |
+| High | Independent risk function | CAIO and head of the business unit | Validation by the independent risk function in reduced scope, weekly look at the numbers, review twice a year |
+| Critical | Risk committee | Risk committee and CISO, plus the data protection officer if personal data is involved | Full validation by model risk management, which also confirms the level, daily monitoring, review every quarter, report to the board |
 
-**Assigned tier:** _[ Tier 1 Standard / Tier 2 Enhanced / Tier 3 Senior Approval and Audit / Tier 4 Board Oversight ]_
+The approver may raise the level, with a written reason. Nobody may lower it.
 
-_Tiers ascend with risk: Tier 1 is the lightest treatment, Tier 4 the heaviest. This matches the scale used in Decision Artifacts on the site._
-
----
-
-## Override Provision
-
-_In some cases, a scoring total may not fully capture a material risk factor. Use this section to record any override to the calculated tier, with mandatory justification._
-
-Override applied: _[ Yes / No ]_
-
-If yes:
-- Calculated tier: _[Tier]_
-- Override tier: _[Tier]_
-- Override reason: _[Mandatory. State the specific factor not captured in the scoring dimensions that justifies the override.]_
-- Approved by: _[Name, Role, Date]_
+Raised by the approver: _[ Yes / No ]_. If yes, why: _[Reason]_
 
 ---
 
@@ -118,6 +97,6 @@ If yes:
 
 | Role | Name | Date |
 |---|---|---|
-| Assessor | | |
-| Risk / Compliance reviewer | | |
+| Prepared by (product owner, who leads the work until it goes live) | | |
+| Level confirmed by (see the table above) | | |
 | Business Owner | | |

@@ -5,19 +5,11 @@
 **Date:** _[Quarter, Year]_
 **Classification:** _[Confidential / Internal]_
 
----
-
-## Executive Summary
-
-_Provide a 3-5 sentence summary of program status this quarter. Cover: overall health, headline result, one material risk, and the single most important decision the board needs to make today._
-
-> Status: _[ On Track / At Risk / Off Track ]_
->
-> _[Summary paragraph here.]_
+_One page per section, in this order, every quarter: decisions, portfolio, risk, value, strategy. Move everything else to the appendix._
 
 ---
 
-## Key Decisions Required
+## 1. Decisions We Need From You
 
 _List the specific decisions the board must make at this meeting. Be explicit about what is being asked and the consequence of each option._
 
@@ -33,37 +25,26 @@ _List the specific decisions the board must make at this meeting. Be explicit ab
 - Option B: _[Description]_ -- Consequence: _[What happens if this is chosen]_
 - Management recommendation: _[Option A / B / No recommendation]_
 
+**In short:** _[Three to five sentences: overall health, the headline result, one serious risk.]_
+
+Status: _[ On Track / At Risk / Off Track ]_
+
 ---
 
-## Portfolio Status
+## 2. Portfolio Health
 
 _List all active AI initiatives. Use RAG status (Red / Amber / Green) to signal health at a glance._
 
-| Initiative | Business Owner | Phase | RAG Status | Key Achievement This Quarter | Primary Blocker |
-|---|---|---|---|---|---|
-| _[Initiative name]_ | _[Name / Function]_ | _[Discovery / Pilot / Scaling / Production]_ | _[R/A/G]_ | _[One sentence]_ | _[One sentence or "None"]_ |
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| Initiative | Business Owner | Phase | Risk Level | Spend to Date | Budget | Value So Far, or an Early Sign | RAG Status | Primary Blocker |
+|---|---|---|---|---|---|---|---|---|
+| _[Initiative name]_ | _[Name / Function]_ | _[Discovery / Pilot / Scaling / Production / Paused]_ | _[Low / Medium / High / Critical]_ | _[$]_ | _[$]_ | _[$ signed by finance, or what you see first]_ | _[R/A/G]_ | _[One sentence or "None"]_ |
+| | | | | | | | | |
+| | | | | | | | | |
+| **Total** | | | | | | | | |
 
 ---
 
-## Investment vs. Return
-
-_Summarise spend and value realised. Value realised holds measured amounts only, signed by finance. Expected value stays in its own column, as a range with its assumptions._
-
-| Initiative | Budget Approved | Spend to Date | Projected Annual Value | Value Realised to Date | ROI Status |
-|---|---|---|---|---|---|
-| _[Initiative name]_ | _[$]_ | _[$]_ | _[$ low to high]_ | _[$]_ | _[On Track / Behind / Ahead]_ |
-| | | | | | |
-| | | | | | |
-| **Total** | | | | | |
-
-_Note: Never add realised and projected value together. Methodology: _[brief description or link to measurement framework]_._
-
----
-
-## Risk Posture
+## 3. Risk Posture
 
 _List the top risks facing the AI program this quarter. Include both operational and regulatory risks._
 
@@ -79,9 +60,11 @@ _List the top risks facing the AI program this quarter. Include both operational
 4. **_[Risk name]_** -- Likelihood: _[H/M/L]_ | Impact: _[H/M/L]_ | Owner: _[Name]_
    Mitigation: _[One sentence on what is being done.]_
 
----
+**Incidents this quarter:** _[Number, severity, status. Write "None" if there were none.]_
 
-## Regulatory Compliance
+**AI tools in use without approval:** _[Your estimate, what it is based on, and what you are doing about it.]_
+
+### Regulatory Compliance
 
 _Summarise the organisation's posture against applicable AI regulations and internal policy commitments._
 
@@ -92,6 +75,35 @@ _Summarise the organisation's posture against applicable AI regulations and inte
 | | | | | |
 
 Material compliance gaps: _[Describe any gaps or write "None identified this quarter."]_
+
+---
+
+## 4. Value Delivered
+
+_Measured amounts only, signed by finance. Hours and minutes are not money yet: add the amount once finance has signed it._
+
+| Initiative | Before | Now | Measured Value | Line of the Accounts | How Sure Are We? |
+|---|---|---|---|---|---|
+| _[Initiative name]_ | _[Baseline]_ | _[Current]_ | _[$, signed by finance]_ | _[Revenue / Cost / Margin]_ | _[High / Medium / Low, and compared with what]_ |
+| | | | | | |
+| | | | | | |
+| **Total** | | | | | |
+
+**Expected value, shown on its own:** _[$ low to high, for which period, with its assumptions]_
+
+_Never add measured and expected value together. Methodology: _[brief description or link to measurement framework]_._
+
+---
+
+## 5. Strategic Alignment
+
+_Name the business goal each initiative serves. If you cannot name one, ask why the initiative is in the portfolio._
+
+| Initiative | Strategic Priority | Target |
+|---|---|---|
+| _[Initiative name]_ | _[Named priority from the company strategy]_ | _[Business result, by when]_ |
+| | | |
+| | | |
 
 ---
 

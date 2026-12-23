@@ -76,7 +76,7 @@ test('every page told in pictures belongs to a real page, and says it in few wor
 
 test('the whole text of the page is still on it', () => {
   for (const at of told()) {
-    const tight = t => t.replace(/\s+/g, ''), h = page(at), folded = h.slice(h.indexOf('<details class="part">'), h.lastIndexOf('</details>')), seen = tight(plain(folded)), raw = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8').replace(/^---[\s\S]*?\n---\n/, '').replace(/^#\s.*$/m, ''), md = raw.replace(/```mermaid[\s\S]*?```/g, '').replace(/^```\w*$/gm, '');
+    const tight = t => t.replace(/\s+/g, ''), h = page(at), folded = h.slice(h.indexOf('<details class="part">'), h.lastIndexOf('</details>')), seen = tight(plain(folded)), raw = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8').replace(/^---[\s\S]*?\n---\n/, '').replace(/^#\s.*$/m, ''), md = raw.replace(/```mermaid[\s\S]*?```/g, '').replace(/^```\w*$/gm, '').replace(/<\/?(?:div|span)\b[^>]*>/g, '\n').replace(/&amp;/g, '&');
     assert.equal((folded.match(/<figure class="diagram"/g) || []).length, (raw.match(/^```mermaid/gm) || []).length, `${at}: a diagram is missing`);
     let n = 0;
     for (const line of md.split('\n')) {
@@ -463,4 +463,84 @@ test('the Organize and Sustain pages sign, stop, count and time as their text an
   // money: the CFO sets the limit, the CAIO divides it
   assert.match(rights, /The CFO sets the overall limit\. Within it, enterprise-level AI investment decisions sit with the CAIO/);
   for (const p of ['operating-model/caio-mandate', 'operating-model/coordination', 'transformation/roadmap']) assert.doesNotMatch(md(p), /CFO allocates|investment allocation decisions|Rebalance Decision \| CAIO \/ CFO/, `${p}: who divides the money`);
+});
+
+test('the framework page and the Proof pages grade, sign, order and add up as the live pages do', () => {
+  const md = at => fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8'), raw = at => readPicturePage(at).html, show = at => plain(raw(at));
+  const T = path.join(ROOT, 'static', 'proof', 'templates'), form = n => fs.readFileSync(path.join(T, `${n}.md`), 'utf-8');
+  const table = (text, first) => { const i = text.indexOf(first); assert.ok(i >= 0, `no table "${first}"`); return text.slice(i).split('\n\n')[0].split('\n').filter(l => !/^\|[-| ]+\|$/.test(l)).map(l => l.split('|').slice(1, -1).map(c => c.replace(/\*\*/g, '').trim())); };
+
+  // the risk level has a name, not a number: the numbers run the other way in the framework
+  const files = fs.readdirSync(path.join(ROOT, 'content', 'proof')).map(f => [f, md(`proof/${f.replace(/\.md$/, '')}`)]).concat(fs.readdirSync(T).map(f => [f, form(f.replace(/\.md$/, ''))]), [['framework.md', md('framework')]]);
+  for (const [f, text] of files) assert.doesNotMatch(text, /\bTiers? \d|risk tier\b|sum the (four|five) scores|lowest risk/i, f);
+
+  // who signs: Decision Rights is the master, for the risk sheet, its form, the form of the gate, the agents and the checklists
+  const listed = Object.fromEntries([...md('operating-model/decision-rights').matchAll(/^- \*\*(Low|Medium|High|Critical) risk:\*\* (.+)$/gm)].map(m => [m[1], m[2]]));
+  const WHO = { 'team lead': /team lead/i, 'business owner': /business owner/i, CAIO: /CAIO|Chief AI Officer/, unit: /head of the (business )?unit/, committee: /risk committee/i, CISO: /CISO|security chief/, dpo: /data protection officer/ };
+  const signers = s => Object.keys(WHO).filter(k => WHO[k].test(s)), master = Object.fromEntries(Object.entries(listed).map(([k, v]) => [k, signers(v)]));
+  assert.deepEqual(master, { Low: ['team lead'], Medium: ['team lead', 'business owner'], High: ['CAIO', 'unit'], Critical: ['committee', 'CISO', 'dpo'] });
+  const page = md('proof/decision-artifacts'), sheet = form('risk-classification-worksheet');
+  for (const [name, text, first, col] of [['page', page, '| Level | Who Confirms the Level |', 2], ['form', sheet, '| Level | Who Confirms the Level |', 2], ['gate form', form('phase-gate-review-template'), '| Risk Level | Who Signs |', 1]]) {
+    const rows = table(text, first).slice(1); assert.deepEqual(rows.map(r => r[0]), ['Low', 'Medium', 'High', 'Critical'], name);
+    for (const r of rows) assert.deepEqual(signers(r[col]), master[r[0]], `${name}, ${r[0]}: ${r[col]}`);
+  }
+  const adr = md('proof/decision-records').split(/^## ADR-003/m)[1].split(/^## /m)[0], kind = k => adr.match(new RegExp(`^\\*\\*${k}\\.\\*\\* (.+)$`, 'm'))[1];
+  assert.ok(/High risk at least/.test(kind('It reads')) && /High risk at least, the same two signatures/.test(kind('It prepares')) && /no person has read it, the system is critical/.test(kind('It prepares')) && /Critical risk/.test(kind('It acts')) && /single field in the customer database is enough/.test(kind('It acts')));
+  assert.deepEqual([signers(kind('It reads')), signers(kind('It acts'))], [master.High, master.Critical]);
+  const li = [...raw('proof/decision-records').match(/<ul class="three">[\s\S]*?<\/ul>/)[0].matchAll(/<b>([^<]+)<\/b><span>([^<]+)<\/span>/g)].map(m => [m[1], m[2]]);
+  assert.deepEqual(li.map(x => x[0]), ['It reads', 'It prepares', 'It acts']); assert.ok(/^High risk at least/.test(li[0][1]) && /High risk at least, the same two sign/.test(li[1][1]) && /^Critical/.test(li[2][1]));
+  assert.deepEqual([signers(li[0][1]), signers(li[2][1])], [master.High, master.Critical]);
+  const lists = md('proof/checklists'), agent = lists.match(/^- \[ \] The release is documented and signed\. (.+?) (If it may change .+)$/m);
+  assert.deepEqual([signers(agent[1]), signers(agent[2])], [master.High, master.Critical]);
+  const gate = lists.match(/The release is signed for its level of risk\*\* \(hard stop\): (.+)$/m)[1].split('; ');
+  assert.deepEqual(gate.map(signers), [['team lead'], ['business owner'], master.High, master.Critical]); assert.match(gate[1], /^medium, also the business owner$/, 'at medium risk two sign');
+
+  // as many points nobody can waive on show as in the text, and the stop is one of them
+  const hard = lists.split(/^## 3\. /m)[1].split(/^## /m)[0].match(/\(hard stop\)(?=$|:)/gm), seen = [...raw('proof/checklists').match(/<ul class="checks">[\s\S]*?<\/ul>/)[0].matchAll(/<li>/g)];
+  assert.equal(seen.length, hard.length); assert.match(lists, /every critical system that customers deal with, has an emergency stop that has been tried\*\* \(hard stop\)/);
+
+  // who may stop an agent, how fast, how often it is tried
+  for (const [n, text] of [['checklists', lists], ['records', adr]]) assert.ok(/operator on call, the incident lead and the system owner can each/.test(text) && /15 minutes/.test(text) && /every quarter,? and after every change/.test(text), n);
+  assert.match(show('proof/checklists'), /operator on call, the person leading the incident and the owner of the system can each stop an agent without asking\. It stands still within 15 minutes\.\s+Test that every quarter, and after every change to the agent/);
+
+  // five questions, the worst answer counts: page, form and picture ask the same, and the example is graded by its own rule
+  const ask = t => table(t, '| Question | Low | Medium | High | Critical |'), five = ask(page).slice(1).map(r => r[0]), RANK = ['Low', 'Medium', 'High', 'Critical'];
+  assert.equal(five.length, 5); assert.deepEqual(ask(sheet), ask(page), 'the form and the page define the levels alike');
+  assert.deepEqual([...raw('proof/decision-artifacts').match(/<ol class="checks steps">[\s\S]*?<\/ol>/)[0].matchAll(/<li>([^<]+)<\/li>/g)].map(m => m[1]), five);
+  const example = table(page, '| Question | Answer | Why |').slice(1); assert.deepEqual(example.slice(0, 5).map(r => r[0]), five); for (const x of example) assert.ok(RANK.includes(x[1]), `"${x[1]}" is no level of risk`);
+  assert.equal(example[5][1], RANK[Math.max(...example.slice(0, 5).map(r => RANK.indexOf(r[1])))], 'the worst answer sets the level');
+  for (const t of [page, sheet]) assert.ok(/The worst answer sets the level/.test(t) && /Nobody may lower it/.test(t) && /prohibits/.test(t) && /higher of the two results counts/.test(t));
+  assert.match(show('proof/decision-artifacts'), /is it allowed at all\?/); assert.match(page, /it can no longer move money\. .+“how much does it decide alone” went from critical to high, .+The other four stayed high, and no exception applies\. So the level is high, and the CAIO and the head of claims sign the release/); assert.match(page, /the system is critical again\. Then the risk committee and the CISO sign, and the data protection officer too/);
+  assert.deepEqual(example.slice(0, 5).map(r => r[1]), ['Critical', 'High', 'High', 'High', 'High'], 'the text says that one answer changed and four stayed high');
+
+  // the same system has the same level in the memo, in the inventory and at its gate; credit is always critical
+  const memo = table(page, '| Use Case | Stage | Spend (YTD) |'), inv = table(page, '| Model / System |'), level = Object.fromEntries(memo.slice(1).map(r => [r[0].toLowerCase(), r[4]])), at = inv[0].indexOf('Risk Level');
+  const GRADED = { 'credit underwriting assist': 'Critical', 'claims triage': 'High', 'procurement spend analysis': 'Medium', 'customer churn prediction': 'High', 'contract review assist': 'Critical' };
+  for (const [n, want] of Object.entries(GRADED)) { const r = inv.slice(1).filter(x => x[0].toLowerCase() === n); assert.equal(r.length, 1, `${n}: once in the inventory`); assert.deepEqual([level[n], r[0][at]], [want, want], n); const [inMemo, inList] = [memo.find(x => x[0].toLowerCase() === n)[1], r[0][inv[0].indexOf('Deployment Status')]]; assert.ok(inMemo.startsWith(inList), `${n}: ${inMemo} in the memo, ${inList} in the inventory`); }
+  assert.equal(inv.length - 1, 5); for (const r of inv.slice(1)) if (r[at] === 'Medium') assert.doesNotMatch(r.at(-1), /GDPR|supervision/, `${r[0]}: personal data or supervision means high at least`); assert.match(page, /\*\*Risk Level:\*\* Critical/);
+
+  // the memo: decisions first, then the four pages of Board Reporting, in the sample, in the form and in the checklist; and its sums are right
+  const order = [...md('measurement/board-reporting').matchAll(/^### Section \d: (.+)$/gm)].map(m => m[1]); assert.equal(order.length, 4);
+  const sample = page.split(/^## Board AI Status Memo$/m)[1].split(/^## /m)[0];
+  assert.deepEqual([...sample.matchAll(/^### (.+)$/gm)].map(m => m[1]), ['Decisions We Need From You', ...order]);
+  assert.deepEqual([...form('board-memo-template').matchAll(/^## \d\. (.+)$/gm)].map(m => m[1]), ['Decisions We Need From You', ...order]);
+  assert.match(lists, /opens with the decisions the board has to make, followed by portfolio, risk, value and strategy/);
+  const money = s => Math.round(parseFloat(s.replace(/[$M]/g, '')) * 10), value = table(page, '| Use Case | Before | Now |');
+  const sum = value[0].indexOf('Measured in Q1, Signed by Finance'); assert.ok(sum > 0);
+  for (const r of value.slice(1)) assert.equal(memo.find(m => m[0] === r[0])[5], r[sum], `${r[0]}: the same value in both tables`);
+  for (const [rows, col] of [[memo, 2], [memo, 3], [memo, 5], [value, sum]]) { const all = rows.slice(1).map(r => r[col]).filter(c => /^\$/.test(c)).map(money); assert.equal(all.slice(0, -1).reduce((a, b) => a + b, 0), all.at(-1), `the column "${rows[0][col]}" does not add up`); }
+  assert.ok(sample.includes(`brought in ${value.at(-1)[sum]} in Q1`) && sample.includes(`against ${memo.at(-1)[2]} spent`) && sample.includes(`${(money(value.at(-1)[sum]) / money(memo.at(-1)[2])).toFixed(1)} times what was spent`), 'the sentence and the tables');
+  assert.ok(raw('proof/decision-artifacts').includes(`<b>${value.at(-1)[sum]}</b>`) && /The numbers are invented/.test(show('proof/decision-artifacts')));
+
+  // the cases: every result is called illustrative where it stands, and the piles of the first one add up
+  assert.deepEqual(raw('proof/case-studies').match(/<b>[^<]*[Rr]esult[^<]*<\/b>/g), Array(4).fill('<b>Illustrative result</b>')); assert.match(show('proof/case-studies'), /numbers are illustrative/);
+  const first = md('proof/case-studies'), [invest, keep, merge, off] = first.match(/(\d+) were classified as strategic, (\d+) as maintain, (\d+) as candidates for consolidation, and (\d+) for exit/).slice(1).map(Number), left = +first.match(/collapsed into (\d+) surviving/)[1];
+  assert.deepEqual([invest + keep + merge + off, invest + keep + left], [253, 89]);
+
+  // the framework page: seven disciplines in the order of the site, four stages by the names the diagnostic gives, no empty place for a drawing
+  const seven = [...raw('framework').match(/<ol class="named seven">[\s\S]*?<\/ol>/)[0].matchAll(/<b><a href="[^"]*\/([a-z]+)\/">(\w+)<\/a><\/b>/g)].map(m => [m[1], m[2]]);
+  assert.deepEqual(seven, [...md('framework').matchAll(/^\| \[(\w+)\]\(\/enterprise-ai\/([a-z]+)\/\)/gm)].map(m => [m[2], m[1]])); assert.equal(seven.length, 7);
+  const tool = [...fs.readFileSync(path.join(ROOT, 'js', 'tools', 'readiness.js'), 'utf-8').split('var TIERS')[1].split('];')[0].matchAll(/name: '(\w+)'/g)].map(m => m[1]);
+  assert.deepEqual([...raw('framework').match(/<ol class="four even">[\s\S]*?<\/ol>/)[0].matchAll(/<b>(\w+)<\/b>/g)].map(m => m[1]), tool); assert.deepEqual([...md('framework').matchAll(/^### Stage \d: (\w+)/gm)].map(m => m[1]), tool);
+  for (const at of told()) assert.doesNotMatch(fs.readFileSync(path.join(DIST, at, 'index.html'), 'utf-8'), /class="interactive-mount[^"]*"[^>]*><\/div>/, `${at}: an empty place for a drawing`);
 });

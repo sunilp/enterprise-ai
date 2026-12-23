@@ -2,18 +2,21 @@
 title: The operating system on one page
 description: "Seven disciplines, the questions they answer, the decisions they own, and where to read. Plus the five operating principles and four maturity stages that run through them."
 slug: framework
-layout: showcase
+layout: standard
 og_title: The operating system on one page
 og_description: "Seven disciplines, the questions they answer, the decisions they own, and where to read."
 group: start
 order: 1
 dek: "Seven disciplines, the questions they answer, the decisions they own, and where to read."
+summary:
+  decide: Which of the seven disciplines holds the program back, and who in the leadership team answers for each.
+  cost: "Without the whole in view, every function repairs its own part, and the program stalls in the places between them."
+  metric: "Each of the seven questions has one named owner and an answer you can show in writing."
 ---
 
-<section class="showcase-hero">
-  <h1>The operating system on one page</h1>
-  <p class="hero-thesis">Enterprise AI does not fail because of technology. It fails because organizations deploy AI without the management system to convert capability into results. This page is that system in one view: seven disciplines, each owning a question the leadership team has to answer.</p>
-</section>
+# The operating system on one page
+
+Enterprise AI does not fail because of technology. It fails because organizations deploy AI without the management system to convert capability into results. This page is that system in one view: seven disciplines, each owning a question the leadership team has to answer.
 
 ## The seven disciplines
 
@@ -38,8 +41,6 @@ The firms that capture value from AI do not have better models. They make better
 - They measure AI in business terms, not usage terms.
 - They govern agents as delegated authority, not enhanced software.
 
-<div id="framework-principles" class="interactive-mount content-wide"></div>
-
 ## Five operating principles that run through all seven
 
 ### Principle 1: Operating Model Before Technology
@@ -61,7 +62,7 @@ Governance is not a policy document reviewed annually. It is an operating system
 
 **What this means in practice:**
 - A three-layer architecture: policy (what is allowed), process (how to get approved), technical (automated enforcement)
-- Risk-tiered approval: low-risk AI (internal copilots) gets approved in hours; high-risk AI (customer-facing decisions) gets multi-stakeholder review
+- Approval that follows the risk: low-risk AI (search inside the company) gets approved in hours; critical AI (who gets credit) goes to the risk committee
 - Self-service risk assessment for standard patterns so teams stop routing around governance
 - An incident response playbook exists before the first incident occurs
 
@@ -75,7 +76,7 @@ Most AI investment concentrates in the System of Intelligence (models, knowledge
 
 **What this means in practice:**
 - A seven-layer capability stack from infrastructure through applications, with clear ownership at each layer
-- A control architecture (identity, entitlements, audit, policy enforcement, human override, observability) that functions as the nervous system across all layers
+- A control architecture (identity, entitlements, audit, policy enforcement, human override, retention, observability) that functions as the nervous system across all layers
 - Four deployment patterns (assistive, workflow automation, agentic, regulated human-in-loop) with differentiated control requirements for each
 - Data foundation that is AI-ready, not just analytically adequate
 
@@ -99,7 +100,7 @@ The measurement gap is where CFOs lose confidence and AI budgets get cut. In a 2
 
 ### Principle 5: Workforce Designed for Human-Agent Collaboration
 
-AI does not replace roles. It reshapes the composition of work within roles. Organizations that plan for this retain institutional knowledge. Those that do not discover the gap when the AI works but no one trusts it.
+AI rarely replaces a whole role. It reshapes the composition of work within roles: some shrink, some grow, and new ones appear. Organizations that plan for this retain institutional knowledge. Those that do not discover the gap when the AI works but no one trusts it.
 
 **What this means in practice:**
 - Role impact assessment integrated into the AI roadmap, not treated as an afterthought
@@ -115,9 +116,7 @@ AI does not replace roles. It reshapes the composition of work within roles. Org
 
 ## Four maturity stages
 
-<div id="framework-maturity" class="interactive-mount content-wide"></div>
-
-Organizations move through four stages. Each stage has a defining characteristic, a primary risk, and a set of decisions that must be made before advancing.
+Organizations move through four stages. They carry the same names and scores as the four results of the [Readiness Diagnostic](/enterprise-ai/assessment/tool/). The [Maturity Model](/enterprise-ai/assessment/maturity-model/) describes the same road in five levels. Each stage has a defining characteristic, a primary risk, and a set of decisions that must be made before advancing.
 
 ### Stage 1: Foundational (Score 1.0-2.0)
 
@@ -203,3 +202,17 @@ The commitment is not in question. The conversion is. Full source list and metho
 ## The operating system in one sentence
 
 The firms that win with AI are not the ones with the smartest models. They are the ones with the strongest operating architecture for deploying, governing, measuring, and evolving AI at enterprise scale. This is not a technology thesis. It is a management thesis.
+
+---
+
+## Sources
+
+1. Gartner. "Gartner Forecasts Worldwide AI Spending to Grow 47% in 2026." Press release, May 19, 2026.
+2. S&P Global Market Intelligence. "Voice of the Enterprise: AI & Machine Learning, Use Cases 2025." Survey of 1,006 respondents in North America and Europe, 2025.
+3. Boston Consulting Group. "Are You Generating Value from AI? The Widening Gap." September 2025. Study of more than 1,250 companies.
+4. Boston Consulting Group. "AI Radar 2026: As AI Investments Surge, CEOs Take the Lead." January 15, 2026. Survey of 2,360 executives across 16 markets and nine industries, including 640 CEOs.
+5. Gartner. "Gartner Predicts 30% of Generative AI Projects Will Be Abandoned After Proof of Concept By End of 2025." Press release, July 29, 2024.
+6. McKinsey & Company. "The State of AI in 2025: Agents, Innovation, and Transformation." November 5, 2025. Survey of 1,993 respondents across 105 countries.
+7. Forbes Research. "AI's ROI Reality Check: Are Companies Measuring What Matters?" October 8, 2025. Survey of 1,075 C-suite members.
+
+For the complete source list and methodology, see [Sources & Methodology](sources.md).

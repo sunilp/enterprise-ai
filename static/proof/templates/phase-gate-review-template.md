@@ -3,6 +3,7 @@
 **Project:** _[Project or initiative name]_
 **Phase completing:** _[Discovery / Pilot / Scale / Production]_
 **Phase entering (if approved):** _[Pilot / Scale / Production / N/A]_
+**Risk level:** _[Low / Medium / High / Critical]_
 **Review date:** _[Date]_
 **Review chair:** _[Name, Role]_
 **Attendees:** _[Names and roles]_
@@ -46,10 +47,10 @@ _Confirm each governance requirement was satisfied before this gate closes. Mark
 
 | Requirement | Applicable? | Status | Owner | Notes |
 |---|---|---|---|---|
-| Risk classification completed and documented | _[Yes / N/A]_ | _[Complete / Incomplete]_ | | |
+| Risk level set with the worksheet, confirmed and documented | _[Yes / N/A]_ | _[Complete / Incomplete]_ | | |
 | Data privacy impact assessment completed | _[Yes / N/A]_ | _[Complete / Incomplete]_ | | |
 | Model or system validation results reviewed | _[Yes / N/A]_ | _[Complete / Incomplete]_ | | |
-| Human oversight controls defined and tested | _[Yes / N/A]_ | _[Complete / Incomplete]_ | | |
+| Human oversight and the emergency stop defined and tested | _[Yes / N/A]_ | _[Complete / Incomplete]_ | | |
 | Regulatory obligations identified and mapped | _[Yes / N/A]_ | _[Complete / Incomplete]_ | | |
 | Incident response procedure defined | _[Yes / N/A]_ | _[Complete / Incomplete]_ | | |
 | Business owner formally accepts accountability | _[Yes / N/A]_ | _[Complete / Incomplete]_ | | |
@@ -59,19 +60,19 @@ Governance gaps carried forward: _[List outstanding items or write "None."]_
 
 ---
 
-## Go / No-Go Recommendation
+## Recommendation: Go, Not Yet or Stop
 
 _The review chair records the panel's recommendation. All dissenting views must be noted._
 
-**Recommendation:** _[ Go / No-Go / Conditional Go ]_
+**Recommendation:** _[ Go / Not yet (at most six more weeks) / Stop ]_
 
-**Rationale:** _[Two to four sentences. Reference specific evidence from the phase objectives assessment and governance checklist. If Conditional Go, state the exact conditions that must be met before transition proceeds.]_
+**Rationale:** _[Two to four sentences. Reference specific evidence from the phase objectives assessment and governance checklist. If Not yet, say exactly what is missing, who delivers it and by when.]_
 
-**Conditions (if Conditional Go):**
+**What is missing (if Not yet):**
 
-1. _[Condition -- Owner -- Due date]_
-2. _[Condition -- Owner -- Due date]_
-3. _[Condition -- Owner -- Due date]_
+1. _[What is missing -- Owner -- Due date]_
+2. _[What is missing -- Owner -- Due date]_
+3. _[What is missing -- Owner -- Due date]_
 
 **Dissenting views:** _[Record any panel member who disagrees with the recommendation, and their stated reason. Write "None" if unanimous.]_
 
@@ -79,7 +80,7 @@ _The review chair records the panel's recommendation. All dissenting views must 
 
 ## Conditions for Next Phase
 
-_Regardless of Go/No-Go, record what must be true at the start of the next phase. These become the objectives that the next gate will assess._
+_Whatever the recommendation, record what must be true at the start of the next phase. These become the objectives that the next gate will assess._
 
 | Condition | Owner | Target date |
 |---|---|---|
@@ -94,12 +95,23 @@ _These conditions are not aspirational. They are the minimum bar for the next ph
 
 ## Sign-off
 
+**The gate**
+
 | Role | Name | Decision | Date |
 |---|---|---|---|
-| Review Chair | | _[Approved / Rejected / Conditional]_ | |
-| Business Owner | | _[Approved / Rejected / Conditional]_ | |
-| Risk / Compliance | | _[Approved / Rejected / Abstain]_ | |
-| Technical Lead | | _[Approved / Rejected / Abstain]_ | |
-| AI Programme Lead | | _[Approved / Rejected / Abstain]_ | |
+| Review Chair | | _[Go / Not yet / Stop]_ | |
+| Business Owner | | _[Go / Not yet / Stop]_ | |
+| Risk / Compliance | | _[Go / Not yet / Stop]_ | |
+| Technical Lead | | _[Go / Not yet / Stop]_ | |
+| AI Programme Lead | | _[Go / Not yet / Stop]_ | |
 
-_A Conditional approval requires all conditions in the section above to be independently verified before phase transition occurs. The review chair is accountable for that verification._
+**The release** _(only if the system goes live or reaches more people. The risk level decides who signs.)_
+
+| Risk Level | Who Signs | Name | Date |
+|---|---|---|---|
+| Low | Team lead | | |
+| Medium | Team lead and business owner | | |
+| High | CAIO and head of the business unit | | |
+| Critical | Risk committee and CISO, plus the data protection officer if personal data is involved | | |
+
+_"Not yet" keeps the gate shut. When the missing points are done, the panel looks again. The review chair answers for that._

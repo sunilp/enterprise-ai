@@ -26,10 +26,12 @@
     spot.focus({ preventScroll: true });
   }
   window.addEventListener('hashchange', openLinked);
-  // a second press on the same link does not change the address, so listen for the press too
+  // a second press on the same link does not change the address, so listen for the press too.
+  // The browser's own jump would take the focus away again, so it stays out of it
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (a && a.getAttribute('href') === location.hash) openLinked();
+    if (!a || a.getAttribute('href') !== location.hash || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); openLinked();
   });
   openLinked();
   label();

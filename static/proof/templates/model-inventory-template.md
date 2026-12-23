@@ -11,7 +11,7 @@
 
 _Add one row per deployed or actively piloted AI model. Include both purchased/vendor models and internally developed models._
 
-| Model ID | Model Name | Model Type | Vendor / Developer | Business Owner | Technical Owner | Use Case Description | Deployment Environment | Risk Tier | Regulatory Exposure | Data Classification | Training Data Cutoff | Last Validation Date | Next Review Date | Status | Notes |
+| Model ID | Model Name | Model Type | Vendor / Developer | Business Owner | Technical Owner | Use Case Description | Deployment Environment | Risk Level | Regulatory Exposure | Data Classification | Training Data Cutoff | Last Validation Date | Next Review Date | Status | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | _[ID]_ | | | | | | | | | | | | | | | |
 | | | | | | | | | | | | | | | | |
@@ -48,8 +48,8 @@ One to two sentences describing what decision or process the model supports. Be 
 **Deployment Environment**
 Where the model runs. Values: `Production`, `Staging`, `Pilot`, `Development`, `Decommissioned`.
 
-**Risk Tier**
-The organisation's internal risk classification. Align to your risk classification framework. Typical values: `Tier 1 (Standard)`, `Tier 2 (Enhanced)`, `Tier 3 (Senior Approval and Audit)`, `Tier 4 (Board Oversight)`, `Tier 2 (High)`, `Tier 3 (Moderate)`, `Tier 4 (Low)`. See the Risk Classification Worksheet for scoring guidance.
+**Risk Level**
+`Low`, `Medium`, `High` or `Critical`. Take it from the Risk Classification Worksheet: the worst answer sets the level, and some uses are critical whatever the answers say.
 
 **Regulatory Exposure**
 List applicable regulations or frameworks. Examples: `EU AI Act (High-Risk)`, `SR 11-7`, `GDPR`, `FCA`, `HIPAA`, `None`. Record "None" explicitly rather than leaving blank.
@@ -76,14 +76,16 @@ Any material information not captured in other fields. Examples: known limitatio
 
 ## Review Cadence
 
-_Set review frequency based on risk tier. Adjust to fit your organisation's governance calendar._
+_Set review frequency based on risk level. Adjust to fit your organisation's governance calendar, but do not go below it._
 
-| Risk Tier | Minimum Review Frequency | Trigger for Immediate Review |
+| Risk Level | Minimum Review Frequency | Trigger for Immediate Review |
 |---|---|---|
-| Tier 4 (Board Oversight) | Quarterly | Any performance degradation, regulatory change, or material incident |
-| Tier 3 (Senior Approval and Audit) | Semi-annually | Performance degradation exceeding defined thresholds, or regulatory change |
-| Tier 2 (Enhanced) | Annually | Material change to the business process the model supports |
-| Tier 1 (Standard) | Annually | Significant change in deployment context |
+| Critical | Every quarter | Any performance degradation, or a material incident |
+| High | Twice a year | Performance degradation exceeding defined thresholds, or a material incident |
+| Medium | Once a year | Change to the business process the model supports, or a material incident |
+| Low | Once a year, as a self-check | Change in where or how it is used, or a material incident |
+
+**At every level, check the risk level again at each review and as soon as one of these changes:** the model, the supplier, the instructions, the purpose, the data, the freedom to act, or the rules that apply.
 
 _A "material incident" includes: model output causing customer harm, regulatory inquiry, significant accuracy degradation, or identification of bias affecting a protected characteristic._
 
