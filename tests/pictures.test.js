@@ -218,16 +218,16 @@ test('a milestone stands at the date the timeline gives it', () => {
   for (const [, d, say] of stones) assert.ok(SAYS[d][0].test(digits(say).toLowerCase()) && (when[d] || '').includes(SAYS[d][1]), `${d}: the timeline says "${when[d]}", not "${say}"`);
 });
 
-test('each layer of the governance architecture leads to its guide step and its file', () => {
+test('each layer of the governance architecture leads a leader to one file and the team to one step', () => {
   const { html } = readPicturePage('governance/architecture'), names = part => [...part.matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]);
   const build = html.match(/<section class="in idea build">[\s\S]*?<\/section>/)?.[0] || assert.fail('no section "build"');
   assert.deepEqual(names(build), names(html.match(/<section class="in opening">[\s\S]*?<\/section>/)[0]), 'the same three layers in the same order');
   for (const li of build.match(/<li>[\s\S]*?<\/li>/g)) {
     const L = 'https://agenticlab.sunilprakash.com/governance/', F = 'https://github.com/sunilp/ai-governance-framework/';
     assert.deepEqual([...li.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2]]), {
-      Policy: [[`${L}02-mandate-and-one-page-policy/`, 'Guide, step 2: policy'], [`${F}blob/main/templates/ai-policy.md`, 'AI policy template']],
-      Process: [[`${L}09-gates-between-idea-and-production/`, 'Guide, step 9: gates'], [`${F}blob/main/framework/governance-operations/governance-workflow.md`, 'Governance workflow']],
-      Technical: [[`${L}20-build-governance-into-the-platform/`, 'Guide, step 20: platform'], [`${F}tree/main/reference-implementations/governance-gate`, 'Governance gate']],
+      Policy: [[`${F}blob/main/templates/ai-policy.md`, 'AI policy template'], [`${L}02-mandate-and-one-page-policy/`, 'For your team: step 2']],
+      Process: [[`${F}blob/main/framework/operating-model/roles-responsibilities.md#approvals-by-tier`, 'Who approves what'], [`${L}09-gates-between-idea-and-production/`, 'For your team: step 9']],
+      Technical: [[`${F}blob/main/templates/board-ai-risk-report.md`, 'Quarterly report for the board'], [`${L}10-evidence-that-blocks-releases/`, 'For your team: step 10']],
     }[names(li)[0]]);
   }
 });
