@@ -297,7 +297,7 @@ test('every number and every old story on show has its source', () => {
       const [, author, work, book, kind, n] = intro ? [0, intro[1], intro[2], intro[3], 'introduction', ''] : story.match(/<cite>(\w+), ([^,<]+), (?:book (\d+), )?(section|letter|chapter)s? (\d+(?:(?:, | and )\d+)*)<\/cite>/) || assert.fail(`${at}: an old story without its passage: ${story.slice(0, 80)}`);
       const parts = n.match(/\d+/g) || [];
       assert.equal(new Set(parts).size, parts.length, `${at}: a passage is named twice: ${n}`);
-      for (const x of parts) assert.ok(books.some(l => l.includes(author) && l.includes(work) && (!book || new RegExp(`Book ${book}\\b`).test(l)) && new RegExp(`${kind}s? [^.]*\\b${x}\\b`).test(l)), `${at}: ${author}, ${kind} ${x} is not on the sources page`);
+      for (const x of parts) assert.ok(books.some(l => l.includes(author) && l.includes(work) && new RegExp(book ? `Book ${book}, ${kind}s? (?:\\d+(?:, | and ))*${x}\\b` : `${kind}s? [^.]*\\b${x}\\b`).test(l)), `${at}: ${author}, ${kind} ${x} is not on the sources page`);
       const told = digits(books.find(l => l.includes(author) && l.includes(work)));
       for (const [, old, what] of digits(story.replace(/<cite>[\s\S]*/, '')).matchAll(/(\d[\d,]*)(?: ([a-z]+))?/g)) {
         assert.ok(figure(old, told), `${at}: the sources page does not say ${old} for ${author}`);

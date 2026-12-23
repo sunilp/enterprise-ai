@@ -41,7 +41,7 @@ Consider a contract review process where AI reduces attorney review time from fo
 - Option B: The attorney uses the time to add more commentary to each contract, conduct more thorough due diligence, and attend more client calls. Quality may improve. Cost does not change. This is effort redistribution.
 - Option C: The attorney does approximately the same work in a shorter day and finishes earlier. That may be good for the attorney. It does not show in the accounts.
 
-Only Option A leads to the accounts, and only if the extra contracts bring in revenue or save a cost you would have had. Option B can pay off later, when better quality wins or keeps business, but you have to measure that separately. Without deliberate redesign, Options B and C are what you tend to get.
+Option A leads straight to the accounts, but only if the extra contracts bring in revenue or save a cost you would have had. Option B can pay off later, when better quality wins or keeps business, but you have to measure that separately. Without deliberate redesign, Options B and C are what you tend to get.
 
 Workflow redesign means defining, in advance, what the recaptured time will be used for. This is a management decision, not a technology decision.
 

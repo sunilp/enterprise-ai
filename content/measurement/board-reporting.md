@@ -155,7 +155,7 @@ Output: an action log with owners and deadlines.
 
 ### When a Serious Incident Happens
 
-A serious AI incident does not wait for the quarter. In the AI Governance Framework, the board's risk committee hears of [material incidents](https://github.com/sunilp/ai-governance-framework/blob/main/framework/operating-model/board-reporting.md#material-incident-criteria) within 24 hours. The list covers every incident of the highest severity, harm to customers, large losses, long outages of critical systems, safety controls that were bypassed, and anything that has to be reported to a regulator. Press coverage or a question from a regulator goes to the committee at once. Agree on your own list before you need it.
+A serious AI incident does not wait for the quarter. In the AI Governance Framework, the board's risk committee hears of [material incidents](https://github.com/sunilp/ai-governance-framework/blob/main/framework/operating-model/board-reporting.md#material-incident-criteria) within 24 hours. The list covers every incident of the highest severity, harm to customers, large losses, long outages of critical systems, safety controls that were bypassed, and anything that has to be reported to a regulator. Press coverage, a story spreading on social media or a question from a regulator goes to the committee at once. A breach of personal data follows the notification policy you already have. Agree on your own list before you need it.
 
 ---
 
