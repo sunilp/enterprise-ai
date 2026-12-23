@@ -13,7 +13,7 @@ summary:
 ---
 # Board Reporting
 
-Less than 30% of AI leaders report that their CEO is happy with the return on AI investment, despite an average spend of $1.9 million on GenAI initiatives in 2024 (Gartner, 2025). The problem is rarely the technology. It is almost always the reporting. Leadership teams are receiving updates that describe model performance instead of business performance, pilot counts instead of P&L impact, and activity trends instead of strategic progress.
+Less than 30% of AI leaders report that their CEO is happy with the return on AI investment, despite an average spend of $1.9 million on GenAI initiatives in 2024 (Gartner, 2025). Part of the problem is what gets reported. Too many updates describe model performance instead of business performance, pilot counts instead of P&L impact, and activity trends instead of strategic progress.
 
 Boards do not need to know your model accuracy. They need to know whether the business is better off.
 
@@ -36,7 +36,9 @@ The gap between what boards need and what AI teams typically report is wide. Clo
 
 ## The Board-Ready AI Dashboard
 
-A board-ready AI report is not a slide deck full of charts. It is a structured view of four things: portfolio health, risk posture, value delivered, and strategic alignment. Each section should fit on one page. The entire report should be readable in fifteen minutes.
+A board-ready AI report is not a slide deck full of charts. It is a structured view of four things: portfolio health, risk posture, value delivered, and strategic alignment. Each section should fit on one page. Put the decisions you need on a page of their own, in front. That makes five pages at most, readable in fifteen minutes.
+
+For a filled-in sample, see the [Board AI Status Memo](../proof/decision-artifacts.md#board-ai-status-memo). For the risk page, the open AI Governance Framework has a [quarterly AI risk report](https://github.com/sunilp/ai-governance-framework/blob/main/templates/board-ai-risk-report.md) with the fields a risk committee needs.
 
 ### Section 1: Portfolio Health
 
@@ -46,6 +48,7 @@ Show the current state of the AI initiative portfolio in a single view.
 |---|---|
 | Initiatives by stage | How many are in discovery, pilot, scaling, production |
 | Investment to date | Cumulative spend by initiative or category |
+| Spend vs. budget | Actual spend against budget, large overruns and the latest forecast |
 | Investment vs. return | Side-by-side of spend and realized value by cohort |
 | Portfolio age | How long initiatives have been at each stage (flags stalled pilots) |
 
@@ -54,10 +57,10 @@ quadrantChart
     title AI Portfolio: Investment vs. Return
     x-axis Low Investment --> High Investment
     y-axis Low Return --> High Return
-    quadrant-1 Scale
+    quadrant-1 Continue
     quadrant-2 Accelerate
     quadrant-3 Exit
-    quadrant-4 Review
+    quadrant-4 Redirect
     Customer Support AI: [0.3, 0.7]
     Contract Review: [0.6, 0.8]
     Demand Forecasting: [0.7, 0.4]
@@ -82,7 +85,7 @@ Most AI leaders are reluctant to report shadow AI exposure because it implies lo
 
 ### Section 3: Value Delivered
 
-This is the section most AI reports get wrong. Present realized value only. Do not blend actuals with projections without clearly labeling both.
+This is the easiest section to get wrong. Present realized value only. Show projections separately, and never add the two together.
 
 For each production use case, report:
 
@@ -91,12 +94,17 @@ For each production use case, report:
 - Current value (post-AI)
 - Delta (the measured improvement)
 - Confidence level in the attribution
+- The line of the accounts it moves: revenue, cost or margin
 
-| Use Case | Baseline | Current | Delta | Attribution Confidence |
-|---|---|---|---|---|
-| Contract review | 4.2 hrs/contract | 1.6 hrs/contract | -62% cycle time | High (controlled pilot) |
-| Support resolution | 14.3 min MTTR | 9.1 min MTTR | -36% resolution time | Medium (matched cohort) |
-| Invoice processing | $11.80/invoice | $4.20/invoice | -64% process cost | High (full deployment) |
+The numbers in this example are invented.
+
+| Use Case | Baseline | Current | Delta | Attribution Confidence | Line It Moves |
+|---|---|---|---|---|---|
+| Contract review | 4.2 hrs/contract | 1.6 hrs/contract | -62% cycle time | High (controlled pilot) | Cost |
+| Support resolution | 14.3 min MTTR | 9.1 min MTTR | -36% resolution time | Medium (matched cohort) | Cost |
+| Invoice processing | $11.80/invoice | $4.20/invoice | -64% process cost | Low (before and after only, nobody left to compare with) | Cost |
+
+Hours and minutes show that the work has changed. Give the amount in money as well, once finance has signed it.
 
 When results are not yet visible, report leading indicators explicitly labeled as such. See the section below on pre-result reporting.
 
@@ -125,13 +133,14 @@ Board-level and executive committee AI reporting works best on two distinct cycl
 ### Quarterly Portfolio Review (Board Level)
 
 Agenda:
-1. Portfolio health snapshot (10 minutes)
-2. Value delivered vs. investment (10 minutes)
+1. The decisions needed today, stated up front (5 minutes)
+2. Portfolio health snapshot (10 minutes)
 3. Risk posture update (5 minutes)
-4. Strategic alignment review (5 minutes)
-5. Resource and investment decisions (10 minutes)
+4. Value delivered vs. investment (10 minutes)
+5. Strategic alignment review (5 minutes)
+6. Resource and investment decisions (10 minutes)
 
-Output: a documented portfolio decision for each initiative: continue, accelerate, redirect, or exit.
+Output: a documented portfolio decision for each initiative: continue, accelerate, redirect or exit.
 
 ### Monthly Operational Review (Executive Committee)
 
@@ -143,6 +152,10 @@ Agenda:
 5. Upcoming decisions and dependencies
 
 Output: an action log with owners and deadlines.
+
+### When a Serious Incident Happens
+
+A serious AI incident does not wait for the quarter. In the AI Governance Framework, the board's risk committee hears of [material incidents](https://github.com/sunilp/ai-governance-framework/blob/main/framework/operating-model/board-reporting.md#material-incident-criteria) within 24 hours: every one of the highest severity, and any other that harms customers or has to be reported to a regulator. What is already in the press goes to the committee at once. Agree on what counts as serious before you need it.
 
 ---
 
@@ -157,8 +170,8 @@ Leading indicators are early signals that the program is on track to deliver res
 | Baseline completion | Measurement discipline is in place | % of active pilots with documented baselines |
 | Pilot velocity | Deployment capability is improving | Days from pilot approval to first user |
 | Adoption trajectory | Users are engaging with the tool | Week-over-week active user growth |
-| Workflow redesign completion | Efficiency gains will be captured | % of use cases with redesigned workflows |
-| Finance partnership | Financial attribution is established | % of pilots with finance partner sign-off |
+| Workflow redesign completion | There is a plan for the time saved | % of use cases with redesigned workflows |
+| Finance partnership | Finance has agreed how to measure the gain | % of pilots with finance partner sign-off |
 
 When leading indicators are strong and lagging indicators are absent, report it clearly: "These pilots are 90 days from first measurable outcomes. The leading indicators are tracking at or above plan. Here is what we expect to see, and here is when."
 
@@ -178,7 +191,7 @@ A board report that says "results are not yet visible, here is why, here is what
 
 **Named risks.** Every risk section should name specific risks, not generic categories. "Model hallucination in customer-facing deployments" is a named risk. "AI risks" is not.
 
-**Decisions, not updates.** Structure board material around decisions the board is being asked to make or ratify. "Here is what happened" is an update. "Here is what happened and here is what we need from you" is a board-ready report.
+**Decisions first.** Structure board material around decisions the board is being asked to make or ratify. "Here is what happened" is an update. "Here is what happened and here is what we need from you" is a board-ready report.
 
 **Consistent format.** Use the same report structure every quarter. Boards develop the ability to read reports quickly when the format is stable. Format changes force re-orientation and suggest the team is uncertain about what matters.
 

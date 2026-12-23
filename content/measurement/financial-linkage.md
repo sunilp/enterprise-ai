@@ -15,7 +15,7 @@ summary:
 
 An engineering organization rolls out a coding copilot. Adoption climbs to near-universal. The productivity gain never appears in the P&L. The CFO asks why, and nobody has a good answer.
 
-This is the most common failure mode in enterprise AI programs: efficiency gains that are real at the task level but invisible at the financial level. The gap between "AI made us faster" and "AI reduced our costs" is not a measurement gap. It is a workflow redesign gap.
+This is how an AI program loses its case with finance: efficiency gains that are real at the task level but invisible at the financial level. The gap between "AI made us faster" and "AI reduced our costs" is not a measurement gap. It is a workflow redesign gap.
 
 ---
 
@@ -35,13 +35,13 @@ Time saved by AI does not disappear. It gets redistributed. Without deliberate w
 
 ## Why Workflow Redesign Is Not Optional
 
-Consider a contract review process where AI reduces attorney review time from four hours to ninety minutes. That is a genuine 62% reduction in task time. Now ask: what happens to the 2.5 hours saved?
+Consider a contract review process where AI reduces attorney review time from four hours to ninety minutes. That cuts the task time by more than 60%. Now ask: what happens to the 2.5 hours saved?
 
-- Option A: The attorney reviews more contracts in the same day. Throughput increases. Legal capacity expands without headcount growth. This is value.
+- Option A: The attorney reviews more contracts in the same day. Throughput increases. Legal capacity expands without headcount growth, or a planned hire is no longer needed. This is value.
 - Option B: The attorney uses the time to add more commentary to each contract, conduct more thorough due diligence, and attend more client calls. Quality may improve. Cost does not change. This is effort redistribution.
-- Option C: The attorney does approximately the same work in a shorter day and finishes earlier. The time disappears. This is value destruction.
+- Option C: The attorney does approximately the same work in a shorter day and finishes earlier. That may be good for the attorney. It does not show in the accounts.
 
-Only Option A produces financial impact. Options B and C are what happen by default, without deliberate redesign.
+Only Option A leads to the accounts, and only if the extra contracts bring in revenue or save a cost you would have had. Option B can pay off later, when better quality wins or keeps business, but you have to measure that separately. Without deliberate redesign, Options B and C are what you tend to get.
 
 Workflow redesign means defining, in advance, what the recaptured time will be used for. This is a management decision, not a technology decision.
 
@@ -59,7 +59,6 @@ AI creates revenue impact through:
 |---|---|---|
 | Conversion rate improvement | Conversion delta vs. control group | AI-drafted proposals vs. manual proposals |
 | Deal velocity | Days from lead to close, pre/post | Sales AI reducing proposal turnaround from 5 days to 1 |
-| Customer acquisition cost | Total acquisition spend / new customers | AI-assisted outreach reducing CAC by 15% |
 | Retention improvement | Churn rate delta | Proactive AI-surfaced risk signals reducing churn |
 
 ### Cost
@@ -71,7 +70,10 @@ AI creates cost impact through:
 | FTE reallocation | Capacity released, redeployed to higher-value work | Avoiding 3 FTE hires through AI-augmented throughput |
 | Process cost reduction | Cost per transaction, pre/post | Invoice processing cost from $12 to $4 per invoice |
 | Error cost reduction | Exception volume x cost-per-exception | Fewer compliance exceptions at $8K average remediation cost |
+| Customer acquisition cost | Total acquisition spend / new customers | AI-assisted outreach reducing CAC by 15% |
 | Vendor spend reduction | Contract spend delta | AI replacing third-party data enrichment subscriptions |
+
+Keep three results apart: a lower cost per case, spending you had planned and no longer need, and spending that has really gone down. Only the third is a cut in cost.
 
 :::note
 **FTE Reallocation vs. FTE Elimination**
@@ -99,9 +101,9 @@ There is no perfect answer. But there are defensible approaches:
 
 **Controlled pilots.** Run AI-assisted and non-AI-assisted versions of the same process in parallel. Compare outcomes. This is the most rigorous approach and often feasible in customer-facing and operations contexts.
 
-**Matched cohort analysis.** Compare users who adopted AI heavily vs. users with low adoption. Control for tenure, role, and territory. The difference in outcomes is attributable to AI usage, with caveats.
+**Matched cohort analysis.** Compare users who adopted AI heavily vs. users with low adoption. Control for tenure, role, and territory. Read the result with care: people who take to a new tool early may have been better at the job already, so part of the difference is not AI.
 
-**Pre/post with controls.** Measure the target process before and after AI deployment. Simultaneously measure a comparable process that did not change. If the AI-affected process improves and the control process does not, the delta is attributable to AI.
+**Pre/post with controls.** Measure the target process before and after AI deployment. Simultaneously measure a comparable process that did not change. If the AI-affected process improves and the control process does not, the difference probably comes from AI.
 
 **Triangulation.** Use multiple imperfect measures that all point in the same direction. No single measurement is definitive. Convergence across three independent measurements is more persuasive than one clean number.
 
@@ -125,7 +127,7 @@ The data on AI ROI timelines is sobering:
 
 ```mermaid
 gantt
-    title Illustrative AI ROI Timeline at the Fast End of the Range
+    title An Example With Full Payback After Two Years
     dateFormat  YYYY-MM
     axisFormat  %b %Y
     section Investment
@@ -133,11 +135,11 @@ gantt
     Scale and optimization        :2027-03, 12M
     section Returns
     First measurable outcomes     :milestone, 2027-03, 0d
-    Positive ROI threshold        :milestone, 2027-09, 0d
+    Monthly gains exceed costs    :milestone, 2027-09, 0d
     Full payback                  :milestone, 2028-09, 0d
 ```
 
-Two years to full payback sits at the fast end of the two-to-four-year range above, and it assumes disciplined execution. Programs with poor measurement design, weak workflow redesign, or low adoption take longer.
+This is an example. It assumes that the investment is recovered after two years, with disciplined execution. The survey above asked about something slightly different, the time to a satisfactory return. Programs with poor measurement design, weak workflow redesign, or low adoption take longer.
 
 ---
 
