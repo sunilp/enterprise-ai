@@ -58,7 +58,7 @@ test('in-page anchors resolve, code fences are escaped, and diagrams are inlined
     }
     assert.ok(!/<pre><code[^>]*><script/.test(s), `unescaped code fence in ${f}`);
     assert.ok(!s.includes('cdn.jsdelivr.net/npm/mermaid'), `client-side mermaid still loaded in ${f}`);
-    assert.ok(!/\.md"/.test(s.replace(/href="[^"]*static\/proof[^"]*"/g, '')), `unconverted .md link in ${f}`);
+    assert.ok(!/\.md"/.test(s.replace(/href="(?:[^"]*static\/proof|https?:)[^"]*"/g, '')), `unconverted .md link in ${f}`);
   }
   assert.deepEqual(broken, [], 'broken in-page anchors');
 });

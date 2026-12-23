@@ -93,6 +93,8 @@ This layer should be opinionated and specific. Generic principles like "use AI r
 
 The policy layer must be reviewed on a cadence that matches the pace of the AI market. Annual reviews are insufficient. Quarterly is a reasonable minimum.
 
+**Build it:** [Step 2 of the governance guide](https://agenticlab.sunilprakash.com/governance/02-mandate-and-one-page-policy/) on the Agentic Lab gets one executive to own AI risk and puts the policy on one page. The open [AI Governance Framework](https://github.com/sunilp/ai-governance-framework) has the [AI policy template](https://github.com/sunilp/ai-governance-framework/blob/main/templates/ai-policy.md) to fill in, and a [risk matrix for generative AI](https://github.com/sunilp/ai-governance-framework/blob/main/framework/risk-classification/genai-risk-matrix.md) with four tiers instead of high or low.
+
 ### Layer 2: Process
 
 The process layer operationalizes the policy. It answers: given our policies, how does a team actually get an AI system approved and into production?
@@ -106,6 +108,8 @@ The key processes are:
 **Incident Response.** When an AI system fails, produces harmful outputs, or takes unauthorized actions, there must be a documented playbook. Who is notified? What is the escalation path? What are the criteria for taking a system offline? These questions cannot be answered for the first time during an incident.
 
 **Exception Handling.** Teams will request exceptions. The process for handling exceptions should be explicit, time-bounded, and audited. Informal exceptions are how governance erodes.
+
+**Build it:** [Step 9 of the guide](https://agenticlab.sunilprakash.com/governance/09-gates-between-idea-and-production/) puts gates between idea and production. The framework's [governance workflow](https://github.com/sunilp/ai-governance-framework/blob/main/framework/governance-operations/governance-workflow.md) says for each risk tier what evidence is needed and who signs, with a fast lane for the two lower tiers. Assessing a system is the part that takes hours. In the framework, a system in the highest tier also waits for a committee decision. Two patterns from the Lab belong here: [Approval Gate](https://agenticlab.sunilprakash.com/patterns/approval-gate/) and [Escalation Path](https://agenticlab.sunilprakash.com/patterns/escalation-path/).
 
 ### Layer 3: Technical
 
@@ -131,6 +135,8 @@ For autonomous agents, the technical layer increasingly relies on a dedicated id
 
 For the full technical control plane, covering identity, entitlements, audit, policy enforcement and observability, see [Control Architecture](../architecture/control-architecture.md).
 
+**Build it:** [Step 20 of the guide](https://agenticlab.sunilprakash.com/governance/20-build-governance-into-the-platform/) moves the controls that repeat into shared services and keeps people for the judgments. The framework's [governance gate](https://github.com/sunilp/ai-governance-framework/tree/main/reference-implementations/governance-gate) runs in the pipeline and stops a release when evidence is missing. Most of the framework's controls still need a person for at least part of the work. In the Lab's [pattern catalogue](https://agenticlab.sunilprakash.com/patterns/), [Chokepoint Placement](https://agenticlab.sunilprakash.com/patterns/chokepoint-placement/) helps to choose where a check sits, and [Decision Record](https://agenticlab.sunilprakash.com/patterns/decision-record/) says what every enforced action should leave behind.
+
 ## Governance Velocity Must Match Deployment Velocity
 
 This is the governing principle of the architecture. It is also the most commonly violated.
@@ -152,6 +158,8 @@ Fast, safe deployment requires:
 
 When governance is fast enough to match deployment, teams stop routing around it. When it is slower, they route around it regardless of policy.
 
+**Build it:** [Step 5 of the guide](https://agenticlab.sunilprakash.com/governance/05-where-engineers-route-around-you/) finds the shortcuts your teams already take. [Step 6](https://agenticlab.sunilprakash.com/governance/06-make-the-governed-path-fastest/) makes the governed path the fastest one.
+
 ## Building Governance In vs. Retrofitting
 
 The inflection point for most organizations is around 50 active AI systems in production. Before that, manual governance is painful but possible. After it, manual governance has already failed; teams just have not admitted it yet.
@@ -169,7 +177,7 @@ The organizations that invested in governance architecture early are not slowing
 :::insight
 **Starting Point for Leaders**
 
-If you are building this from scratch, start with the technical layer, not the policy layer. Implement audit trails and monitoring before you have finalized your principles document. You can update principles; you cannot reconstruct an audit trail retroactively.
+If you are building this from scratch, start with the technical layer, not the policy layer. Implement audit trails and monitoring before you have finalized your principles document. You can update principles; you cannot reconstruct an audit trail retroactively. In the framework, audit logging is one of the few controls that [no exception can waive](https://github.com/sunilp/ai-governance-framework/blob/main/framework/governance-operations/governance-workflow.md#exceptions-and-risk-acceptance).
 :::
 
 ## Summary
