@@ -10,7 +10,6 @@
   var BASE = (window.__BASE_PATH__ || '').replace(/\/$/, '');
 
   function href(p) { return p === '' ? BASE + '/' : BASE + '/' + p + '/'; }
-  function pad2(n) { return String(n).padStart(2, '0'); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
@@ -21,7 +20,7 @@
     var menu = wrap && wrap.querySelector('.menu');
     if (!wrap || !btn || !menu) return;
     menu.innerHTML = NAV.disciplines.map(function (d) {
-      return '<a role="menuitem" href="' + href(d.path) + '"><span class="n">' + pad2(d.number) + '</span><span>' + esc(d.name) + '<span class="q">' + esc(d.question) + '</span></span></a>';
+      return '<a role="menuitem" href="' + href(d.path) + '"><span>' + esc(d.name) + '<span class="q">' + esc(d.question) + '</span></span></a>';
     }).join('');
     function open() { wrap.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
     function close() { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
@@ -30,7 +29,11 @@
       wrap.classList.contains('open') ? close() : open();
     });
     document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !wrap.classList.contains('open')) return;
+      if (menu.contains(document.activeElement)) btn.focus();
+      close();
+    });
   }
 
   // --- Mobile sheet ----------------------------------------------------------
@@ -40,9 +43,9 @@
     if (!toggle || !sheet) return;
     var html = '<button type="button" class="close">Close menu</button>';
     html += '<h2 class="foot-h">Disciplines</h2>' + NAV.disciplines.map(function (d) {
-      return '<a href="' + href(d.path) + '">' + pad2(d.number) + ' ' + esc(d.name) + '<span class="q">' + esc(d.question) + '</span></a>';
+      return '<a href="' + href(d.path) + '">' + esc(d.name) + '<span class="q">' + esc(d.question) + '</span></a>';
     }).join('');
-    html += '<h2 class="foot-h">Start here</h2><a href="' + href('') + '">Cover</a><a href="' + href('framework') + '">The operating system on one page</a><a href="' + href('reading-paths') + '">Start by role</a>';
+    html += '<h2 class="foot-h">Start here</h2><a href="' + href('') + '">Overview</a><a href="' + href('framework') + '">The operating system on one page</a><a href="' + href('reading-paths') + '">Start by role</a>';
     if (NAV.tools.length) html += '<h2 class="foot-h">Tools</h2>' + NAV.tools.map(function (t) { return '<a href="' + href(t.path) + '">' + esc(t.title) + '</a>'; }).join('');
     NAV.groups.forEach(function (g) {
       if (g.key === 'start' || !g.pages.length) return;
@@ -70,6 +73,13 @@
     toggle.addEventListener('click', function () { isOpen() ? close() : open(); });
     sheet.querySelector('.close').addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    // While the sheet is open the keyboard stays inside it.
+    sheet.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var stops = sheet.querySelectorAll('a, button'), first = stops[0], last = stops[stops.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     // A viewport that grows past the mobile breakpoint hides the sheet in CSS;
     // release the scroll lock with it.
     window.addEventListener('resize', function () {
@@ -83,9 +93,9 @@
     if (INDEX) return INDEX;
     INDEX = [];
     NAV.disciplines.forEach(function (d) {
-      INDEX.push({ title: pad2(d.number) + ' ' + d.name, where: d.question, path: d.path, hay: (d.name + ' ' + d.question).toLowerCase() });
+      INDEX.push({ title: d.name, where: d.question, path: d.path, hay: (d.name + ' ' + d.question).toLowerCase() });
       (d.pages || []).forEach(function (p) {
-        INDEX.push({ title: p.title, where: pad2(d.number) + ' ' + d.name, path: p.path, hay: (p.title + ' ' + (p.dek || '') + ' ' + d.name).toLowerCase() });
+        INDEX.push({ title: p.title, where: d.name, path: p.path, hay: (p.title + ' ' + (p.dek || '') + ' ' + d.name).toLowerCase() });
       });
     });
     NAV.groups.forEach(function (g) {

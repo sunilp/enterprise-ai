@@ -22,7 +22,7 @@ test('dist has no retired assets, no book material, no em dashes; internal links
     assert.ok(!/deutsche bank/i.test(s), `employer name in ${f}`);
     for (const m of s.matchAll(/(?:href|src)="\/enterprise-ai\/([^"#?]*)"/g)) {
       const p = m[1];
-      if (/\.(css|js|png|svg|ico|txt|json|xml|woff2?|md|pdf)$/.test(p)) { if (!fs.existsSync(path.join(DIST, p))) broken.push(`${path.relative(DIST, f)} -> ${p}`); continue; }
+      if (/\.(css|js|png|svg|ico|txt|json|xml|webp|woff2?|md|pdf)$/.test(p)) { if (!fs.existsSync(path.join(DIST, p))) broken.push(`${path.relative(DIST, f)} -> ${p}`); continue; }
       const target = path.join(DIST, p, 'index.html');
       if (!fs.existsSync(target)) broken.push(`${path.relative(DIST, f)} -> ${p}`);
     }

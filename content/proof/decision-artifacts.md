@@ -51,7 +51,7 @@ The AI portfolio delivered $18.2M in realized value in Q1 against $11.4M in tota
 
 ### Investment vs. Return
 
-| | Amount |
+| Measure | Amount |
 |---|---|
 | YTD program spend | $11.4M |
 | Realized value (actuals, finance-signed) | $18.2M |

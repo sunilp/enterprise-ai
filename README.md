@@ -9,11 +9,11 @@ Seven disciplines (Diagnose, Prepare, Govern, Design, Operate, Organize, Sustain
 - `content/` markdown pages. Each page carries `discipline:` (one of the seven keys) or `group:` (start | proof | reference), `order:`, `dek:`, and `summary: {decide, cost, metric}`.
 - `content/disciplines/<key>.md` hub pages (`layout: hub`, `permalink: <key>`).
 - `content/index.md` the cover (`layout: cover`).
-- `layouts/` cover, hub, standard, tool, showcase, book. `partials/` head, nav, footer, summary-box, newsletter-cta, book-strip.
-- `css/` paper.css (tokens, type, layout, nav), blocks.css (signature blocks), pages.css (page types), print.css.
-- `js/core/` site.js, nav.js, share.js, tool.js. `js/pages/` homepage, framework, capability-stack. `js/tools/` readiness.
+- `layouts/` cover, hub, standard, tool, showcase, book. `partials/` head, nav, strip, footer, summary-box, newsletter-cta, book-strip.
+- `css/` site.css (fonts, tokens, layout, blocks, page types), print.css.
+- `js/core/` site.js, nav.js, share.js, mail.js, tool.js. `js/pages/` homepage, way, framework, capability-stack. `js/tools/` readiness.
 - `build.js` generator; `site.config.json` holds the book switch (`{ "book": { "enabled": false } }`).
-- `scripts/` check-no-book.sh (content gate), snap.sh (screenshots), make-icons.js, migrate-frontmatter.js, apply-patches.js.
+- `scripts/` check-no-book.sh (content gate), snap.sh (screenshots), make-icons.js, make-outlines.py (letter shapes for the sharing pictures), migrate-frontmatter.js, apply-patches.js.
 
 ## Build
 
@@ -32,4 +32,8 @@ Plain voice, no em dashes, no unsourced numbers, no employer names. Structure-on
 
 ## Design
 
-Paper and ink. Cream ground `#f5f1e8`, ink `#16130e`, bronze accent `#7a5c1e`; obsidian `#0b0a08` with gold `#c8b48c` only inside board panels (metric strip, scorecards). Fraunces display, IBM Plex Sans body, IBM Plex Mono labels. Motion limited to opt-in reveal and chart draw-in, off under reduced motion.
+The site is drawn after the Roman aqueduct of Nîmes. Each discipline is a real place between the spring and the city, and `PLACES` in `build.js` holds its description and caption. Every fact in a caption is listed on the sources page.
+
+White ground, ink `#0b2321`, one river green `#1d675f`, pale stone, and a gold accent `#e3b45c` only inside dark panels. Marcellus for titles, Anek Latin for everything else, both served from `fonts/`. On the cover the channel between the pictures fills as you scroll. It is full from the start under reduced motion.
+
+The email address is never written in plain text in a published file. `js/core/mail.js` puts it together when someone presses "Email me".

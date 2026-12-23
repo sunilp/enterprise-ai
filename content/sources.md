@@ -195,6 +195,15 @@ The following statistics appear throughout the playbook. Each is cited with its 
 48. Ministry of Electronics and Information Technology (India). Digital Personal Data Protection Rules, 2025, notified 13 November 2025; India AI Governance Guidelines, 5 November 2025 (non-binding).
 49. Monetary Authority of Singapore. Principles to Promote Fairness, Ethics, Accountability and Transparency (FEAT) in the Use of Artificial Intelligence and Data Analytics in Singapore's Financial Sector. November 2018.
 
+### The Aqueduct of Nîmes
+
+The pictures compare the seven disciplines with seven places on the Roman aqueduct that brought water to Nîmes. They are drawings, not records, and they simplify: almost the whole channel had a vaulted roof, and flat slabs covered it only on the bridge. The facts in the captions come from these sources.
+
+50. Pont du Gard, the official site. [The monument](https://pontdugard.fr/en/discover/monument). The spring at Uzès, about 50 kilometres of route, three tiers of arches, and the fountains, baths and houses the water served.
+51. Pont du Gard, the official site. [Guide to the works along the aqueduct](https://pontdugard.fr/sites/default/files/2023-05/parcoursbd.pdf), in French. The gates at Uzès that sent the water back to the Alzon during repairs, the order of the works along the route, and lime almost 50 cm thick on each wall near the bridge.
+52. Wikipedia. [Pont du Gard](https://en.wikipedia.org/wiki/Pont_du_Gard). The 35 kilometres below ground, the stones left out to hold the frames, the tunnels near Sernhac, the fall of 7 millimetres in 100 metres between the bridge and St Bonnet, and the workers who crawled along the channel to clean it.
+53. Wikipedia. [Castellum divisorium de Nîmes](https://fr.wikipedia.org/wiki/Castellum_divisorium_de_N%C3%AEmes), in French. The round basin and its ten openings.
+
 ## About the Author
 
 [Sunil Prakash](https://sunilprakash.com) is an AI and data platform leader with experience building enterprise AI programs, governance frameworks, and agent infrastructure. His research on multi-agent systems includes the [LLM Delegate Protocol](https://arxiv.org/abs/2603.08852) (LDP) for agent identity and governance, and [Deliberative Collective Intelligence](https://arxiv.org/abs/2603.11781) (DCI) for structured multi-agent reasoning.

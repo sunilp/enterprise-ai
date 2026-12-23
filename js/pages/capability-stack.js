@@ -4,7 +4,6 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 const LAYERS = [
-  ,
   {
     num: 1,
     name: 'Applications & Use Cases',
@@ -16,7 +15,6 @@ const LAYERS = [
       without: 'The entire stack exists without purpose. Value is only realized when capability reaches users and changes how work is done.',
     },
   },
-  ,
   {
     num: 2,
     name: 'Orchestration & Agents',
@@ -28,7 +26,6 @@ const LAYERS = [
       without: 'Complex AI tasks require custom integration code per use case, agents operate without coordination, and human oversight has no systematic entry point.',
     },
   },
-  ,
   {
     num: 3,
     name: 'Model Services',
@@ -40,7 +37,6 @@ const LAYERS = [
       without: 'Each team selects and integrates models independently, creating vendor lock-in, inconsistent evaluation, and no ability to compare or swap models.',
     },
   },
-  ,
   {
     num: 4,
     name: 'Knowledge Layer',
@@ -52,7 +48,6 @@ const LAYERS = [
       without: 'AI systems operate without organizational context, producing generic outputs that lack institutional relevance.',
     },
   },
-  ,
   {
     num: 5,
     name: 'Data Foundation',
@@ -64,7 +59,6 @@ const LAYERS = [
       without: 'Models train on inconsistent data, quality issues propagate through AI outputs, and no one can trace which data influenced which decisions.',
     },
   },
-  ,
   {
     num: 6,
     name: 'Governance & Control Plane',
@@ -173,7 +167,7 @@ function drawConnections(svg, layerEls) {
     line.setAttribute('y1', from.bottom);
     line.setAttribute('x2', to.x);
     line.setAttribute('y2', to.top);
-    line.setAttribute('stroke', '#7a5c1e');
+    line.setAttribute('stroke', '#1d675f');
     line.setAttribute('stroke-width', '1');
     line.setAttribute('opacity', '0.08');
     line.setAttribute('data-from', i);
@@ -202,7 +196,7 @@ function drawConnections(svg, layerEls) {
     line.setAttribute('y1', i < govIdx ? govMid.top : govMid.bottom);
     line.setAttribute('x2', other.x - offsetX);
     line.setAttribute('y2', i < govIdx ? other.bottom : other.top);
-    line.setAttribute('stroke', '#7a5c1e');
+    line.setAttribute('stroke', '#1d675f');
     line.setAttribute('stroke-width', '1');
     line.setAttribute('opacity', '0.15');
     line.setAttribute('data-from', govIdx);
@@ -240,13 +234,13 @@ function resetConnections(lines) {
 
 function createBuildBuyBar(buildPct) {
   const bar = el('div', { className: 'build-buy-bar' });
-  bar.style.cssText = 'display:flex;height:2px;width:100%;margin-top:6px;border-radius:1px;overflow:hidden;';
+  bar.style.cssText = 'display:flex;height:8px;width:100%;margin-top:8px;max-width:420px;overflow:hidden;';
 
   const buildPart = el('div');
-  buildPart.style.cssText = `width:${buildPct}%;height:100%;background:var(--bronze);opacity:0.5;`;
+  buildPart.style.cssText = `width:${buildPct}%;height:100%;background:var(--river);`;
 
   const buyPart = el('div');
-  buyPart.style.cssText = `width:${100 - buildPct}%;height:100%;background:var(--ink-3);opacity:0.2;`;
+  buyPart.style.cssText = `width:${100 - buildPct}%;height:100%;background:var(--ink-3);opacity:.35;`;
 
   bar.appendChild(buildPart);
   bar.appendChild(buyPart);
@@ -352,9 +346,9 @@ function createLegend() {
   const buildItem = el('div');
   buildItem.style.cssText = 'display:flex;align-items:center;gap:6px;';
   const buildSwatch = el('div');
-  buildSwatch.style.cssText = 'width:20px;height:2px;background:var(--bronze);opacity:0.5;border-radius:1px;';
+  buildSwatch.style.cssText = 'width:20px;height:8px;background:var(--river);border-radius:1px;';
   const buildLabel = el('span');
-  buildLabel.style.cssText = 'font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--ink-3);';
+  buildLabel.style.cssText = 'font-family:var(--font-mono);font-size:16px;color:var(--ink-3);';
   buildLabel.textContent = 'Build';
   buildItem.appendChild(buildSwatch);
   buildItem.appendChild(buildLabel);
@@ -362,9 +356,9 @@ function createLegend() {
   const buyItem = el('div');
   buyItem.style.cssText = 'display:flex;align-items:center;gap:6px;';
   const buySwatch = el('div');
-  buySwatch.style.cssText = 'width:20px;height:2px;background:var(--ink-3);opacity:0.2;border-radius:1px;';
+  buySwatch.style.cssText = 'width:20px;height:8px;background:var(--ink-3);opacity:.35;border-radius:1px;';
   const buyLabel = el('span');
-  buyLabel.style.cssText = 'font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--ink-3);';
+  buyLabel.style.cssText = 'font-family:var(--font-mono);font-size:16px;color:var(--ink-3);';
   buyLabel.textContent = 'Buy';
   buyItem.appendChild(buySwatch);
   buyItem.appendChild(buyLabel);
@@ -454,7 +448,7 @@ function init() {
     // Hover: highlight connections
     item.addEventListener('mouseenter', () => {
       highlightConnections(connectionLines, i);
-      item.style.transform = 'translateX(4px)';
+      if (!prefersReducedMotion()) item.style.transform = 'translateX(4px)';
     });
     item.addEventListener('mouseleave', () => {
       resetConnections(connectionLines);

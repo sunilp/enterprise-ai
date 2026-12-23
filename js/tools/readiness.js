@@ -297,8 +297,9 @@
     var cp = el('button', 'ghost', 'Copy link'); cp.type = 'button';
     cp.addEventListener('click', function () {
       T.fireEvent('assessment_shared', { method: 'copy_link' });
-      var done = function () { cp.textContent = 'Copied'; setTimeout(function () { cp.textContent = 'Copy link'; }, 1500); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareUrl()).then(done, done); else done();
+      var say = function (t) { cp.textContent = t; setTimeout(function () { cp.textContent = 'Copy link'; }, 1500); };
+      var byHand = function () { window.prompt('Copy this link', shareUrl()); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareUrl()).then(function () { say('Copied'); }, byHand); else byHand();
     });
     var li = el('button', 'ghost', 'Share on LinkedIn'); li.type = 'button';
     li.addEventListener('click', function () { T.fireEvent('assessment_shared', { method: 'linkedin' }); window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl()), '_blank', 'noopener,noreferrer'); });
@@ -353,24 +354,26 @@
 
   function renderRadar(container, dimScores) {
     if (typeof d3 === 'undefined') return;
-    var W = 560, H = 420, cx = 280, cy = 206, R = 130, n = DIMENSIONS.length;
+    // Short names keep the labels large inside the card; the full names stand beside each score.
+    var SHORT = ['Data', 'Process', 'Talent', 'Governance', 'Organization'];
+    var W = 480, H = 340, cx = 240, cy = 180, R = 118, n = DIMENSIONS.length;
     var ang = function (i) { return (Math.PI * 2 / n) * i - Math.PI / 2; };
     var svg = d3.select(container).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).style('overflow', 'visible')
       .attr('role', 'img').attr('aria-label', 'Radar chart of the five readiness dimensions');
-    for (var lvl = 1; lvl <= 5; lvl++) svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', R * lvl / 5).attr('fill', 'none').attr('stroke', 'rgba(200,180,140,' + (lvl === 5 ? 0.45 : 0.15) + ')');
+    for (var lvl = 1; lvl <= 5; lvl++) svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', R * lvl / 5).attr('fill', 'none').attr('stroke', 'rgba(227,180,92,' + (lvl === 5 ? 0.45 : 0.15) + ')');
     for (var a = 0; a < n; a++) {
-      svg.append('line').attr('x1', cx).attr('y1', cy).attr('x2', cx + R * Math.cos(ang(a))).attr('y2', cy + R * Math.sin(ang(a))).attr('stroke', 'rgba(200,180,140,0.25)');
-      var lx = cx + (R + 22) * Math.cos(ang(a)), ly = cy + (R + 22) * Math.sin(ang(a));
+      svg.append('line').attr('x1', cx).attr('y1', cy).attr('x2', cx + R * Math.cos(ang(a))).attr('y2', cy + R * Math.sin(ang(a))).attr('stroke', 'rgba(227,180,92,0.25)');
+      var lx = cx + (R + 12) * Math.cos(ang(a)), ly = cy + (R + 20) * Math.sin(ang(a));
       var anchor = Math.abs(Math.cos(ang(a))) > 0.3 ? (Math.cos(ang(a)) > 0 ? 'start' : 'end') : 'middle';
       svg.append('text').attr('x', lx).attr('y', ly).attr('text-anchor', anchor).attr('dominant-baseline', 'central')
-        .attr('fill', '#c8b48c').attr('font-family', 'IBM Plex Mono, monospace').attr('font-size', 11).text(DIMENSIONS[a].name);
+        .attr('fill', '#e3b45c').attr('font-family', 'Anek Latin, sans-serif').text(SHORT[a]);
     }
     var pts = dimScores.map(function (v, i) { var r = R * v / 5; return { x: cx + r * Math.cos(ang(i)), y: cy + r * Math.sin(ang(i)) }; });
     var path = pts.map(function (p, i) { return (i ? 'L' : 'M') + p.x + ',' + p.y; }).join(' ') + ' Z';
     var zero = pts.map(function (p, i) { return (i ? 'L' : 'M') + cx + ',' + cy; }).join(' ') + ' Z';
-    var poly = svg.append('path').attr('d', reduced ? path : zero).attr('fill', 'rgba(200,180,140,0.18)').attr('stroke', '#c8b48c').attr('stroke-width', 2);
+    var poly = svg.append('path').attr('d', reduced ? path : zero).attr('fill', 'rgba(227,180,92,0.18)').attr('stroke', '#e3b45c').attr('stroke-width', 2);
     if (!reduced) poly.transition().duration(800).ease(d3.easeCubicOut).attr('d', path);
-    pts.forEach(function (p) { svg.append('circle').attr('cx', p.x).attr('cy', p.y).attr('r', 3.5).attr('fill', '#c8b48c'); });
+    pts.forEach(function (p) { svg.append('circle').attr('cx', p.x).attr('cy', p.y).attr('r', 3.5).attr('fill', '#e3b45c'); });
   }
 
   // --- Board card (canvas) ---------------------------------------------------
@@ -383,24 +386,24 @@
     var rcx = 280, rcy = 400, rr = 130, n = 5;
     var ang = function (i) { return (Math.PI * 2 / n) * i - Math.PI / 2; };
     ctx.lineWidth = 1;
-    for (var g = 1; g <= 5; g++) { ctx.strokeStyle = 'rgba(200,180,140,' + (g === 5 ? 0.45 : 0.15) + ')'; ctx.beginPath(); ctx.arc(rcx, rcy, rr * g / 5, 0, Math.PI * 2); ctx.stroke(); }
-    ctx.strokeStyle = 'rgba(200,180,140,0.25)';
+    for (var g = 1; g <= 5; g++) { ctx.strokeStyle = 'rgba(227,180,92,' + (g === 5 ? 0.45 : 0.15) + ')'; ctx.beginPath(); ctx.arc(rcx, rcy, rr * g / 5, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(227,180,92,0.25)';
     for (var a = 0; a < n; a++) { ctx.beginPath(); ctx.moveTo(rcx, rcy); ctx.lineTo(rcx + rr * Math.cos(ang(a)), rcy + rr * Math.sin(ang(a))); ctx.stroke(); }
-    ctx.fillStyle = 'rgba(200,180,140,0.18)'; ctx.strokeStyle = gold; ctx.lineWidth = 2; ctx.beginPath();
+    ctx.fillStyle = 'rgba(227,180,92,0.18)'; ctx.strokeStyle = gold; ctx.lineWidth = 2; ctx.beginPath();
     for (var p = 0; p < n; p++) { var r = rr * dimScores[p] / 5, x = rcx + r * Math.cos(ang(p)), y = rcy + r * Math.sin(ang(p)); if (p) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = gold; ctx.font = '11px "IBM Plex Mono", Menlo, monospace'; ctx.textAlign = 'center';
+    ctx.fillStyle = gold; ctx.font = '11px "Anek Latin", Menlo, sans-serif'; ctx.textAlign = 'center';
     for (var l = 0; l < n; l++) { ctx.fillText(DIMENSIONS[l].name, rcx + (rr + 26) * Math.cos(ang(l)), rcy + (rr + 26) * Math.sin(ang(l)) + 4); }
     // bars right
     var x0 = 600, y0 = 220, bw = 420, gap = 52;
     for (var b = 0; b < n; b++) {
       var by = y0 + b * gap;
-      ctx.fillStyle = c.colors.ink; ctx.font = '13px "IBM Plex Sans", Helvetica, sans-serif'; ctx.textAlign = 'left'; ctx.fillText(DIMENSIONS[b].name, x0, by);
-      ctx.fillStyle = 'rgba(200,180,140,0.15)'; ctx.fillRect(x0, by + 10, bw, 6);
+      ctx.fillStyle = c.colors.ink; ctx.font = '13px "Anek Latin", Helvetica, sans-serif'; ctx.textAlign = 'left'; ctx.fillText(DIMENSIONS[b].name, x0, by);
+      ctx.fillStyle = 'rgba(227,180,92,0.15)'; ctx.fillRect(x0, by + 10, bw, 6);
       ctx.fillStyle = gold; ctx.fillRect(x0, by + 10, bw * dimScores[b] / 5, 6);
-      ctx.fillStyle = gold; ctx.font = '12px "IBM Plex Mono", Menlo, monospace'; ctx.fillText(dimScores[b].toFixed(1), x0 + bw + 14, by + 16);
+      ctx.fillStyle = gold; ctx.font = '12px "Anek Latin", Menlo, sans-serif'; ctx.fillText(dimScores[b].toFixed(1), x0 + bw + 14, by + 16);
     }
-    ctx.fillStyle = c.colors.muted; ctx.font = '14px "IBM Plex Sans", Helvetica, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = c.colors.muted; ctx.font = '14px "Anek Latin", Helvetica, sans-serif'; ctx.textAlign = 'left';
     T.wrapText(ctx, tier.desc, x0, y0 + n * gap + 10, 480, 20);
     return c.canvas;
   }
@@ -413,6 +416,8 @@
     appEl.setAttribute('tabindex', '-1');
     appEl.style.outline = 'none';
     document.addEventListener('keydown', handleKeyboard);
+    // A second shared link opened in the same tab only changes the part after #.
+    window.addEventListener('hashchange', function () { if (T.hashState(HASH_KEY)) window.location.reload(); });
     answers = []; for (var i = 0; i < TOTAL_QUESTIONS; i++) answers.push(0);
 
     var shared = T.hashState(HASH_KEY);
