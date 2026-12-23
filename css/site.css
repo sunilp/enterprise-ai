@@ -350,13 +350,6 @@ li.task.done .box { background:var(--river) }
 .article .prevnext a:hover { text-decoration:underline }
 .prevnext .label { display:block; font:400 16px/1.4 "Anek Latin","Anek Local",system-ui,sans-serif; color:var(--soft) }
 .prevnext .next { text-align:right; background:none; padding:0 }
-.layer-stack { display:grid; gap:0 }
-.layer-item { display:flex; flex-wrap:wrap; gap:4px 18px; align-items:baseline; padding:16px 0; border-top:1px solid var(--line); cursor:pointer }
-.layer-num { font:500 24px/1 Marcellus,"Marcellus Local",Georgia,serif; min-width:28px }
-.layer-name { font:500 22px/1.2 Marcellus,"Marcellus Local",Georgia,serif; flex:1 }
-.layer-desc { color:var(--soft); font-size:16px }
-.layer-detail { flex-basis:100%; max-height:0; overflow:hidden; visibility:hidden; padding-left:46px; transition:max-height .4s,visibility .4s }
-.layer-item.expanded .layer-detail { max-height:900px; visibility:visible }
 
 /* The diagnostic */
 .toolgrid { display:grid; grid-template-columns:minmax(230px,.55fr) 1.45fr; gap:28px clamp(36px,6vw,96px); align-items:start }
@@ -437,15 +430,11 @@ html:not(.no-js) #tool-app { min-height:490px }
 body[data-page="404"] .page-actions { display:none }
 .article .principles-list { display:none }
 .article h4 { font:500 21px/1.2 Marcellus,"Marcellus Local",Georgia,serif; margin:1.6em 0 .4em }
-.layer-name-wrap { min-width:230px!important }
-.layer-desc { flex:1 }
 .article pre code { font-size:15px; background:none; padding:0 }
 .scorecard svg { overflow:visible }
 .scorecard svg { max-width:560px; margin-inline:auto }
 .scorecard svg text { font-size:21px; fill:#fff }
 @media (max-width:600px) {
-  .layer-name-wrap { min-width:0!important }
-  .layer-desc { flex:none; width:100%; padding-left:46px }
   .stack-container { overflow-x:clip }
   .article .stages li { grid-template-columns:minmax(0,1fr) }
 }
