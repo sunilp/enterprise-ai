@@ -160,7 +160,10 @@
   .gates .yes { padding-bottom:6px }
   .gates .yes span { padding:0 }
 }
+.four b, .five b { text-wrap:balance }
+
 @media print {
+  .pipes, .road ol { break-inside:avoid }
   .open-all { display:none }
   .part::details-content { content-visibility:visible; block-size:auto } /* opened for print even without scripts */
   .told-head { padding:0 }
