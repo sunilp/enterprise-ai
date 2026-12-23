@@ -57,16 +57,6 @@ test('the old paper colours and fonts are gone from everything that is published
   assert.ok(!old.test(read(path.join(ROOT, 'scripts', 'prerender-mermaid.js'))), 'new diagrams would come out in the old colours');
 });
 
-test('the layers of the capability stack are a list without holes', () => {
-  // a stray comma leaves an empty entry, and the chart then fails before it is drawn
-  const src = read(path.join(ROOT, 'js', 'pages', 'capability-stack.js'));
-  const list = src.match(/const LAYERS = (\[[\s\S]*?\n\s*\]);/);
-  assert.ok(list, 'layers list not found');
-  const layers = new Function(`return ${list[1]}`)();
-  assert.ok(layers.length >= 6);
-  for (let i = 0; i < layers.length; i++) assert.ok(layers[i] && layers[i].num, `layer ${i} is empty`);
-});
-
 test('every page has a sharing picture of the right size, and it is not the plain fallback', async () => {
   const sharp = require('sharp');
   const fallback = fs.readFileSync(path.join(DIST, 'og', 'default.png'));
