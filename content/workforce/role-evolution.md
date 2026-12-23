@@ -13,15 +13,15 @@ summary:
 ---
 # Role Evolution
 
-AI does not eliminate all jobs. That framing is both wrong and unhelpful. What it does is change the composition of work within almost every knowledge worker role, and eliminate the economic justification for roles whose primary function is information processing, routine analysis, or first-level triage.
+AI does not eliminate all jobs. That framing is both wrong and unhelpful. What it does is change the composition of work within almost every knowledge worker role, and reduce the hours needed for processing information, routine analysis and first-level triage.
 
 The organizations that navigate this well are not the ones that either ignore the change or catastrophize it. They are the ones that plan for it specifically: which roles shrink, which roles grow, which new roles emerge, and how do people move between them.
 
 Worker anxiety about what AI does to job security is widespread and well documented across employee surveys. That anxiety is not irrational. The appropriate organizational response is not reassurance. It is specificity: here is what is changing, here is what you will do next, here is the support available.
 
-Only **46% of organizations currently integrate workforce planning into their AI roadmaps** (WEF, 2025). That gap is where transformation programs fail. You cannot deploy agents that change how work gets done without simultaneously changing how work is organized and who does it.
+Only **46% of organizations currently integrate workforce planning into their AI roadmaps** (World Economic Forum, 2025). You cannot deploy agents that change how work gets done without simultaneously changing how work is organized and who does it.
 
-Organizations that integrate workforce planning into their AI roadmap avoid the most expensive transformation failure: deploying AI that works technically but is rejected operationally. The technology succeeds. The adoption fails. The business case evaporates.
+Organizations that integrate workforce planning into their AI roadmap avoid an expensive failure: deploying AI that works technically but is rejected operationally. The technology succeeds. The adoption fails. The business case evaporates.
 
 ---
 
@@ -35,11 +35,11 @@ The practical answer is not either/or. It is sequenced: reskill for roles where 
 
 ## Roles That Shrink
 
-These roles are not eliminated overnight. They shrink through attrition, headcount reallocation, and redefinition rather than mass layoffs in most cases. But the volume of pure-play work they represent declines substantially.
+These roles are not eliminated overnight. They can shrink through attrition, reallocation and redefinition. Measure how much work is really gone, including the time spent checking results, before you decide how many people you need.
 
-**Manual data processing:** Data entry, format conversion, extraction from unstructured documents, report compilation from multiple sources. Agents handle these at near-zero marginal cost with acceptable accuracy for most business contexts.
+**Manual data processing:** Data entry, format conversion, extraction from unstructured documents, report compilation from multiple sources. Agents can do much of this at a lower cost per case, as long as somebody checks the quality and [the spending](../agentic-strategy/finops.md).
 
-**Routine analysis:** Standard variance analysis, templated reporting, first-cut competitive intelligence from public sources, summary generation from structured data. These tasks represent a significant fraction of analyst time at most organizations. Agents do not do analysis better than skilled analysts. They do the routine work faster and cheaper, which means the headcount required for the same throughput shrinks: not the work, the people.
+**Routine analysis:** Standard variance analysis, templated reporting, first-cut competitive intelligence from public sources, summary generation from structured data. These tasks represent a significant fraction of analyst time at most organizations. Agents do not do analysis better than skilled analysts. They can do the routine part faster. What that means for the number of people depends on how much checking is left and how much more analysis you want.
 
 **First-level support:** Tier-1 customer service, IT helpdesk triage, HR policy lookups, internal knowledge retrieval. Well-designed agents resolve a large fraction of these interactions without human involvement. The fraction depends heavily on the quality of the underlying knowledge architecture.
 
@@ -48,14 +48,14 @@ These roles are not eliminated overnight. They shrink through attrition, headcou
 :::note
 **On Attrition vs. Displacement**
 
-Most organizations will reduce these role categories through natural attrition rather than active layoffs. The ethical and practical priority is ensuring that people in these roles have a visible path to adjacent roles where human judgment still dominates. That path requires investment in reskilling. Most organizations are underinvesting.
+These role categories can often shrink through natural attrition rather than active layoffs. The ethical and practical priority is ensuring that people in these roles have a visible path to adjacent roles where human judgment still dominates. That path requires investment in reskilling.
 :::
 
 ---
 
 ## Emerging Roles
 
-These roles either did not exist before or existed only in mature technology organizations. They are becoming standard requirements for any organization operating agentic systems at scale.
+These roles either did not exist before or existed only in mature technology organizations. An organization that runs agents at scale needs them.
 
 ### AI Process Architect
 
@@ -127,7 +127,7 @@ Workforce planning that is integrated with AI roadmaps looks like this: every ag
 
 Workforce planning that is not integrated looks like: technology teams deploy agents, business units manage headcount decisions separately, HR runs generic AI literacy training that is unconnected to actual role changes, and the organization navigates the friction through attrition and quiet restructuring.
 
-The second approach is the default. The first approach is the one that works.
+The second approach is what happens by default. The first one gives people an answer.
 
 ---
 

@@ -15,7 +15,7 @@ summary:
 
 Phase gates are structured decision points between transformation phases. They answer a single question: "Are we ready to proceed, or do we need to resolve something first?" Without gates, transformation phases blur into each other, problems from early phases get carried forward, and the program loses the discipline that makes scale possible.
 
-Gates are not bureaucratic checkpoints. They are the mechanism by which leadership exercises oversight of a program that touches every part of the organization.
+Gates are not bureaucratic checkpoints. They are the mechanism by which leadership exercises oversight of a program that touches every part of the organization. These are the gates of the whole program. Each use case passes gates of its own, see [Pilot to Production](../portfolio/pilot-to-production.md).
 
 :::insight
 **Gate Authority**
@@ -37,7 +37,7 @@ Gate 1 determines whether the organization is ready to select use cases and laun
 |---|---|---|
 | AI Readiness Report | Current state assessment with gap analysis | Completed with executive sign-off |
 | Operating Model Decision | Centralized, hub-and-spoke, or federated; documented rationale | Board or CEO approved |
-| AI Policy v1.0 | Approved organizational AI policy | Legal and CAIO approved, published to employees |
+| AI Policy v1.0 | Approved organizational AI policy | Prepared by the CAIO and Legal, approved by the board, published to employees |
 | Governance Framework | Use case intake, risk classification, approval process | Operational: at least one use case processed through it |
 | Baseline Measurement Set | Pre-deployment baselines for Phase 2 target processes | Documented and finance-reviewed for all pilot candidates |
 | Leadership Charter | Executive commitment to transformation scope and investment | Signed by CEO or designated executive sponsor |
@@ -121,7 +121,7 @@ A Gate 2 exit is evidence that the measurement framework is working. It takes di
 
 ### Approval Authority
 
-The CAIO or CIO for individual use case promotion decisions. The executive sponsor for decisions to significantly reduce or expand the portfolio scope.
+The CAIO or CIO for individual use case promotion decisions. The release itself also needs the signature that its level of risk calls for (see [Decision Rights](../operating-model/decision-rights.md#deployment-authorization)). The executive sponsor for decisions to significantly reduce or expand the portfolio scope.
 
 ### Common Failure Points
 
@@ -131,7 +131,7 @@ The CAIO or CIO for individual use case promotion decisions. The executive spons
 
 **Technical debt ignored.** The pilot worked in controlled conditions but was built with hacks and workarounds not suitable for production. Gate 2 must include a technical review. Deploying technically fragile systems to production creates incidents.
 
-**Workflow redesign deferred.** The use case is promoted to production before the workflow redesign is complete. This is the single most reliable way to ensure that productivity gains evaporate in production. It is a hard stop.
+**Workflow redesign deferred.** The use case is promoted to production before the workflow redesign is complete. That is how productivity gains evaporate in production. It is a hard stop.
 
 ---
 
@@ -159,9 +159,9 @@ All of the following must be true to pass Gate 3:
 - [ ] At least two production deployments have measurable, finance-reviewed P&L impact
 - [ ] The governance process is handling deployment requests within defined SLAs without bottlenecks
 - [ ] The workforce transition plan is at least 50% complete for roles affected by production deployments
-- [ ] The portfolio rebalance decision is documented: which use cases to accelerate, maintain, redirect, or exit
+- [ ] A proposal for the portfolio is ready: which use cases to continue, accelerate, redirect, or exit. Phase 4 carries it out
 - [ ] The board reporting cadence is established as a standing agenda item
-- [ ] The Year 2 roadmap is approved by the executive sponsor
+- [ ] The executive sponsor has agreed the draft of the Year 2 roadmap
 
 ### Approval Authority
 

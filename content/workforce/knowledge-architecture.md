@@ -40,7 +40,7 @@ The consequence: agents trained on documented processes handle the standard case
 :::note
 **The Benchmark Gap**
 
-Agents routinely score well on benchmarks and then underperform on the same organization's real work. Measure both and treat the gap as your knowledge architecture backlog. It concentrates in the cases where undocumented expert judgment is required, which is also where the cost of a wrong answer is highest.
+Agents often score well on benchmarks and then underperform on the same organization's real work. Measure both, and find out what causes the gap: missing knowledge, poor data, weak tests or the model itself. The knowledge part concentrates in the cases where undocumented expert judgment is required, which is also where the cost of a wrong answer is highest.
 :::
 
 ---
@@ -55,7 +55,7 @@ Knowledge architecture is the deliberate structuring of organizational knowledge
 
 A decision trace captures how an expert actually reasons through a judgment call. Not the official process. Not the simplified explanation they give in training. The actual reasoning: what they looked at, what made them uncertain, what resolved the uncertainty, what they decided, and why.
 
-Decision traces are the raw material for agent reasoning. An agent that has access to ten decision traces from an expert handling a particular type of situation can generalize to new situations in the same category far more reliably than an agent that only has the policy document.
+Decision traces are the raw material for agent reasoning. With a handful of decision traces from an expert, an agent has something to go by in similar cases. With only the policy document, it does not.
 
 Capturing decision traces is an interview and observation process, not a writing process. Analysts sit with experts as they work, ask them to narrate their reasoning, and structure the output into a form that is reusable.
 
@@ -69,7 +69,7 @@ This is not a new problem. Data governance programs have been working on semanti
 
 ### Process Documentation: Actual, Not Ideal
 
-Most organizations have documentation for the process as it is supposed to work. Almost none have documentation for the process as it actually works: the workarounds, the informal escalation paths, the judgment calls about when to invoke which exception handling procedure, the sequence of steps people actually follow when the standard flow breaks.
+Many organizations have documentation for the process as it is supposed to work. Few have it for the process as it actually works: the workarounds, the informal escalation paths, the judgment calls about when to invoke which exception handling procedure, the sequence of steps people actually follow when the standard flow breaks.
 
 Agents operating in real environments encounter real processes. If their process model reflects the official documentation rather than actual practice, they will attempt to execute steps that are not how the work is done and fail to execute steps that are.
 
@@ -134,7 +134,7 @@ Skipping the middle layer means agents operate directly on whatever documentatio
 
 Gartner predicts that by 2027, organizations that prioritize semantics in AI-ready data will increase their generative AI model accuracy by up to 80% and reduce costs by up to 60% (Gartner, 2025). Read that as a forecast with a ceiling, not a guarantee: it is an upper bound, it covers model accuracy rather than end-to-end task success, and the actual improvement depends on task type, the quality of knowledge capture, and the baseline you start from.
 
-The directional insight is what matters and it is consistent with what most organizations observe: agent performance on knowledge-intensive tasks is bounded by the quality of the knowledge they can access, and most organizations have significant room to improve that infrastructure.
+The direction is what matters: on tasks that need knowledge, an agent can only be as good as the knowledge it can reach.
 
 ---
 

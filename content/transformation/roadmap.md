@@ -5,10 +5,10 @@ layout: showcase
 slug: roadmap
 discipline: sustain
 order: 1
-dek: A four-phase, milestone-driven twelve-month plan with owners, deliverables, cadences, risk factors, and a gate before each phase.
+dek: A four-phase, milestone-driven twelve-month plan with owners, deliverables, cadences, risk factors, and a gate between phases.
 summary:
   decide: "How to sequence the program: how long Foundation runs before any pilot launches, how many pilots to run, and when to promote, rebalance, and hand over to permanent owners."
-  cost: "Rushing Foundation produces pilots without baselines, governance, or alignment: pilot purgatory, and problems that take 18 months to untangle."
+  cost: "Rushing Foundation produces pilots without baselines, governance, or alignment: pilot purgatory, and problems that take far longer to untangle than the time saved."
   metric: "Whether the program is self-sustaining by Month 12: portfolio review, measurement cadence, governance, and workforce development running without central oversight driving every decision."
 ---
 # 12-Month Roadmap
@@ -21,7 +21,7 @@ The phases are not calendar-driven. They are milestone-driven. An organization t
 
 ## Speed vs. Foundation: The Core Tradeoff
 
-The most common and most expensive sequencing mistake in AI transformation is rushing Phase 1 to get to Phase 2 faster. Phase 1 feels slow. It produces assessments, not AI. But skipping it means Phase 2 pilots lack baselines, governance, and operating model alignment, producing the pilot purgatory described in [The Problem](../position/the-problem.md). The pilots run. The results are unmeasurable. The board asks what was learned. The honest answer is: not much. Phase 1 is not overhead. It is the investment that makes everything downstream credible.
+It is tempting, and expensive, to rush Phase 1 to get to Phase 2 faster. Phase 1 feels slow. It produces assessments, not AI. But skipping it means Phase 2 pilots lack baselines, governance, and operating model alignment, producing the pilot purgatory described in [The Problem](../position/the-problem.md). The pilots run. The results are unmeasurable. The board asks what was learned. The honest answer is: not much. Phase 1 is not overhead. It is the investment that makes everything downstream credible.
 
 ---
 
@@ -63,11 +63,11 @@ gantt
 
 ## Phase 1: Foundation (Months 1-3)
 
-**Purpose:** Understand where you are. Build the structures that make everything else possible. Do not deploy anything to users yet.
+**Purpose:** Understand where you are. Build the structures that make everything else possible. Do not launch pilots yet. An approved AI tool for everyday work is something else. Offer it now, so that people do not have to [find their own](../governance/shadow-ai.md).
 
 **Phase owner:** CAIO, supported by CIO and Legal. CEO accountability for leadership alignment deliverable.
 
-The most common mistake in AI transformation is skipping this phase or treating it as overhead. Organizations that move directly to pilots without foundation work create problems that take 18 months to untangle.
+It is easy to skip this phase or to treat it as overhead. Going straight to pilots without this work creates problems that take far longer to untangle than the time it saved.
 
 ### Key Activities
 
@@ -85,7 +85,7 @@ See the [Operating Model](../operating-model/structural-models.md) section for t
 
 **Governance Framework**
 
-Establish the minimum viable governance required to deploy AI responsibly. This includes: an AI policy, a use case intake process, a risk classification framework, and an incident response protocol. Governance that takes longer than three months to establish is governance that will never be established.
+Establish the minimum viable governance required to deploy AI responsibly. This includes: an AI policy, a use case intake process, a risk classification framework, and an incident response protocol. Aim for a first version within three months, and improve it from there.
 
 **Baseline Measurement Setup**
 
@@ -101,7 +101,7 @@ Get explicit, documented commitment from the C-suite on: the operating model, th
 |---|---|---|
 | AI Readiness Report | CAIO / CTO | Current state assessment with gap analysis and prioritized findings |
 | Operating Model Decision | CEO / CIO | Documented model selection with rationale |
-| AI Policy v1.0 | Legal / CAIO | Approved policy covering use, risk, and employee obligations |
+| AI Policy v1.0 | CAIO / Legal | Policy on use, risk, and employee obligations, approved by the board |
 | Use Case Registry | CAIO | Initial inventory of proposed use cases with risk classification |
 | Baseline Measurement Set | Finance / CAIO | Documented baselines for Phase 2 target processes |
 | Leadership Charter | CEO | Signed commitment to transformation program scope and investment |
@@ -258,13 +258,13 @@ As production deployments mature, the natural next question is: where do agents 
 
 **Purpose:** Rebalance the portfolio based on evidence. Establish permanent board reporting. Deploy agents where authorized. Build the continuous improvement system.
 
-**Phase owner:** CAIO for portfolio management and board reporting. CFO for investment decisions. CTO for agent deployment. Business unit leaders for continuous improvement embedding within their functions.
+**Phase owner:** CAIO for portfolio management and board reporting. CFO for the overall investment limit. CTO for agent deployment. Business unit leaders for continuous improvement embedding within their functions.
 
 ### Key Activities
 
 **Portfolio Rebalancing**
 
-Review the portfolio against performance data. Make explicit decisions: which use cases to accelerate, which to maintain, which to redirect, and which to exit. Portfolio management is not a set-it-and-forget-it activity. It requires quarterly decisions based on evidence.
+Review the portfolio against performance data. Make explicit decisions: which use cases to continue, which to accelerate, which to redirect, and which to exit. Portfolio management is not a set-it-and-forget-it activity. It requires quarterly decisions based on evidence.
 
 **Board Reporting Cadence**
 
@@ -298,7 +298,7 @@ By the end of Month 12, the transformation program should be self-sustaining: a 
 
 ### Decision Points
 
-- Portfolio investment decisions: accelerate, maintain, redirect, exit per use case
+- Portfolio investment decisions: continue, accelerate, redirect or exit per use case
 - Agent deployment approvals
 - Year 2 scope and investment level
 
@@ -307,7 +307,7 @@ By the end of Month 12, the transformation program should be self-sustaining: a 
 :::warning
 **Optimize Phase Risks**
 
-- **Premature declaration of success:** Leadership declares transformation complete at Month 12. AI transformation is a continuous program, not a project with an end date. Year 2 is when most of the value is actually captured.
+- **Premature declaration of success:** Leadership declares transformation complete at Month 12. AI transformation is a continuous program, not a project with an end date. Much of the value comes later.
 - **Portfolio inertia:** Use cases that underperformed are maintained because stopping feels like failure. Exits are healthy portfolio management. Celebrate them.
 - **Governance decay:** With the transformation team attention moving to Year 2, governance process quality degrades. Assign a permanent owner for governance operations before the transformation team disbands.
 :::

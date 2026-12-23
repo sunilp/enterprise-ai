@@ -13,7 +13,7 @@ summary:
 ---
 # Cross-Functional Coordination
 
-AI transformation fails most often at the seams between functions, not inside any single function. The technology team builds a platform that the data team cannot feed properly. The governance framework that Legal wants creates a process that business units route around. The workforce plan that CHRO would own is never written because CHRO was not in the room when the AI roadmap was built.
+AI programs often fail at the seams between functions, not inside any single one. The technology team builds a platform that the data team cannot feed properly. The governance framework that Legal wants creates a process that business units route around. The workforce plan that CHRO would own is never written because CHRO was not in the room when the AI roadmap was built.
 
 Each function is doing its job. Nobody is coordinating.
 
@@ -47,7 +47,7 @@ The isolation risk: the CAIO produces strategy documents and governance framewor
 
 Business units are closest to the problems AI can solve and most motivated to move quickly. In the absence of a functioning central process, they sign vendor agreements for AI-enabled SaaS tools, run pilots with minimal oversight, and build local data science capability that duplicates work happening elsewhere.
 
-The isolation risk: 69% of organizations suspect or have evidence that their employees are using prohibited public GenAI tools (Gartner, 2025). This is not a security failure. It is a demand signal. Business units are telling the organization that the central process is not meeting their needs. Treating it as a security problem without addressing the underlying demand guarantees continued shadow AI growth.
+The isolation risk: 69% of organizations suspect or have evidence that their employees are using prohibited public GenAI tools (Gartner, 2025). If customer or regulated data went into such a tool, deal with that first. Then read it as a demand signal. Business units are telling the organization that the central process is not meeting their needs. Treating it as a security problem without addressing the underlying demand guarantees continued shadow AI growth.
 
 ### Legal and Compliance: Late Engagement, Bottleneck Role
 
@@ -58,7 +58,7 @@ The isolation risk: Legal becomes a bottleneck because they see AI risk for the 
 :::warning
 **The Late Legal Problem**
 
-Legal that engages late does not have less work. It has harder work. Reviewing a contract for an AI system already in production requires understanding a system that was built without Legal's input, often by a vendor who has already been paid. The cost of retroactive legal review is multiples of the cost of early involvement.
+Legal that engages late does not have less work. It has harder work. Reviewing a contract for an AI system already in production requires understanding a system that was built without Legal's input, often by a vendor who has already been paid. Reviewing late costs far more than being asked early.
 :::
 
 ---
@@ -71,7 +71,7 @@ The isolation risk: AI investments are approved based on projected ROI that nobo
 
 ### CHRO: Absent from AI Planning
 
-This is the most consistent and consequential coordination gap in enterprise AI. Only 46% of organizations currently integrate workforce planning into their AI roadmaps (WEF, 2025). The CHRO is responsible for the people dimension of the transformation: role redesign, reskilling investment, change management, and workforce planning as AI changes the demand for specific skills.
+This gap is easy to overlook and expensive. Only 46% of organizations currently integrate workforce planning into their AI roadmaps (World Economic Forum, 2025). The CHRO is responsible for the people dimension of the transformation: role redesign, reskilling investment, change management, and workforce planning as AI changes the demand for specific skills.
 
 Without CHRO involvement, AI projects are deployed without considering how they change workflows, what happens to the people whose tasks are automated, and what new skills are required to operate AI-assisted processes. The result is resistance, attrition, and adoption failure that technology teams attribute to "change management problems" rather than to the structural absence of the function that owns change management.
 
@@ -83,7 +83,7 @@ Without CHRO involvement, AI projects are deployed without considering how they 
 
 A standing executive-level committee that meets regularly, owns the AI portfolio roadmap, and makes cross-functional decisions that no single function can make unilaterally. This is not a project review meeting. It is a governance body with decision authority.
 
-Membership: CAIO (chair), CIO, CDO, CISO, CFO, CHRO, General Counsel, and rotating business unit heads. Quorum requirements should be defined. Decisions made by the committee should be binding, with defined escalation to CEO or board for decisions outside committee authority.
+Membership: CAIO (chair), CIO, CDO, CISO, CFO, CHRO, head of risk, General Counsel, and rotating business unit heads. Quorum requirements should be defined. Decisions made by the committee should be binding, with defined escalation to CEO or board for decisions outside committee authority. It does not approve critical systems. That is the job of a separate risk committee, which the head of risk chairs (see [Decision Rights](decision-rights.md)).
 
 Agenda structure: portfolio status and sequencing decisions; risk and incident review; cross-functional blockers; regulatory and policy updates; investment allocation decisions.
 
@@ -160,7 +160,7 @@ Integrated roadmaps require a governance process to maintain. They need a quarte
 
 This approach will not work. It does not address the reason employees are using prohibited tools.
 
-Shadow AI is a demand signal. It tells you that the approved tool set does not meet the needs of a significant portion of your workforce. Employees are using prohibited tools because the tools solve real problems that the approved stack does not solve. Blocking access without addressing the underlying need creates resentment and more sophisticated evasion, not compliance.
+Shadow AI is also a demand signal. It tells you that the approved tool set does not meet the needs of a significant portion of your workforce. Employees are using prohibited tools because the tools solve real problems that the approved stack does not solve. Blocking access without addressing the underlying need creates resentment and more sophisticated evasion, not compliance.
 
 The correct response has two components. First, treat shadow AI data as product feedback. What tools are being used? For what tasks? By which roles? The answers tell you where the approved AI portfolio has gaps. Second, accelerate the process for evaluating and approving tools that meet the evident demand. If 30% of your workforce is using an unapproved AI writing tool, the right response is to evaluate and approve a compliant alternative, not to declare war on the behavior.
 
@@ -174,7 +174,7 @@ The first step in converting shadow AI from a security problem to a demand signa
 
 ## Coordination Failure Patterns
 
-The mechanisms above are well-understood. Most organizations know they need them. Most organizations do not implement them effectively. The failure patterns are predictable:
+The mechanisms above are well understood, and still hard to keep alive. The failure patterns are predictable:
 
 **The steering committee that becomes a status meeting.** Membership is high, authority is low, and decisions that require trade-offs are deferred to working groups that never report back. Attendance drops. The CAIO stops surfacing difficult items because they go nowhere.
 

@@ -5,7 +5,7 @@ layout: standard
 slug: human-agent-collaboration
 discipline: organize
 order: 8
-dek: Five collaboration patterns from copilot to full autonomy, how to match each to the task, and why full autonomy is an end state, not a start.
+dek: Five collaboration patterns from copilot to full autonomy, how to match each to the task, and what always waits for a person.
 summary:
   decide: Which of the five patterns each task starts in, based on error reversibility, stakes, frequency, agent reliability and regulatory exposure, and what criteria move it rightward.
   cost: Over-scoped agents act where human judgment was needed and make expensive mistakes; under-scoped ones add little; full autonomy deployed early produces embarrassing failures.
@@ -55,7 +55,7 @@ The agent acts. Humans watch dashboards, review logs, and intervene when somethi
 
 **When to use:** High-volume, repetitive tasks where errors are detectable and correctable before material harm. Processes where human review of every action is cost-prohibitive. Mature deployments with demonstrated reliability.
 
-**Examples:** Customer service agents handling routine inquiries with human supervisors monitoring for escalation patterns. Document processing agents with human QA sampling. Scheduling and logistics optimization running autonomously with operations staff on alert.
+**Examples:** Customer service agents that draft answers to routine questions, with a separate checked step that sends them and supervisors who review a sample every day. Document processing agents with human QA sampling. Scheduling and logistics optimization running autonomously with operations staff on alert.
 
 **Risk:** Alert fatigue. Humans stop paying attention. By the time they notice a problem, the agent has propagated the error across thousands of cases.
 
@@ -67,7 +67,7 @@ The agent handles the normal case autonomously. When it encounters something out
 
 **When to use:** Well-defined tasks with a clear exception boundary. High-volume workflows where the exception rate is low. Situations where the cost of human monitoring exceeds the value in the normal case.
 
-**Examples:** Accounts payable processing where the agent handles standard invoices and escalates anomalies. IT ticket triage where the agent resolves L1 issues and routes complex cases to engineers. Onboarding workflows where the agent completes standard steps and flags non-standard situations.
+**Examples:** Accounts payable processing where the agent prepares standard invoices for payment and escalates anomalies. IT ticket triage where the agent resolves L1 issues and routes complex cases to engineers. Onboarding workflows where the agent completes standard steps and flags non-standard situations.
 
 **Risk:** Exception boundaries erode. Agents either escalate too much (defeating the efficiency gain) or too little (hiding problems that humans should see). Exception handling requires ongoing calibration.
 
@@ -81,12 +81,12 @@ No human in the loop. The agent acts, completes tasks, and reports results. Huma
 
 **Examples:** Automated data pipeline maintenance. Log analysis and alert generation. Routine database optimization. Infrastructure scaling in response to load.
 
-**Risk:** Everything. This pattern should be the end state of a maturation journey, not the starting point. Deploying full autonomy before establishing reliability is how organizations create expensive, embarrassing failures.
+**Risk:** Everything. This pattern is for a few tasks, not the goal for all of them. Deploying full autonomy before establishing reliability is how organizations create expensive, embarrassing failures.
 
 :::warning
 **The Full Autonomy Trap**
 
-Full autonomy is the pattern most commonly pitched in agent demos and the pattern most commonly deployed prematurely. Requiring no human oversight is a feature of a well-matured system, not a design choice for a new one. Start with supervised autonomy at minimum.
+Full autonomy looks best in a demo and is easy to deploy too early. Working without a person is something an agent earns, not a design choice for a new one. Start with a person who decides or approves.
 :::
 
 ---
@@ -104,7 +104,7 @@ Use this decision matrix to map task characteristics to collaboration patterns.
 | **Regulatory exposure** | High | Medium-High | Medium | Low | Very low |
 | **Task novelty** | High | Medium | Low | Low | Very low |
 
-The goal is to move tasks rightward over time as agent reliability is demonstrated and trust is established. A task that starts in the copilot model can migrate to approval-gate, then supervised autonomy, as the agent proves itself.
+Tasks can move to the right as an agent proves reliable, but only as far as their risk allows. Many never reach the last column. A task that starts in the copilot model can migrate to approval-gate, then supervised autonomy, as the agent proves itself.
 
 :::insight
 **Pattern Migration**
@@ -112,13 +112,21 @@ The goal is to move tasks rightward over time as agent reliability is demonstrat
 Define explicit criteria for moving a task from one collaboration pattern to the next. What reliability rate, over what time period, with what audit coverage, justifies moving from approval-gate to supervised autonomy? Those criteria should be documented and reviewed by your governance team, not decided ad hoc.
 :::
 
+### What Always Waits for a Person
+
+Some actions never move to the right. A payment that has gone out or a record that has been deleted does not come back. What cannot be undone, or could do serious harm, waits for a person, however good the agent has become. What it may do alone has a limit: how much, and how often. The open AI Governance Framework makes this [a rule](https://github.com/sunilp/ai-governance-framework/blob/main/framework/governance-operations/when-to-say-no.md#3-no-autonomous-write-that-cannot-be-undone-or-capped). And in every pattern, the operator on call can [stop the agent](../operating-model/decision-rights.md#stop-authority) without asking first.
+
+**Ask for:** a list of your AI systems with the check each one gets. The framework says [how much a person must check](https://github.com/sunilp/ai-governance-framework/blob/main/framework/responsible-ai/human-in-loop-patterns.md#pattern-selection-matrix) at each level of risk.
+
+**For your team:** [step 15 of the governance guide](https://agenticlab.sunilprakash.com/governance/15-make-human-oversight-real/) on the Agentic Lab tests whether a person really checks.
+
 ---
 
-## The Mermaid Diagram: Collaboration Pattern Selection
+## Choosing a Pattern, Step by Step
 
 ```mermaid
 flowchart TD
-    Start([New Agent Use Case]) --> Rev{Error\nReversible?}
+    Start([New Agent Use Case]) --> Rev{Reversible, and\nlittle harm done?}
 
     Rev -->|No| Stakes{Stakes\nof Error?}
     Stakes -->|Very High| Copilot[Copilot Model\nAgent assists, human decides]
@@ -128,8 +136,9 @@ flowchart TD
     Freq -->|Low-Medium| Gate
     Freq -->|High| Maturity{Agent\nMaturity?}
 
-    Maturity -->|Unproven/Emerging| Supervised[Supervised Autonomy\nAgent executes, human monitors]
-    Maturity -->|Demonstrated| Exception[Exception-Based\nAgent executes, human handles exceptions]
+    Maturity -->|Unproven or emerging| Gate
+    Maturity -->|Demonstrated| Supervised[Supervised Autonomy\nAgent executes, human monitors]
+    Maturity -->|Mature| Exception[Exception-Based\nAgent executes, human handles exceptions]
     Maturity -->|Proven long-term| Full[Full Autonomy\nRare. Requires strong monitoring.]
 
     style Copilot fill:#5a3a3a,color:#fff
@@ -173,7 +182,7 @@ Organizations that keep HR and technology in separate silos will design agent sy
 
 ## What Is Coming
 
-Gartner forecasts that by 2028, **at least 15% of day-to-day work decisions will be made autonomously through agentic AI**, up from 0% in 2024 (Gartner, 2025). The same forecast puts 33% of enterprise software applications on agentic AI by 2028, and predicts that over 40% of agentic AI projects will be cancelled by the end of 2027 on cost, unclear value or weak risk controls. Both halves matter: autonomy is coming, and most of the projects reaching for it now will not survive.
+Gartner forecasts that by 2028, **at least 15% of day-to-day work decisions will be made autonomously through agentic AI**, up from 0% in 2024 (Gartner, 2025). The same forecast puts 33% of enterprise software applications on agentic AI by 2028, and predicts that over 40% of agentic AI projects will be cancelled by the end of 2027 on cost, unclear value or weak risk controls. Both halves matter: more decisions will be made by agents, and many of today's projects will not get there.
 
 The organizations that will handle that well are the ones building the collaboration infrastructure now: defining patterns, establishing trust criteria, designing exception boundaries, and creating the governance mechanisms that make autonomous decision-making auditable.
 

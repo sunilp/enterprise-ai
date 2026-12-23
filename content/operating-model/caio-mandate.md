@@ -33,7 +33,7 @@ Many organizations hire a CAIO and then treat the role as advisory. The CAIO par
 
 ## Board-Level Positioning
 
-57% of CAIOs report directly to the CEO or the board (IBM Institute for Business Value, 2025). This is not a coincidence. It reflects the nature of the mandate.
+57% of CAIOs report directly to the CEO or the board (IBM Institute for Business Value, 2025). That fits the mandate.
 
 AI strategy intersects with risk, capital allocation, regulatory exposure, and workforce transformation simultaneously. These are not IT decisions. They are enterprise decisions. A CAIO buried three levels below the CIO will be outranked by every business unit head who wants to move faster, and outmaneuvered by every vendor relationship the procurement team manages independently.
 
@@ -88,7 +88,7 @@ The CAIO defines minimum standards for pre-deployment testing and post-deploymen
 
 ### 4. Incident Management
 
-When an AI system fails, produces harmful outputs, or causes a compliance breach, the CAIO leads the response. This requires pre-defined incident classification levels, escalation paths, and a standing response process. Most organizations do not have this until after their first significant failure.
+When an AI system fails, produces harmful outputs, or causes a compliance breach, the CAIO answers for the consequences, and a named incident lead runs the response. This requires pre-defined incident classification levels, escalation paths, and a standing response process. Many organizations only build it after their first serious failure.
 
 ### 5. Cross-Functional Coordination
 
@@ -108,14 +108,14 @@ The hub is the CAIO function. It owns the decisions that must be consistent acro
 
 This structure solves the core tension in enterprise AI: the need for consistent governance and the need for domain-specific speed. Centralized control creates bottlenecks. Full decentralization creates fragmentation. Hub-and-spoke creates accountability at both levels. That case rests on the mechanism, not on the IBM number.
 
-At enterprise AI spending levels, a return gap of that size is real capital, and leaving AI ownership decentralized by default leaves it on the table.
+The number does not tell you what your own company would gain. Start with what you can count: tools bought twice, platforms built twice and reviews done twice.
 
 For a detailed RACI matrix, see [Operating Architecture](../architecture/operating-architecture.md).
 
 :::note
 **Hub-and-Spoke Outcome**
 
-Where the CAIO drives a centralized or hub-and-spoke operating model, IBM reports up to 36% higher ROI on AI initiatives than in decentralized structures (IBM IBV, 2025). The mechanism is coordination efficiency: less rework, faster approvals for pre-cleared use case patterns, and shared infrastructure that business units do not have to rebuild independently.
+Where the CAIO drives a centralized or hub-and-spoke operating model, IBM reports up to 36% higher ROI on AI initiatives than in decentralized structures (IBM IBV, 2025). IBM's survey does not say why. A likely reason is coordination: less rework, faster approvals for pre-cleared use case patterns, and shared infrastructure that business units do not have to rebuild independently.
 :::
 
 ---
@@ -127,6 +127,10 @@ Every organization setting CAIO scope faces the same tradeoff directly. A strong
 A weak CAIO with advisory status and limited mandate removes that friction. Business units move faster in the short term. Governance gaps accumulate in the background.
 
 Neither position is inherently wrong. The right calibration depends on the organization's risk exposure, regulatory context, and AI maturity. The mistake is failing to make the choice explicitly. Organizations that leave the CAIO scope ambiguous get the worst of both: governance overhead without the authority to enforce it, and business unit frustration without the speed advantage.
+
+### What the CAIO Should Not Decide Alone
+
+The CAIO wants the portfolio to grow. So the CAIO should not be the one who grades its risk. An independent risk function does that for high-risk systems. Critical ones go to a risk committee that the head of risk chairs. That does not weaken the mandate. It makes the CAIO's own approvals easier to believe. [Decision Rights](decision-rights.md) shows who signs at each level of risk.
 
 ---
 
@@ -144,7 +148,7 @@ The result is:
 - Regulatory gaps discovered under pressure
 - No mechanism to sequence the portfolio by strategic priority
 
-This is not hypothetical. It describes the current state at most large enterprises that have not made the CAIO appointment. The cost accumulates quietly until an incident, a regulatory inquiry, or a failed transformation initiative makes it visible.
+The cost accumulates quietly until an incident, a regulatory inquiry, or a failed transformation initiative makes it visible.
 
 ---
 
@@ -152,13 +156,13 @@ This is not hypothetical. It describes the current state at most large enterpris
 
 A common argument is that the CAIO is a transitional role. Once AI is embedded in normal operations, the function dissolves back into CIO, CDO, and business unit leadership.
 
-This argument is wrong for two reasons.
+There are two reasons against it.
 
 First, AI governance does not become simpler as adoption scales. It becomes more complex. More models in production means more inventory to manage, more incidents to respond to, more regulatory surface to track. The coordination burden grows with the portfolio.
 
 Second, the cross-functional coordination mechanism does not naturally persist when the dedicated role disappears. CIO, CDO, CISO, and business units will revert to local optimization without an explicit coordination function. This is not a failure of intention. It is the default behavior of large organizations under resource pressure.
 
-The CAIO becomes a permanent executive function, not a temporary transformation role. The scope evolves, but the accountability structure remains.
+The CAIO becomes a permanent executive function, not a temporary transformation role. The central team may get smaller as the units learn to build for themselves. The accountability stays.
 
 :::note
 **Transition vs. Permanent**
@@ -176,7 +180,7 @@ The debate about whether the CAIO is transitional reflects a misunderstanding of
 - Incidents are handled ad hoc with no defined process
 - The CAIO is not in the room when the CFO allocates AI budget
 
-These are not edge cases. They are the default failure modes. Recognizing them early is the difference between course-correcting and rebuilding after a significant failure.
+Each of these means that the title is there and the mandate is not. Recognizing them early is the difference between course-correcting and rebuilding after a significant failure.
 
 ---
 

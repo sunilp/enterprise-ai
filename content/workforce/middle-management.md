@@ -1,15 +1,15 @@
 ---
 title: The Middle Management Gap
-description: Why middle management is the critical bottleneck in AI adoption and how to convert resistance into championship.
+description: Why AI adoption is decided in the middle layer, and how to win managers over.
 layout: standard
 slug: middle-management
 discipline: organize
 order: 6
-dek: Why AI programs stall in the middle layer, what managers actually control, and how to turn passive resistance into championship.
+dek: Why AI programs stall in the middle layer, what managers actually control, and how to win them over.
 summary:
   decide: Whether to measure managers on team outcomes rather than task throughput, and to bring them into agent design from day one instead of informing them afterward.
   cost: "Passive resistance: reversion to manual workflows, AI efficiency made invisible in team metrics, and leadership receiving a systematically optimistic view of adoption."
-  metric: Whether manager evaluation rewards domain outcomes (satisfaction, revenue, quality, cycle time) instead of tasks completed; the page calls this the single most important lever.
+  metric: Whether manager evaluation rewards domain outcomes (satisfaction, revenue, quality, cycle time) instead of tasks completed; if you change only one thing, change this.
 ---
 # The Middle Management Gap
 
@@ -37,7 +37,7 @@ Understanding why middle management resistance matters requires understanding wh
 
 ## The Passive Resistance Pattern
 
-Most middle manager resistance to AI is not visible in the way that overt pushback is visible. It does not show up as objections in meetings or formal opposition. It shows up as:
+Much of the resistance to AI is not visible in the way that overt pushback is visible. It does not show up as objections in meetings or formal opposition. It shows up as:
 
 - Continued emphasis on manual processes for "important" work while AI handles "lower value" tasks
 - Gradual reversion to pre-AI workflows after initial adoption periods
@@ -45,7 +45,9 @@ Most middle manager resistance to AI is not visible in the way that overt pushba
 - Consistently finding reasons why their team's specific context is "different" and not ready for a particular AI capability
 - Framing every AI output as requiring significant human revision
 
-This is not necessarily bad faith. It is a rational response to a situation where AI genuinely does threaten the value of what they have built.
+Look twice before you call it resistance. Sometimes the rules require a person, and sometimes the tool really has failed. Ask why a task is still done by hand.
+
+Where it is resistance, it is not necessarily bad faith. It is a rational response to a situation where AI genuinely does threaten the value of what they have built.
 
 ---
 
@@ -92,7 +94,7 @@ This is a more strategic role than task dispatching. Most managers, if they genu
 
 ### Measure Them on Team Outcomes, Not Task Throughput
 
-This is the single most important lever for changing middle manager behavior.
+If you change only one thing, change this.
 
 If a manager's performance is evaluated on tasks completed by their team, every agent that handles a task reduces their visible output without reducing their accountability. The rational response is to limit agent adoption.
 
