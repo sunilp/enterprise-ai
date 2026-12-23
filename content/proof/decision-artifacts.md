@@ -39,6 +39,12 @@ For architectural decision rationale (why we chose this approach), see [Decision
 
 The AI portfolio delivered $18.2M in realized value in Q1 against $11.4M in total program spend year-to-date. Three use cases have been promoted from pilot to production. One use case has been paused pending data quality remediation. Regulatory posture across EU and APAC jurisdictions is compliant; the next EU AI Act obligation for high-risk systems requires board ratification of the updated risk classification policy before its compliance date.
 
+### Key Decisions Required
+
+1. **Ratify updated AI risk classification policy** to meet the next EU AI Act high-risk obligations. Legal and compliance have reviewed. Requires board resolution by end of Q2.
+2. **Approve $4.2M incremental investment** for Phase 2 of the credit underwriting program. Business case attached. CFO has reviewed; recommends approval.
+3. **Confirm governance authority** for cross-jurisdictional agent deployments. Current policy is silent on agents operating across regulatory boundaries. CAIO and General Counsel have drafted proposed language for board endorsement.
+
 ### Portfolio Status
 
 | Use Case | Status | Value Delivered (YTD) | Risk Level |
@@ -55,7 +61,7 @@ The AI portfolio delivered $18.2M in realized value in Q1 against $11.4M in tota
 |---|---|
 | YTD program spend | $11.4M |
 | Realized value (actuals, finance-signed) | $18.2M |
-| Projected value Q2–Q4 (pipeline) | $31.0M |
+| Projected value Q2–Q4 (pipeline), if both open use cases go live by Q3 | $26M to $36M |
 | Payback ratio (YTD actuals only) | 1.6x |
 
 Projected value figures are excluded from the payback ratio. Only finance-signed actuals are included in return calculations.
@@ -75,12 +81,6 @@ Projected value figures are excluded from the payback ratio. Only finance-signed
 | EU AI Act | Compliant (current obligations) | Next high-risk obligation requires updated risk classification policy (see Decisions Required) |
 | MAS (Singapore) | Compliant | Internal self-assessment against the MAS FEAT principles completed February 2026 |
 | GDPR | Compliant | Data handling agreements in place for all production use cases |
-
-### Key Decisions Required
-
-1. **Ratify updated AI risk classification policy** to meet the next EU AI Act high-risk obligations. Legal and compliance have reviewed. Requires board resolution by end of Q2.
-2. **Approve $4.2M incremental investment** for Phase 2 of the credit underwriting program. Business case attached. CFO has reviewed; recommends approval.
-3. **Confirm governance authority** for cross-jurisdictional agent deployments. Current policy is silent on agents operating across regulatory boundaries. CAIO and General Counsel have drafted proposed language for board endorsement.
 
 [Download template](templates/board-memo-template.md)
 

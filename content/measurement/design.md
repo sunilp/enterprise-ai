@@ -13,17 +13,17 @@ summary:
 ---
 # Measurement Design
 
-Most organizations report that AI has improved productivity. Far fewer can quantify it with hard data. That gap is where CFOs lose confidence and AI budgets get cut. It is not a communication problem. It is a measurement failure. Organizations deployed AI first and tried to prove value afterward. That approach does not work.
+It is easy to say that AI has improved productivity. It is much harder to show it with hard data. That gap is where CFOs lose confidence and AI budgets get cut. It is not a communication problem. It is a measurement failure. Organizations deployed AI first and tried to prove value afterward. That approach does not work.
 
 This section explains how to build a measurement system that produces numbers boards will believe and business leaders can act on.
 
-For a sample board-level scorecard and KPI tree, see [Decision Artifacts](../proof/decision-artifacts.md).
+For a sample board memo and investment scorecard, see [Decision Artifacts](../proof/decision-artifacts.md).
 
 ---
 
 ## The Core Problem: No Baseline
 
-The single most common measurement failure is deploying AI before establishing what "before" looks like. Without a baseline, every claim of improvement is an approximation. You cannot measure the distance you have traveled if you do not know where you started.
+The measurement failure that is hardest to repair is deploying AI before establishing what "before" looks like. Without a baseline, every claim of improvement is an approximation. You cannot measure the distance you have traveled if you do not know where you started.
 
 This happens for understandable reasons. Pilots move fast. Vendors promise results. Executive pressure to ship is real. Measurement feels like overhead. It is not. It is the only way to know whether the investment is working.
 
@@ -47,7 +47,7 @@ A baseline is not just a number. It is a documented, agreed-upon snapshot of how
 - The owner who signed off on it
 - Known confounds that could affect interpretation
 
-Do this work before a pilot launches. If it cannot be done before launch, delay the launch by two weeks. The cost of the delay is trivial compared to the cost of an unmeasurable outcome.
+Do this work before a pilot launches. If it cannot be done before launch, delay the launch until it is. The cost of the delay is trivial compared to the cost of an unmeasurable outcome.
 
 ### What to Baseline
 
@@ -111,7 +111,7 @@ Value metrics answer: "Is the business better off?"
 - Margin improvement (pricing, yield, waste)
 - Risk reduction (quantified exposure avoided)
 
-**These are the only metrics that matter to boards.** Every measurement program should be designed backward from value metrics. Start by asking what financial outcome you are trying to influence, then identify the outcome metrics that drive it, then identify the activity metrics that drive those.
+**These are the metrics a board cares about most.** Until they can be measured, give the board [early signs that are clearly labeled](board-reporting.md#reporting-when-results-are-not-yet-visible). Every measurement program should be designed backward from value metrics. Start by asking what financial outcome you are trying to influence, then identify the outcome metrics that drive it, then identify the activity metrics that drive those.
 
 ---
 
@@ -130,7 +130,7 @@ flowchart TD
     C --> C1["Revenue impact<br/>Cost reduction<br/>Margin improvement"]
 ```
 
-The transition from activity to outcome requires workflow instrumentation. Usage alone tells you little; you need to know what people are doing differently as a result.
+To get from activity to outcome you have to measure the work itself: how long it takes, how much gets done and how often it goes wrong, with and without AI. Usage alone tells you little; you need to know what people are doing differently as a result.
 
 The transition from outcome to value requires financial modeling. Time saved must be converted to FTE capacity released, then to cost or revenue impact. This is where most measurement programs stall.
 
@@ -184,7 +184,7 @@ The organizations that get this right are not more sophisticated analysts. They 
 
 Heavy measurement frameworks produce better evidence. They also slow adoption. Requiring a three-layer measurement system, a signed measurement charter, and a finance-approved baseline for every pilot creates friction that causes teams to avoid measurement entirely or work around it.
 
-The right calibration: apply full rigor to your first two or three pilots. This builds the data quality required to make a credible board case. For subsequent use cases in well-understood domains, use a lighter version of the same framework anchored to the same metrics. The goal is a consistent methodology at reduced setup cost, not a different methodology for each team. Light frameworks that teams actually use beat rigorous frameworks that teams route around.
+The right calibration: apply full rigor to your first two or three pilots. This builds the data quality required to make a credible board case. For subsequent use cases in well-understood domains, use a lighter version of the same framework anchored to the same metrics. The baseline stays in the light version too. The goal is a consistent methodology at reduced setup cost, not a different methodology for each team. Light frameworks that teams actually use beat rigorous frameworks that teams route around.
 
 ---
 

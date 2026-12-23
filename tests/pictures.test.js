@@ -291,10 +291,13 @@ test('every number and every old story on show has its source', () => {
     assert.deepEqual([...source.matchAll(/\[\[dots (\d+)/g)].map(m => m[1]), [...source.matchAll(/<b>(?:Over )?(\d+) in 100<\/b>/g)].map(m => m[1]), `${at}: the dots and the numbers beside them, in order`);
     // an old story names the passage, and the sources page lists that passage
     for (const [, , story] of html.replace(/<li\b[\s\S]*?<\/li>/g, ' ').matchAll(/<(figcaption|p)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
-      if (!/\bAD \d|\b(Frontinus|Pliny|Vitruvius|Rome|Romans?|Nicomedia)\b/.test(story)) continue;
-      const [, author, work, book, kind, n] = story.match(/<cite>(\w+), ([^,<]+), (?:book (\d+), )?(section|letter|chapter)s? (\d+(?:(?:, | and )\d+)*)<\/cite>/) || assert.fail(`${at}: an old story without its passage: ${story.slice(0, 80)}`);
-      assert.equal(new Set(n.match(/\d+/g)).size, n.match(/\d+/g).length, `${at}: a passage is named twice: ${n}`);
-      for (const x of n.match(/\d+/g)) assert.ok(books.some(l => l.includes(author) && l.includes(work) && (!book || new RegExp(`Book ${book}\\b`).test(l)) && new RegExp(`${kind}s? [^.]*\\b${x}\\b`).test(l)), `${at}: ${author}, ${kind} ${x} is not on the sources page`);
+      if (!/\bAD \d|\b(Frontinus|Pliny|Vitruvius|Rome|Romans?|Nicomedia|Archimedes|Hiero|Ephesus)\b/.test(story)) continue;
+      const intro = story.match(/<cite>(Vitruvius), ([^,<]+), book (\d+), introduction<\/cite>/);
+      if (intro) { assert.ok(books.some(l => l.includes(intro[1]) && l.includes(intro[2]) && new RegExp(`introductions? to [^.]*\\bBook ${intro[3]}\\b`).test(l)), `${at}: the introduction of book ${intro[3]} is not on the sources page`); }
+      const [, author, work, book, kind, n] = intro ? [0, intro[1], intro[2], intro[3], 'introduction', ''] : story.match(/<cite>(\w+), ([^,<]+), (?:book (\d+), )?(section|letter|chapter)s? (\d+(?:(?:, | and )\d+)*)<\/cite>/) || assert.fail(`${at}: an old story without its passage: ${story.slice(0, 80)}`);
+      const parts = n.match(/\d+/g) || [];
+      assert.equal(new Set(parts).size, parts.length, `${at}: a passage is named twice: ${n}`);
+      for (const x of parts) assert.ok(books.some(l => l.includes(author) && l.includes(work) && new RegExp(book ? `Book ${book}, ${kind}s? (?:\\d+(?:, | and ))*${x}\\b` : `${kind}s? [^.]*\\b${x}\\b`).test(l)), `${at}: ${author}, ${kind} ${x} is not on the sources page`);
       const told = digits(books.find(l => l.includes(author) && l.includes(work)));
       for (const [, old, what] of digits(story.replace(/<cite>[\s\S]*/, '')).matchAll(/(\d[\d,]*)(?: ([a-z]+))?/g)) {
         assert.ok(figure(old, told), `${at}: the sources page does not say ${old} for ${author}`);
@@ -357,16 +360,53 @@ test('the names on the Design pages are the names of the text, in its order', ()
   at = 'architecture/systems-model'; assert.deepEqual(bold(list(at, 'four even')), ['Record', 'Intelligence', 'Engagement', 'Action'], `${at}: the order of the buildings in the drawing`); assert.deepEqual(heads(at, /^### System of (.+)$/gm).sort(), ['Action', 'Engagement', 'Intelligence', 'Record']);
 });
 
+test('a link from the pictures to another page of the site finds that page and that place', () => {
+  let n = 0;
+  for (const at of told()) for (const [, to] of readPicturePage(at).html.matchAll(/href="(\/[^"]*)"/g)) {
+    const [where, id] = to.split('#'), file = path.join(DIST, where, 'index.html'); n++;
+    assert.ok(fs.existsSync(file) && (!id || fs.readFileSync(file, 'utf-8').includes(`id="${id}"`)), `${at}: ${to}`);
+    assert.ok(page(at).split('<details class="part">')[0].includes(`href="/enterprise-ai${to}"`), `${at}: ${to} does not start at the site's own folder`);
+  }
+  assert.ok(n >= 1);
+});
+
 test('a link that names a step of the guide opens that step, and one of the framework opens the framework', () => {
   let steps = 0;
   for (const at of told()) for (const [, to, inner] of readPicturePage(at).html.matchAll(/<a\b[^>]*?href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
     const say = inner.replace(/<[^>]+>/g, ''), n = say.match(/\bstep (\d+)$/)?.[1], guide = to.match(/agenticlab\.sunilprakash\.com\/governance\/(\d\d)-/)?.[1];
     if (n || guide) { steps++; assert.equal(+n, +guide, `${at}: "${say}" opens ${to}`); }
     const BLOB = 'https://github.com/sunilp/ai-governance-framework/blob/main/';
-    const file = { 'Who approves what': 'framework/operating-model/roles-responsibilities.md#approvals-by-tier', 'Contract clauses for AI vendors': 'framework/compliance/ai-procurement-clauses.md', 'AI policy template': 'templates/ai-policy.md', 'Quarterly report for the board': 'templates/board-ai-risk-report.md' }[say];
+    const file = { 'Who approves what': 'framework/operating-model/roles-responsibilities.md#approvals-by-tier', 'Contract clauses for AI vendors': 'framework/compliance/ai-procurement-clauses.md', 'AI policy template': 'templates/ai-policy.md', 'Quarterly report for the board': 'templates/board-ai-risk-report.md', 'The form for the risk page': 'templates/board-ai-risk-report.md', 'Budget alerts, and who gets them': 'framework/operating-model/cost-governance.md#threshold-alerts-and-escalation' }[say];
     assert.equal(!!file, to.startsWith('https://github.com/sunilp/ai-governance-framework/blob'), `${at}: ${say}`); if (file) assert.equal(to, BLOB + file, `${at}: "${say}"`);
     const GUIDE = { 2: 'mandate-and-one-page-policy', 4: 'tier-every-system', 8: 'owners-and-decision-rights', 9: 'gates-between-idea-and-production', 10: 'evidence-that-blocks-releases', 18: 'agents-identity-and-bounded-authority' };
     if (guide) assert.equal(to, `https://agenticlab.sunilprakash.com/governance/${guide}-${GUIDE[+guide]}/`, `${at}: "${say}"`);
   }
   assert.ok(steps >= 6);
+});
+
+test('the Operate pages ask, sign and report what their text says', () => {
+  const md = at => fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8'), show = at => plain(readPicturePage(at).html);
+  const design = md('measurement/design'), d = show('measurement/design');
+  const layers = [...design.matchAll(/^\w+ metrics answer: "([^"]+)"$/gm)].map(m => m[1]);
+  assert.equal(layers.length, 3);
+  assert.deepEqual([...readPicturePage('measurement/design').html.matchAll(/<b>(Is [^<]+)<\/b>/g)].map(m => m[1]), layers, 'the three questions of the text, in its order');
+  const charter = design.match(/one-page measurement charter that documents: ([^.]+)\./)[1].split(/, (?:and )?/);
+  assert.equal(charter.length, (readPicturePage('measurement/design').html.match(/<ul class="checks">([\s\S]*?)<\/ul>/)[1].match(/<li>/g)).length, 'as many questions as the charter has entries');
+  assert.ok(/the launch waits/.test(d) && /delay the launch until it is/.test(design) && /first two or three pilots/.test(d) && /first two or three pilots/.test(design) && /baseline stays in the light version/.test(design));
+
+  const board = md('measurement/board-reporting'), pages = [...readPicturePage('measurement/board-reporting').html.matchAll(/<section class="road">[\s\S]*?<\/section>/g)][0][0].match(/<b>([^<]+)<\/b>/g).map(b => b.slice(3, -4));
+  const sections = [...board.matchAll(/^### Section \d: (\w+)/gm)].map(m => m[1]);
+  assert.equal(pages[0], 'Decisions');
+  assert.deepEqual(pages.slice(1).map(p => p.slice(0, 5)), sections.map(s => s.slice(0, 5)), 'the decisions first, then the sections of the text in its order');
+  assert.equal(pages.length, sections.length + 1);
+  assert.match(board, /five pages at most, readable in fifteen minutes/);
+  const four = board.match(/portfolio decision for each initiative: ([^.]+)\./)[1];
+  assert.ok(show('measurement/board-reporting').includes(four), four);
+  assert.deepEqual([...board.matchAll(/^ {4}quadrant-\d (\w+)$/gm)].map(m => m[1].toLowerCase()).sort(), four.match(/\w+/g).filter(w => w !== 'or').sort(), 'the chart uses the four decisions');
+  assert.doesNotMatch(board, /High \(full deployment\)/);
+
+  const fin = md('agentic-strategy/finops'), f = show('agentic-strategy/finops');
+  assert.match(fin, /limit on a single task can stop that task/);
+  assert.match(fin, /alert a named person who decides/);
+  assert.ok(f.includes('limit stops the single task') && f.includes('warn a person early and let them decide'), 'a task may be stopped, a critical system may not switch itself off');
 });

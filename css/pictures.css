@@ -115,6 +115,7 @@
 /* An old story on its own line */
 .told-story { max-width:36em; color:var(--soft); font-size:clamp(18px,1.4vw,20px); line-height:1.5; margin-top:14px }
 .told-story cite, .under-line cite, .pictalk cite { display:block; font-size:16px; font-style:normal; color:var(--soft); margin-top:6px }
+:is(.under-line,.told-story)+.three { margin-top:clamp(28px,3vw,48px) }
 
 /* Two groups of bars to one scale */
 .twobars { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px clamp(32px,5vw,80px); align-items:start }

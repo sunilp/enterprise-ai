@@ -1,0 +1,25 @@
+---
+lede: An agent decides on its way how much it spends. So set the limit before it leaves.
+folds:
+  introduction: Why a budget for agents can't work like a budget for a model.
+  why-agent-costs-are-different: What an agent may do on one task, and how costs run away.
+  cost-architecture-for-agents: Cost for each task, limits, cost per result, and who pays.
+  comparing-traditional-ml-finops-vs-agent-finops: What changes, side by side.
+  the-cost-optimization-loop: Measure, attribute, optimize, enforce, and round again.
+  practical-priorities-for-your-first-agent-finops-implementation: Five things to do first.
+  sources: Where the forecast comes from.
+---
+<section class="in opening"><figure>[[pic spend-purse | An official hands a messenger a small open purse with a few coins in it. The large money chest beside the official stays shut and locked. | first]]</figure>
+<p class="under-line">“Please keep it cheap” in the instructions is only a request. A purse that runs empty is a limit. Your team has to build it into the system that runs the agent.</p></section>
+
+<section class="in idea"><h2>Same task, two prices</h2><ul class="three two"><li>[[pic spend-short | A small town seen from above. A messenger walks straight along one street to a house, and the door is already open.]]<b>$0.12</b><span>The agent finds the answer at once.</span></li><li>[[pic spend-long | The same town from above. The messenger has gone from door to door and paid a coin at six of them before arriving at the same house.]]<b>$1.80</b><span>It is unsure, looks further, and every step costs money.</span></li></ul>
+<p class="under-line">An example. You know the price of such a task only when it is done.</p></section>
+
+<section class="in pictalk build"><figure>[[pic spend-donkey | A donkey walks round and round at a mill with no grain left in it and has worn a deep circle in the ground. A clerk comes through the gate with a very long bill.]]</figure><div><h2>It doesn't notice that it is stuck</h2><p>An agent can go in circles and pay for every round. Your cloud bill tells you later.</p><p>So one limit stops the single task. The monthly budget of a system you can't do without is different. There, warn a person early and let them decide.</p><p><a class="go" href="https://github.com/sunilp/ai-governance-framework/blob/main/framework/operating-model/cost-governance.md#threshold-alerts-and-escalation">Budget alerts, and who gets them</a><a class="go" href="https://agenticlab.sunilprakash.com/governance/18-agents-identity-and-bounded-authority/">For your team: step 18</a></p></div></section>
+
+<section class="in idea"><h2>Cheap can be expensive</h2><figure>[[pic spend-jar | Two people arrive home from the fountain. One carries a cheap cracked jar, with a trail of water behind it, and it is nearly empty. The other sets down a sound jar, full to the brim.]]</figure>
+<p class="under-line">Take two customer cases. One costs $0.40, fails, and a person repairs it for $8.00. The other costs $1.20 and is solved. Ask for the cost per solved case, not per call.</p></section>
+
+<section class="in idea"><h2>Who pays when it costs more?</h2>
+<p class="told-story">Settle it before you start. Ephesus is said to have had an old law for public works. The architect named the cost first. Up to a quarter more, the city paid. Beyond that, it came out of the architect's own property. <cite>Vitruvius, The Ten Books on Architecture, book 10, introduction</cite></p>
+<ol class="three two"><li><b>First, show it</b><span>Every business unit sees what its agents cost.</span></li><li><b>Then charge it</b><span>Once the numbers hold, each unit pays for the systems it runs in production.</span></li></ol></section>

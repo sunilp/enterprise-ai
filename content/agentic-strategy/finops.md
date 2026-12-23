@@ -33,7 +33,7 @@ When an agent executes a task:
 - It may process retrieved documents, execute code, search the web, write and read files
 - It decides how deeply to pursue each avenue based on what it finds
 
-A task that costs $0.12 in one execution may cost $1.80 in the next if the agent encounters ambiguity and expands its search. The variance is not a bug. It is the nature of dynamic task execution.
+Take an example. A task that costs $0.12 in one execution may cost $1.80 in the next if the agent encounters ambiguity and expands its search. The variance is not a bug. It is the nature of dynamic task execution.
 
 :::warning
 **The Runaway Agent Problem**
@@ -66,14 +66,18 @@ Telling an agent "keep costs under $2" in a prompt is not a control mechanism. I
 
 **Budget enforcement mechanisms:**
 - Hard caps: execution stops when the budget is exhausted. The agent returns a partial result and a reason code.
-- Soft caps: execution continues but triggers an alert and requires explicit override approval.
-- Escalation caps: tasks approaching a budget threshold are flagged for human review before the agent decides whether to continue pursuing an expensive path.
+- Soft caps: a warning goes to the owner while the work continues.
+- Escalation caps: the task pauses close to its limit until an authorized person approves more spending. The agent never approves its own.
+
+Keep two limits apart. The limit on a single task can stop that task. The monthly budget of a whole system is a different matter. When a system your business depends on goes over its budget, alert a named person who decides. Do not let the system switch itself off. Warn early: the owner at 80 percent of the budget, the person who approved it at 100 percent, and at 120 percent somebody has to find the cause. The AI Governance Framework treats [budgets for critical systems](https://github.com/sunilp/ai-governance-framework/blob/main/framework/operating-model/cost-governance.md#threshold-alerts-and-escalation) the same way.
+
+For your team: the guide on the Agentic Lab shows how to [give agents an identity and limits, step 18](https://agenticlab.sunilprakash.com/governance/18-agents-identity-and-bounded-authority/).
 
 ### Cost-per-Outcome Metrics
 
 Cost-per-call is a meaningless metric for agents. You need cost-per-outcome.
 
-A task that costs $1.20 and produces a correctly resolved customer service case is better than a task that costs $0.40 and fails to resolve it, requiring human follow-up at $8.00 in labor cost. The cheap execution was more expensive.
+Another example. A task that costs $1.20 and produces a correctly resolved customer service case is better than a task that costs $0.40 and fails to resolve it, requiring human follow-up at $8.00 in labor cost. The cheap execution was more expensive.
 
 Define outcomes for every agent workflow. Measure cost against those outcomes. Report cost-per-outcome alongside task completion rates.
 
@@ -90,7 +94,7 @@ In organizations where multiple business units share agent infrastructure, cost 
 
 **Chargeback:** Directly charge business units for agent consumption. Creates strong accountability but requires a pricing model and internal billing infrastructure.
 
-The choice between showback and chargeback depends on your organization's financial culture. What is non-negotiable is attribution. Business units that cannot see their agent costs will not make rational decisions about agent usage.
+Start with showback. Once the attribution holds, charge for the systems that run in production and keep showback for experiments. What is non-negotiable is attribution. Business units that cannot see their agent costs will not make rational decisions about agent usage.
 
 ---
 
