@@ -17,7 +17,7 @@ It is easy to say that AI has improved productivity. It is much harder to show i
 
 This section explains how to build a measurement system that produces numbers boards will believe and business leaders can act on.
 
-For a sample board-level scorecard and KPI tree, see [Decision Artifacts](../proof/decision-artifacts.md).
+For a sample board memo and investment scorecard, see [Decision Artifacts](../proof/decision-artifacts.md).
 
 ---
 

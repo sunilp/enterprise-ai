@@ -94,17 +94,17 @@ For each production use case, report:
 - Current value (post-AI)
 - Delta (the measured improvement)
 - Confidence level in the attribution
-- The line of the accounts it moves: revenue, cost or margin
+- The line of the accounts it is meant to move: revenue, cost or margin
 
 The numbers in this example are invented.
 
-| Use Case | Baseline | Current | Delta | Attribution Confidence | Line It Moves |
+| Use Case | Baseline | Current | Delta | Attribution Confidence | Target Line |
 |---|---|---|---|---|---|
 | Contract review | 4.2 hrs/contract | 1.6 hrs/contract | -62% cycle time | High (controlled pilot) | Cost |
 | Support resolution | 14.3 min MTTR | 9.1 min MTTR | -36% resolution time | Medium (matched cohort) | Cost |
 | Invoice processing | $11.80/invoice | $4.20/invoice | -64% process cost | Low (before and after only, nobody left to compare with) | Cost |
 
-Hours and minutes show that the work has changed. Give the amount in money as well, once finance has signed it.
+Hours and minutes show that the work has changed. They are not a financial result yet. Add the amount in money once finance has signed it.
 
 When results are not yet visible, report leading indicators explicitly labeled as such. See the section below on pre-result reporting.
 
@@ -140,7 +140,7 @@ Agenda:
 5. Strategic alignment review (5 minutes)
 6. Resource and investment decisions (10 minutes)
 
-Output: a documented portfolio decision for each initiative: continue, accelerate, redirect or exit.
+Output: a documented portfolio decision for each initiative: continue, accelerate, redirect or exit. Management makes it and reports it. The board decides what is reserved for it, such as large investments and the limits of risk.
 
 ### Monthly Operational Review (Executive Committee)
 
@@ -155,7 +155,7 @@ Output: an action log with owners and deadlines.
 
 ### When a Serious Incident Happens
 
-A serious AI incident does not wait for the quarter. In the AI Governance Framework, the board's risk committee hears of [material incidents](https://github.com/sunilp/ai-governance-framework/blob/main/framework/operating-model/board-reporting.md#material-incident-criteria) within 24 hours: every one of the highest severity, and any other that harms customers or has to be reported to a regulator. What is already in the press goes to the committee at once. Agree on what counts as serious before you need it.
+A serious AI incident does not wait for the quarter. In the AI Governance Framework, the board's risk committee hears of [material incidents](https://github.com/sunilp/ai-governance-framework/blob/main/framework/operating-model/board-reporting.md#material-incident-criteria) within 24 hours. The list covers every incident of the highest severity, harm to customers, large losses, long outages of critical systems, safety controls that were bypassed, and anything that has to be reported to a regulator. Press coverage or a question from a regulator goes to the committee at once. Agree on your own list before you need it.
 
 ---
 

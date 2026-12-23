@@ -17,6 +17,24 @@ _Provide a 3-5 sentence summary of program status this quarter. Cover: overall h
 
 ---
 
+## Key Decisions Required
+
+_List the specific decisions the board must make at this meeting. Be explicit about what is being asked and the consequence of each option._
+
+**Decision 1:** _[State the decision clearly in one sentence.]_
+
+- Option A: _[Description]_ -- Consequence: _[What happens if this is chosen]_
+- Option B: _[Description]_ -- Consequence: _[What happens if this is chosen]_
+- Management recommendation: _[Option A / B / No recommendation]_
+
+**Decision 2:** _[State the decision clearly in one sentence.]_
+
+- Option A: _[Description]_ -- Consequence: _[What happens if this is chosen]_
+- Option B: _[Description]_ -- Consequence: _[What happens if this is chosen]_
+- Management recommendation: _[Option A / B / No recommendation]_
+
+---
+
 ## Portfolio Status
 
 _List all active AI initiatives. Use RAG status (Red / Amber / Green) to signal health at a glance._
@@ -32,16 +50,16 @@ _List all active AI initiatives. Use RAG status (Red / Amber / Green) to signal 
 
 ## Investment vs. Return
 
-_Summarise spend and value realised. Use actuals where available; use estimates with a note where not._
+_Summarise spend and value realised. Value realised holds measured amounts only, signed by finance. Expected value stays in its own column, as a range with its assumptions._
 
 | Initiative | Budget Approved | Spend to Date | Projected Annual Value | Value Realised to Date | ROI Status |
 |---|---|---|---|---|---|
-| _[Initiative name]_ | _[$]_ | _[$]_ | _[$]_ | _[$]_ | _[On Track / Behind / Ahead]_ |
+| _[Initiative name]_ | _[$]_ | _[$]_ | _[$ low to high]_ | _[$]_ | _[On Track / Behind / Ahead]_ |
 | | | | | | |
 | | | | | | |
 | **Total** | | | | | |
 
-_Note: Value figures are _[actuals / estimates]_. Methodology: _[brief description or link to measurement framework]_._
+_Note: Never add realised and projected value together. Methodology: _[brief description or link to measurement framework]_._
 
 ---
 
@@ -74,24 +92,6 @@ _Summarise the organisation's posture against applicable AI regulations and inte
 | | | | | |
 
 Material compliance gaps: _[Describe any gaps or write "None identified this quarter."]_
-
----
-
-## Key Decisions Required
-
-_List the specific decisions the board must make at this meeting. Be explicit about what is being asked and the consequence of each option._
-
-**Decision 1:** _[State the decision clearly in one sentence.]_
-
-- Option A: _[Description]_ -- Consequence: _[What happens if this is chosen]_
-- Option B: _[Description]_ -- Consequence: _[What happens if this is chosen]_
-- Management recommendation: _[Option A / B / No recommendation]_
-
-**Decision 2:** _[State the decision clearly in one sentence.]_
-
-- Option A: _[Description]_ -- Consequence: _[What happens if this is chosen]_
-- Option B: _[Description]_ -- Consequence: _[What happens if this is chosen]_
-- Management recommendation: _[Option A / B / No recommendation]_
 
 ---
 

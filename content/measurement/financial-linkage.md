@@ -139,7 +139,7 @@ gantt
     Full payback                  :milestone, 2028-09, 0d
 ```
 
-This is an example. It assumes that the investment is recovered after two years, with disciplined execution. The survey above asked about something slightly different, the time to a satisfactory return. Programs with poor measurement design, weak workflow redesign, or low adoption take longer.
+This is an example. It assumes that the investment is recovered after two years, with disciplined execution. Programs with poor measurement design, weak workflow redesign, or low adoption take longer.
 
 ---
 

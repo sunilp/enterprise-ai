@@ -66,8 +66,8 @@ Telling an agent "keep costs under $2" in a prompt is not a control mechanism. I
 
 **Budget enforcement mechanisms:**
 - Hard caps: execution stops when the budget is exhausted. The agent returns a partial result and a reason code.
-- Soft caps: execution continues but triggers an alert and requires explicit override approval.
-- Escalation caps: tasks approaching a budget threshold are flagged for human review before the agent decides whether to continue pursuing an expensive path.
+- Soft caps: a warning goes to the owner while the work continues.
+- Escalation caps: the task pauses close to its limit until an authorized person approves more spending. The agent never approves its own.
 
 Keep two limits apart. The limit on a single task can stop that task. The monthly budget of a whole system is a different matter. When a system your business depends on goes over its budget, alert a named person who decides. Do not let the system switch itself off. Warn early: the owner at 80 percent of the budget, the person who approved it at 100 percent, and at 120 percent somebody has to find the cause. The AI Governance Framework treats [budgets for critical systems](https://github.com/sunilp/ai-governance-framework/blob/main/framework/operating-model/cost-governance.md#threshold-alerts-and-escalation) the same way.
 
