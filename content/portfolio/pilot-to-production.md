@@ -168,7 +168,7 @@ The most important governance rule at Gate 2: a successful POC does not automati
 
 **Gate 3 Artifacts:** Pilot outcomes report, adoption metrics, operations runbook, production funding approval, change management completion summary, updated risk assessment.
 
-**Gate 3 Approvers:** AI program lead, CIO or CTO, business unit head, risk or compliance (if applicable).
+**Gate 3 Approvers:** AI program lead, CIO or CTO, business unit head, risk or compliance (if applicable). The release itself needs the signatures for its level of risk, see [Decision Rights](../operating-model/decision-rights.md#deployment-authorization).
 
 ---
 

@@ -170,7 +170,7 @@ test('the reader of sources knows who said what', () => {
 
 // Names that are said in plainer words in the pictures than in the text
 const SAME = { 'What it earns or saves': 'Revenue or cost impact', 'How often the decision is made': 'Decision frequency', 'Whether the data is there': 'Data availability', 'How steady the process is': 'Process maturity', 'How soon it pays': 'Time to value', 'How low the risk is': 'Risk level (inverse)',
-  'The AI project you planned': 'AI project', 'The data repair it turns into': 'data remediation', 'What leaders expect from other technology': 'expect from a standard technology investment', 'Core functions': '**Total core**', 'Support functions': '**Total support**', 'What most report for a typical AI use case': 'typical AI use case' };
+  'Not yet': 'maximum 6 additional weeks', 'The AI project you planned': 'AI project', 'The data repair it turns into': 'data remediation', 'What leaders expect from other technology': 'expect from a standard technology investment', 'Core functions': '**Total core**', 'Support functions': '**Total support**', 'What most report for a typical AI use case': 'typical AI use case' };
 const ranges = t => digits(t).replace(/(\d)(?:-to-| to |-)(\d)/g, '$1-$2').replace(/(\d)-(month|week|year)/g, '$1 $2');
 // a row of a table, a box of a diagram, a line like "**Duration:** 2-4 weeks" with the heading above it, or the part of a sentence between two commas
 const pieces = text => { let head = ''; return ranges(text).split('\n').flatMap(l => {
@@ -249,11 +249,16 @@ test('a count in the line on a folded part is right', () => {
       const id = part.match(/<h2 id="([^"]+)"/)[1], text = digits(plain(part.slice(part.indexOf('</summary>')))), n = re => (part.match(re) || []).length;
       // things a reader can count: points of a list, rows of a table (totals are bold), headings, bold openings, points on a map
       const map = n(/class="data-point"/g);
-      const counted = [n(/<li\b/g), n(/<h3/g), n(/<h4/g), n(/<p><strong>/g), n(/<tr>\s*<td>(?!<strong>)/g), n(/<p\b/g), map];
+      // a bold row is a total, unless every row of its table opens in bold
+      const rows = (part.match(/<table[\s\S]*?<\/table>/g) || []).reduce((sum, t) => { const all = (t.match(/<tr>\s*<td>/g) || []).length, thin = (t.match(/<tr>\s*<td>(?!<strong>)/g) || []).length; return sum + (thin || all); }, 0);
+      const counted = [n(/<li\b/g), n(/<h3/g), n(/<h4/g), n(/<p><strong>/g), rows, n(/<p\b/g), map];
       for (const [x] of count(folds[id]).matchAll(/\b\d+\b/g)) if (+x > 5) assert.ok(counted.includes(+x) || figure(x, text), `${at}: "${folds[id]}" but the part has ${counted}`);
     }
   }
 });
+
+// Names that belong to the old stories. Whoever tells one names the passage beside it
+const OLD = /\bAD \d|\b(Frontinus|Pliny|Vitruvius|Rome|Romans?|Senate|Nicomedia|Archimedes|Hiero|Ephesus|Alexander|Alexandria|Dinocrates|Aristophanes|Callias|Rhodes|Augustus|Agrippa|Saldae|Nonius|emperor|old handbook)\b/;
 
 test('every number and every old story on show has its source', () => {
   const all = fs.readFileSync(path.join(ROOT, 'content', 'sources.md'), 'utf-8').split('\n'), books = all.filter(l => /^\d+\. /.test(l));
@@ -264,7 +269,7 @@ test('every number and every old story on show has its source', () => {
     for (const [part] of html.matchAll(/<section[\s\S]*?<\/section>/g)) {
       const plainPart = part.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/&amp;/g, '&'), seen = plainPart.replace(/<[^>]+>/g, ' ');
       const figures = [...seen.matchAll(/\b(\d+) in 100\b/g)].map(m => `${m[1]}%`).concat(seen.match(/\$[\d.]+ (?:trillion|billion)|\b\d+(?:\.\d+)?%/g) || []);
-      const credit = plainPart.match(/<small>([^<]*)<\/small>/)?.[1];
+      const credit = plainPart.replace(/<li><small>Months \d+ to \d+<\/small>/g, '<li>').match(/<small>([^<]*)<\/small>/)?.[1]; // the months of a step are no credit
       if (figures.length) assert.ok(credit, `${at}: ${figures} without a source`);
       if (!credit || /^This playbook's /.test(credit)) continue; // its own numbers only have to be in the text, see below
       const law = credit.match(/^Regulation \(EU\) \d+\/\d+/)?.[0];
@@ -282,7 +287,7 @@ test('every number and every old story on show has its source', () => {
       for (const f of figures) assert.ok(claims.some(c => c.by === `${who}, ${year}` && figure(f, c.said)), `${at}: the text does not give ${f} to ${who}, ${year}`);
     }
     // any other figure on show is in the text too
-    const shown = html.replace(/<(svg|small)[\s\S]*?<\/\1>/g, ' ').replace(/<(figcaption|p)\b[^>]*>(?:(?!<\/\1>)[\s\S])*<cite>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+    const shown = html.replace(/<section[\s\S]*?<\/section>/g, part => /<cite>/.test(part) ? part.replace(/<li\b[\s\S]*?<\/li>/g, li => OLD.test(li.replace(/<img[^>]*>/g, ' ')) ? ' ' : li) : part).replace(/<(svg|small)[\s\S]*?<\/\1>/g, ' ').replace(/<(figcaption|p)\b[^>]*>(?:(?!<\/\1>)[\s\S])*<cite>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
     for (const [n] of digits(shown).matchAll(/\$?\d[\d.,]*\d|\d/g)) if (n !== '100') assert.ok(figure(n, text), `${at}: ${n} is not in the text`);
     // a length of time or way on show stands in the text with its unit
     for (const [, n, unit] of digits(shown).matchAll(/\b(\d[\d,]*) (hours|days|weeks|months|years|feet|miles)\b/g)) assert.ok(new RegExp(`(?<![\\d.,])${n}[- ]${unit.slice(0, -1)}`).test(text), `${at}: the text does not say ${n} ${unit}`);
@@ -290,8 +295,12 @@ test('every number and every old story on show has its source', () => {
     for (const [, a, z, unit] of digits(shown).matchAll(/\b(\d+) to (\d+) (hours|days|weeks|months|years|feet|miles)\b/g)) assert.ok(new RegExp(`(?<![\\d.,])${a}(?:[- ]to[- ]|[-–])${z}[- ]${unit.slice(0, -1)}`).test(text), `${at}: the text does not say ${a} to ${z} ${unit}`);
     assert.deepEqual([...source.matchAll(/\[\[dots (\d+)/g)].map(m => m[1]), [...source.matchAll(/<b>(?:Over )?(\d+) in 100<\/b>/g)].map(m => m[1]), `${at}: the dots and the numbers beside them, in order`);
     // an old story names the passage, and the sources page lists that passage
-    for (const [, , story] of html.replace(/<li\b[\s\S]*?<\/li>/g, ' ').matchAll(/<(figcaption|p)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
-      if (!/\bAD \d|\b(Frontinus|Pliny|Vitruvius|Rome|Romans?|Nicomedia|Archimedes|Hiero|Ephesus)\b/.test(story)) continue;
+    // one told in a list is told by the whole list, with the passage below it
+    const lists = [...html.matchAll(/<section[\s\S]*?<\/section>/g)].map(([part]) => [part, [...part.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(m => m[1].replace(/<img[^>]*>/g, ' ')).join(' ')]).filter(([, l]) => OLD.test(l)).map(([part, l]) => `${l} ${part.match(/<(figcaption|p)\b[^>]*>(?:(?!<\/\1>)[\s\S])*<cite>[\s\S]*?<\/\1>/)?.[0] || ''}`);
+    for (const story of [...html.replace(/<li\b[\s\S]*?<\/li>/g, ' ').matchAll(/<(figcaption|p)\b[^>]*>([\s\S]*?)<\/\1>/g)].map(m => m[2]).concat(lists)) {
+      if (!OLD.test(story)) continue;
+      const stone = story.match(/<cite>([A-Z]\w+ [A-Z]\w+), inscription from ([A-Z]\w+), (ILS \d+)<\/cite>/);
+      if (stone) { assert.ok(books.some(l => stone.slice(1).every(x => l.includes(x))), `${at}: the inscription ${stone[3]} is not on the sources page`); continue; }
       const intro = story.match(/<cite>(Vitruvius), ([^,<]+), book (\d+), introduction<\/cite>/);
       if (intro) { assert.ok(books.some(l => l.includes(intro[1]) && l.includes(intro[2]) && new RegExp(`introductions? to [^.]*\\bBook ${intro[3]}\\b`).test(l)), `${at}: the introduction of book ${intro[3]} is not on the sources page`); }
       const [, author, work, book, kind, n] = intro ? [0, intro[1], intro[2], intro[3], 'introduction', ''] : story.match(/<cite>(\w+), ([^,<]+), (?:book (\d+), )?(section|letter|chapter)s? (\d+(?:(?:, | and )\d+)*)<\/cite>/) || assert.fail(`${at}: an old story without its passage: ${story.slice(0, 80)}`);
@@ -307,11 +316,13 @@ test('every number and every old story on show has its source', () => {
   }
 });
 
-test('every decision in the table of owners has exactly one accountable name', () => {
-  const md = fs.readFileSync(path.join(ROOT, 'content/architecture/operating-architecture.md'), 'utf-8');
-  const rows = md.split(/^## Decision Ownership$/m)[1].split(/^## /m)[0].split('\n').filter(l => /^\s*\|/.test(l) && !/^\s*\|(?: Decision |[-:| ]+$)/.test(l));
-  assert.equal(rows.length, 7, 'every decision of the table is checked');
-  for (const r of rows) assert.equal(r.trim().replace(/\|$/, '').split('|').slice(2).filter(c => c.split('/').map(x => x.trim()).includes('A')).length, 1, r);
+test('every decision in the tables of owners has exactly one accountable name', () => {
+  const owners = (at, head, n) => {
+    const rows = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8').split(new RegExp(`^## ${head}$`, 'm'))[1].split(/^## /m)[0].replace(/\*\*/g, '').split('\n').filter(l => /^\s*\|/.test(l) && !/^\s*\|(?: Decision |[-:| ]+$)/.test(l));
+    assert.equal(rows.length, n, `${at}: every decision of the table is checked`);
+    return rows;
+  };
+  for (const r of [...owners('architecture/operating-architecture', 'Decision Ownership', 8), ...owners('operating-model/decision-rights', 'Decision Rights Matrix', 16)]) assert.equal(r.trim().replace(/\|$/, '').split('|').slice(2).filter(c => c.split('/').map(x => x.trim()).includes('A')).length, 1, r);
 });
 
 test('the author of the site is named as the author of the two proposals', () => {
@@ -376,9 +387,9 @@ test('a link that names a step of the guide opens that step, and one of the fram
     const say = inner.replace(/<[^>]+>/g, ''), n = say.match(/\bstep (\d+)$/)?.[1], guide = to.match(/agenticlab\.sunilprakash\.com\/governance\/(\d\d)-/)?.[1];
     if (n || guide) { steps++; assert.equal(+n, +guide, `${at}: "${say}" opens ${to}`); }
     const BLOB = 'https://github.com/sunilp/ai-governance-framework/blob/main/';
-    const file = { 'Who approves what': 'framework/operating-model/roles-responsibilities.md#approvals-by-tier', 'Contract clauses for AI vendors': 'framework/compliance/ai-procurement-clauses.md', 'AI policy template': 'templates/ai-policy.md', 'Quarterly report for the board': 'templates/board-ai-risk-report.md', 'The form for the risk page': 'templates/board-ai-risk-report.md', 'Budget alerts, and who gets them': 'framework/operating-model/cost-governance.md#threshold-alerts-and-escalation' }[say];
+    const file = { 'Who approves what': 'framework/operating-model/roles-responsibilities.md#approvals-by-tier', 'Contract clauses for AI vendors': 'framework/compliance/ai-procurement-clauses.md', 'AI policy template': 'templates/ai-policy.md', 'Quarterly report for the board': 'templates/board-ai-risk-report.md', 'The form for the risk page': 'templates/board-ai-risk-report.md', 'Budget alerts, and who gets them': 'framework/operating-model/cost-governance.md#threshold-alerts-and-escalation', 'How much a person must check': 'framework/responsible-ai/human-in-loop-patterns.md#pattern-selection-matrix' }[say];
     assert.equal(!!file, to.startsWith('https://github.com/sunilp/ai-governance-framework/blob'), `${at}: ${say}`); if (file) assert.equal(to, BLOB + file, `${at}: "${say}"`);
-    const GUIDE = { 2: 'mandate-and-one-page-policy', 4: 'tier-every-system', 8: 'owners-and-decision-rights', 9: 'gates-between-idea-and-production', 10: 'evidence-that-blocks-releases', 18: 'agents-identity-and-bounded-authority' };
+    const GUIDE = { 2: 'mandate-and-one-page-policy', 4: 'tier-every-system', 8: 'owners-and-decision-rights', 9: 'gates-between-idea-and-production', 10: 'evidence-that-blocks-releases', 15: 'make-human-oversight-real', 19: 'federate-standards-and-delivery', 18: 'agents-identity-and-bounded-authority' };
     if (guide) assert.equal(to, `https://agenticlab.sunilprakash.com/governance/${guide}-${GUIDE[+guide]}/`, `${at}: "${say}"`);
   }
   assert.ok(steps >= 6);
@@ -409,4 +420,47 @@ test('the Operate pages ask, sign and report what their text says', () => {
   assert.match(fin, /limit on a single task can stop that task/);
   assert.match(fin, /alert a named person who decides/);
   assert.ok(f.includes('limit stops the single task') && f.includes('warn a person early and let them decide'), 'a task may be stopped, a critical system may not switch itself off');
+});
+
+test('the Organize and Sustain pages sign, stop, count and time as their text and the live pages say', () => {
+  const md = at => fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8'), show = at => plain(readPicturePage(at).html), raw = at => readPicturePage(at).html;
+  const bolds = s => [...s.matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]);
+
+  // who signs a release at which risk: the picture, the list in the text and the matrix agree
+  const at = 'operating-model/decision-rights', rights = md(at), four = raw(at).match(/<ol class="four even">[\s\S]*?<\/ol>/)[0];
+  assert.deepEqual(bolds(four), ['Low', 'Medium', 'High', 'Critical']);
+  const shown = [...four.matchAll(/<span>([^<]+?) For example: /g)].map(m => m[1]), listed = [...rights.matchAll(/^- \*\*(Low|Medium|High|Critical) risk:\*\* (.+)$/gm)].map(m => m[2]);
+  const who = [['team lead'], ['team lead', 'business owner'], [/CAIO|Chief AI Officer/, /head of the (business )?unit/], ['risk committee', /CISO|security chief/, 'data protection officer']];
+  assert.equal(listed.length, 4);
+  who.forEach((names, i) => names.forEach(n => [shown[i], listed[i]].forEach(line => assert.ok(new RegExp(n.source || n).test(line), `${at}: level ${i + 1} is not signed by ${n}: ${line}`))));
+  for (const [i, no] of [[0, /business owner|CAIO|Chief AI/], [1, /CAIO|Chief AI|committee/], [2, /committee|security/], [3, /team lead/]]) for (const line of [shown[i], listed[i]]) assert.doesNotMatch(line, no, `${at}: level ${i + 1}`);
+  const cell = row => { const r = rights.replace(/\*\*/g, '').split('\n').find(l => l.startsWith(`| ${row} |`)).split('|').slice(2, -1).map(x => x.trim()), head = rights.split('\n').find(l => l.startsWith('| Decision | CAIO')).split('|').slice(2, -1).map(x => x.trim()); return head[r.findIndex(c => c.split('/').includes('A'))]; };
+  assert.deepEqual(['Deployment authorization (low and medium risk)', 'Deployment authorization (high risk)', 'Deployment authorization (critical risk)', 'Risk classification (high and critical)', 'Vendor AI tool approval'].map(cell), ['Business Unit', 'CAIO', 'Risk', 'Risk', 'CAIO']);
+  assert.doesNotMatch(rights, /\bTier \d\b|low risk.{0,20}agent|CIO \(low risk\)/i, `${at}: numbered tiers run the other way in the framework, and no agent is low risk`);
+  assert.ok(/Three people can stop an agent, without asking anyone first: the operator on call, the person who leads the incident and the owner of the system/.test(rights) && /The operator on call, the person leading the incident or the owner of the system\. None of them has to ask first/.test(show(at)) && /takes effect within 15 minutes/.test(rights));
+  assert.ok(/counts as critical as soon as it may change live systems, move money, contact customers/.test(rights) && /move money or write to customers counts as critical/.test(show(at)));
+  const six = rights.match(/```mermaid[\s\S]*?\n```/)[0].match(/-->\|/g).length; assert.equal(six, 6, 'one question stops an agent, five more are settled before it starts'); assert.match(show(at), /Settle five more things before it starts/);
+  const arch = md('architecture/operating-architecture'); assert.ok(/critical risk \| C \| R \| A \| I \| C \|/.test(arch) && /high risk \| C \| R \| C \| I \| A \|/.test(arch), 'the short table of the live page gives high risk to the CAIO and critical risk to governance, too');
+
+  // the CAIO never grades critical risk alone, on any page
+  assert.ok(/At high risk, independent risk staff do that\. At critical risk, the risk committee does/.test(show('operating-model/caio-mandate')) && /### What the CAIO Should Not Decide Alone/.test(md('operating-model/caio-mandate')) && /does not approve critical systems/.test(md('operating-model/coordination')));
+  const own = heads => heads.length; assert.equal(own(raw('operating-model/caio-mandate').match(/<ol class="named">[\s\S]*?<\/ol>/)[0].match(/<li>/g)), 6); assert.equal(own(md('operating-model/caio-mandate').split(/^## The Six Operational Responsibilities$/m)[1].split(/^## /m)[0].match(/^### /gm)), 6);
+
+  // the roadmap: names and months of the four phases; the gates: who signs which
+  const road = [...md('transformation/roadmap').matchAll(/^## Phase \d: (\w+) \(Months (\d+)-(\d+)\)$/gm)].map(m => `Months ${m[2]} to ${m[3]} ${m[1]}`);
+  assert.equal(road.length, 4);
+  assert.deepEqual([...raw('transformation/roadmap').matchAll(/<small>(Months [^<]+)<\/small><b>(\w+)<\/b>/g)].map(m => `${m[1]} ${m[2]}`), road);
+  const gates = md('transformation/phase-gates').split(/^## Gate \d: /m).slice(1), sign = gates.map(g => g.split(/^### Approval Authority$/m)[1].split(/^#/m)[0]);
+  [[/executive sponsor/i, /executive sponsor signs/], [/CAIO or CIO/, /Chief AI Officer or the CIO signs/], [/executive sponsor and CFO/i, /sponsor and the CFO sign/]].forEach(([text, picture], i) => { assert.match(sign[i], text, `gate ${i + 1}`); assert.match(raw('transformation/phase-gates').match(/<section class="road">[\s\S]*?<\/section>/)[0].split('<li>')[i + 1], picture, `gate ${i + 1}`); });
+  for (const p of ['transformation/roadmap', 'transformation/phase-gates', 'measurement/board-reporting']) assert.doesNotMatch(md(p), /\bmaintain, (?:which to )?(?:redirect|or)/, `${p}: continue, accelerate, redirect or exit`);
+
+  // agents: what can't be undone waits for a person, and nobody starts with supervised autonomy
+  const pat = md('agentic-strategy/human-agent-collaboration');
+  assert.ok(/What cannot be undone, or could do serious harm, waits for a person/.test(pat) && /then a person says yes first, too/.test(show('agentic-strategy/human-agent-collaboration')) && /if not, a person says yes first/.test(show('agentic-strategy/human-agent-collaboration')));
+  assert.doesNotMatch(pat, /Unproven[^\n]*Supervised|supervised autonomy at minimum/i);
+  assert.ok(!/```mermaid[\s\S]*Full Autonomy[\s\S]*?\n```/.test(pat) && /\*\*For agents:\*\* Not this pattern/.test(pat) && /People read samples and can stop it/.test(show('agentic-strategy/human-agent-collaboration')), 'an agent is high risk at least, so none works without oversight');
+
+  // money: the CFO sets the limit, the CAIO divides it
+  assert.match(rights, /The CFO sets the overall limit\. Within it, enterprise-level AI investment decisions sit with the CAIO/);
+  for (const p of ['operating-model/caio-mandate', 'operating-model/coordination', 'transformation/roadmap']) assert.doesNotMatch(md(p), /CFO allocates|investment allocation decisions|Rebalance Decision \| CAIO \/ CFO/, `${p}: who divides the money`);
 });
