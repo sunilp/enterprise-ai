@@ -8,7 +8,7 @@ order: 1
 dek: A four-phase, milestone-driven twelve-month plan with owners, deliverables, cadences, risk factors, and a gate between phases.
 summary:
   decide: "How to sequence the program: how long Foundation runs before any pilot launches, how many pilots to run, and when to promote, rebalance, and hand over to permanent owners."
-  cost: "Rushing Foundation produces pilots without baselines, governance, or alignment: pilot purgatory, and problems that take far longer to untangle than the time saved."
+  cost: "Rushing Foundation produces pilots without baselines, governance, or alignment: pilot purgatory, and problems that take 18 months to untangle."
   metric: "Whether the program is self-sustaining by Month 12: portfolio review, measurement cadence, governance, and workforce development running without central oversight driving every decision."
 ---
 # 12-Month Roadmap
@@ -68,7 +68,7 @@ gantt
 
 **Phase owner:** CAIO, supported by CIO and Legal. CEO accountability for leadership alignment deliverable.
 
-It is easy to skip this phase or to treat it as overhead. Going straight to pilots without this work creates problems that take far longer to untangle than the time it saved.
+It is easy to skip this phase or to treat it as overhead. Going straight to pilots without this work creates problems that take 18 months to untangle.
 
 ### Key Activities
 
