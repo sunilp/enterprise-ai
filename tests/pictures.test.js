@@ -105,12 +105,23 @@ test('every number and every old story on show has its source', () => {
   for (const at of told()) {
     const { html, source } = readPicturePage(at), md = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8');
     const [text, list] = md.replace(/^---[\s\S]*?\n---\n/, '').split(/^## Sources$/m);
-    // the text says "39% of ... (McKinsey, 2025)": each claim there ends with who said it
-    const claims = [...text.matchAll(/([^()\n]*(?:\([^()]*\)[^()\n]*)*?)\(([A-Z][^(),]+), (20\d\d)\)/g)].map(([, said, who, year]) => ({ said, by: `${who}, ${year}` }));
+    // The text says "39% of ... (McKinsey, 2025)". A claim is the sentence that ends with its source, and the
+    // sentences just before it, back to the last source given or to a sentence about somebody else.
+    const CREDIT = /\(([A-Z][^(),]+), (20\d\d)\)/, whos = [...new Set([...text.matchAll(new RegExp(CREDIT, 'g'))].map(m => m[1]))], claims = [];
+    for (const paragraph of text.split('\n')) {
+      let said = '';
+      for (const sentence of paragraph.split(/(?<=[.)]) (?=[A-Z])/)) {
+        const credit = sentence.match(CREDIT);
+        if (whos.some(w => sentence.includes(w) && w !== credit?.[1])) said = '';
+        said += ` ${sentence}`;
+        if (credit) { claims.push({ said, by: `${credit[1]}, ${credit[2]}` }); said = ''; }
+        else if (whos.some(w => sentence.includes(w))) said = '';
+      }
+    }
     const named = (line, who) => line.includes(who) || (who === 'BCG' && line.includes('Boston Consulting Group'));
     for (const [part] of html.matchAll(/<section[\s\S]*?<\/section>/g)) {
       const plainPart = part.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/&amp;/g, '&');
-      const figures = [...plainPart.matchAll(/<b>(\d+) in 100<\/b>/g)].map(m => `${m[1]}%`).concat(plainPart.match(/\$[\d.]+ (?:trillion|billion)/g) || []);
+      const figures = [...plainPart.matchAll(/<b>(\d+) in 100<\/b>/g)].map(m => `${m[1]}%`).concat(plainPart.replace(/<[^>]+>/g, ' ').match(/\$[\d.]+ (?:trillion|billion)|\b\d+%/g) || []);
       const credit = plainPart.match(/<small>([^<]*)<\/small>/)?.[1];
       if (figures.length) assert.ok(credit, `${at}: ${figures} without a source`);
       if (!credit) continue;
@@ -126,7 +137,7 @@ test('every number and every old story on show has its source', () => {
     for (const [, story] of html.matchAll(/<figcaption>([\s\S]*?)<\/figcaption>/g)) {
       if (!/\bAD \d/.test(story)) continue;
       const [, author, work, book, kind, n] = story.match(/<cite>(\w+), ([^,<]+), (?:book (\d+), )?(section|letter) (\d+)<\/cite>/) || assert.fail(`${at}: an old story without its passage`);
-      assert.ok(books.some(l => l.includes(author) && l.includes(work) && (!book || l.includes(`Book ${book}`)) && new RegExp(`${kind}s? [^.]*\\b${n}\\b`).test(l)), `${at}: ${author}, ${kind} ${n} is not on the sources page`);
+      assert.ok(books.some(l => l.includes(author) && l.includes(work) && (!book || new RegExp(`Book ${book}\\b`).test(l)) && new RegExp(`${kind}s? [^.]*\\b${n}\\b`).test(l)), `${at}: ${author}, ${kind} ${n} is not on the sources page`);
     }
   }
 });
