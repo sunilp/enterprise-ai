@@ -78,14 +78,13 @@ function renderTemplate(template, data) {
   // Phase 1b: sections {{#key}}...{{/key}} and {{^key}}...{{/key}}
   result = result.replace(/\{\{#(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (_, key, inner) => data[key] ? inner : '');
   result = result.replace(/\{\{\^(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (_, key, inner) => data[key] ? '' : inner);
-  // Phase 2a: trusted HTML {{{variableName}}} (markup this build generated)
-  result = result.replace(/\{\{\{(\w+)\}\}\}/g, (match, key) => {
-    return data[key] !== undefined ? String(data[key]) : '';
-  });
-  // Phase 2b: text {{variableName}}, escaped. Page titles, deks and descriptions
-  // come from author frontmatter and must never be able to open a tag.
-  result = result.replace(/\{\{(\w+)\}\}/g, (match, key) => {
-    return data[key] !== undefined ? escHtml(data[key]) : '';
+  // Phase 2: {{{variableName}}} is trusted HTML (markup this build generated).
+  // {{variableName}} is text, escaped: page titles, deks and descriptions come from
+  // author frontmatter and must never be able to open a tag. Both in one pass, so
+  // braces inside the text of a page are left as they were written.
+  result = result.replace(/\{\{\{(\w+)\}\}\}|\{\{(\w+)\}\}/g, (match, html, text) => {
+    const value = data[html || text];
+    return value === undefined ? '' : html ? String(value) : escHtml(value);
   });
   return result;
 }

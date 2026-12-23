@@ -9,6 +9,10 @@ test('positive and negative sections', () => {
   assert.equal(renderTemplate(tpl, { name: 'x' }), 'A no B x');
 });
 
+test('braces inside the text of a page are left alone', () => {
+  assert.equal(renderTemplate('{{{body}}} {{title}}', { body: '<p>Dear {{customer}}, {{title}}</p>', title: '{{x}}' }), '<p>Dear {{customer}}, {{title}}</p> {{x}}');
+});
+
 test('missing vars render empty', () => {
   assert.equal(renderTemplate('[{{nope}}]', {}), '[]');
 });

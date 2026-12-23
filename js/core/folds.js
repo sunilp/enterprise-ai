@@ -20,6 +20,7 @@
     if (!part) return;
     part.open = true;
     target.scrollIntoView();
+    part.querySelector('summary').focus({ preventScroll: true }); // the next Tab goes on from here
   }
   window.addEventListener('hashchange', openLinked);
   // a second press on the same link does not change the address, so listen for the press too
@@ -28,6 +29,8 @@
     if (a && a.getAttribute('href') === location.hash) openLinked();
   });
   openLinked();
+  label();
+  all.hidden = false;
 
   var before = null;
   window.addEventListener('beforeprint', function () { before = parts.map(isOpen); set(true); });

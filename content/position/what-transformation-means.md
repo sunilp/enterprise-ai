@@ -147,7 +147,7 @@ The first step is being honest about where you are.
 
 ## Sources
 
-1. Boston Consulting Group. "Are You Generating Value from AI? The Widening Gap." September 17, 2025. Study of more than 1,250 companies.
+1. Boston Consulting Group. "Are You Generating Value from AI? The Widening Gap." September 2025. Study of more than 1,250 companies.
 2. McKinsey & Company. "The State of AI in 2025: Agents, Innovation, and Transformation." November 5, 2025. Survey of 1,993 respondents across 105 countries.
 
 For the complete source list and methodology, see [Sources & Methodology](../sources.md).

@@ -26,6 +26,7 @@ test('a part without its one line, or a line without a part, stops the build', (
   assert.throws(() => foldParts(SAMPLE, { introduction: 'a', one: 'b' }, 'some/page'), /some\/page.*two/s);
   assert.throws(() => foldParts(SAMPLE, { introduction: 'a', one: 'b', two: 'c', three: 'd' }, 'some/page'), /some\/page.*three/s);
   assert.throws(() => foldParts(SAMPLE, { one: 'b', two: 'c' }, 'some/page'), /introduction/);
+  assert.throws(() => foldParts('<p>Before.</p><h2 id="introduction">Introduction</h2><p>x</p>', { introduction: 'a' }, 'some/page'), /Introduction/);
 });
 
 test('a picture without a description or without a file stops the build', () => {
@@ -45,6 +46,7 @@ test('dots and streams draw exactly the number they are given', () => {
   const streams = expandPictures('[[streams 40 3 | 3 of 40 lines arrive]]', { dir: '', url: '' });
   assert.equal((streams.match(/<path class="s/g) || []).length, 40);
   assert.equal((streams.match(/<path class="s through"/g) || []).length, 3);
+  for (const [all, through] of [[1, 1], [3, 3], [43, 3], [7, 5]]) assert.equal((expandPictures(`[[streams ${all} ${through} | x]]`, { dir: '', url: '' }).match(/through/g) || []).length, through, `${through} of ${all}`);
   for (const bad of ['[[dots 101 | x]]', '[[dots 5 | ]]', '[[streams 3 40 | x]]']) assert.throws(() => expandPictures(bad, { dir: '', url: '' }), undefined, bad);
 });
 
@@ -52,7 +54,7 @@ test('every page told in pictures belongs to a real page, and says it in few wor
   assert.ok(told().length >= 4, 'no pages told in pictures');
   for (const at of told()) {
     assert.ok(fs.existsSync(path.join(ROOT, 'content', `${at}.md`)), `${at} has no text`);
-    const words = wordsOnShow(readPicturePage(at).html);
+    const { html, lede } = readPicturePage(at), words = wordsOnShow(`${lede} ${html}`);
     assert.ok(words >= 120 && words <= 330, `${at} shows ${words} words before the full text`);
     assert.doesNotMatch(readPicturePage(at).source, /\u2014|\u2013|&[mn]dash;/, `${at} has a long dash`);
   }
@@ -60,7 +62,8 @@ test('every page told in pictures belongs to a real page, and says it in few wor
 
 test('the whole text of the page is still on it', () => {
   for (const at of told()) {
-    const tight = t => t.replace(/\s+/g, ''), seen = tight(plain(page(at))), md = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8').replace(/^---[\s\S]*?\n---\n/, '').replace(/```[\s\S]*?```/g, '').replace(/^#\s.*$/m, '');
+    const tight = t => t.replace(/\s+/g, ''), h = page(at), folded = h.slice(h.indexOf('<details class="part">'), h.lastIndexOf('</details>')), seen = tight(plain(folded)), raw = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8').replace(/^---[\s\S]*?\n---\n/, '').replace(/^#\s.*$/m, ''), md = raw.replace(/```mermaid[\s\S]*?```/g, '').replace(/^```\w*$/gm, '');
+    assert.equal((folded.match(/<figure class="diagram"/g) || []).length, (raw.match(/^```mermaid/gm) || []).length, `${at}: a diagram is missing`);
     let n = 0;
     for (const line of md.split('\n')) {
       if (/^\s*(:::|---|\|[-:| ]+\|\s*$)/.test(line) || !line.trim()) continue;
@@ -86,7 +89,7 @@ test('a page told in pictures keeps its summary, reading time, sharing, printing
   assert.ok(!page('glossary').includes('css/pictures.css'), 'other pages do not load the picture styles');
 });
 
-test('pictures are light, each used, and never shown larger than they are', () => {
+test('pictures are light, each used, and carry their true size', () => {
   const used = new Set(), dir = path.join(ROOT, 'static', 'pictures');
   for (const at of told()) for (const [, name, w, h] of page(at).matchAll(/static\/pictures\/([\w-]+)\.webp" alt="[^"]{20,}" width="(\d+)" height="(\d+)"/g)) {
     used.add(name); assert.deepEqual([+w, +h], imageSize(path.join(dir, `${name}.webp`)), name);
@@ -100,8 +103,21 @@ test('pictures are light, each used, and never shown larger than they are', () =
 test('every number and every old story on show has its source', () => {
   const sources = page('sources');
   for (const at of told()) {
-    const html = readPicturePage(at).html;
-    for (const [stat] of html.matchAll(/<section class="in stat[\s\S]*?<\/section>/g)) assert.match(stat, /<small>[^<]*20\d\d[^<]*<\/small>/, `${at}: a number without its source`);
+    const { html, source } = readPicturePage(at), md = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8');
+    const [text, list] = md.split(/^## Sources$/m);
+    // who said it, in which year, and how many were asked: all three have to be in the page's own source list or text
+    const credits = [...html.matchAll(/<small>([^<]*)<\/small>/g)].map(m => m[1].replace(/&amp;/g, '&'));
+    for (const credit of credits) {
+      const [, who, year, count] = credit.match(/^(?:[^:]+: )?([A-Z][\w& ]+), (20\d\d)(?:, (?:survey|study) of (?:more than )?([\d,]+) .+)?$/) || assert.fail(`${at}: "${credit}" does not say who and when`);
+      const line = list.split('\n').find(l => (l.includes(who) || (who === 'BCG' && l.includes('Boston Consulting Group'))) && l.includes(year) && (!count || l.includes(count) || text.includes(count)));
+      assert.ok(line, `${at}: "${credit}" is not in the sources of the page`);
+    }
+    for (const [stat] of html.matchAll(/<section class="in stat[\s\S]*?<\/section>/g)) assert.match(stat, /<small>/, `${at}: a number without its source`);
+    if (/\$[\d.]+ (?:trillion|billion)/.test(html)) assert.match(html.match(/<section class="in opening"[\s\S]*?<\/section>/)[0], /<small>/, `${at}: a sum without its source`);
+    // the figures themselves come from the text
+    const shown = html.replace(/<(svg|small)[\s\S]*?<\/\1>/g, ' ').replace(/<figcaption>[\s\S]*?<\/figcaption>/g, ' ').replace(/<[^>]+>/g, ' ');
+    for (const [n] of shown.matchAll(/\$?\d[\d.,]*\d|\d/g)) if (n !== '100') assert.ok(new RegExp(`(^|[^\\d.])${n.replace(/[$.]/g, '\\$&')}(?![\\d]|\\.\\d)`).test(text), `${at}: ${n} is not in the text`);
+    for (const [, n] of source.matchAll(/\[\[dots (\d+)/g)) assert.ok(html.includes(`<b>${n} in 100</b>`), `${at}: ${n} dots, but another number beside them`);
     for (const who of ['Frontinus', 'Pliny', 'Vitruvius', 'Nicomedia']) if (html.includes(who)) assert.ok(sources.includes(who), `${at}: ${who} is not on the sources page`);
   }
 });
