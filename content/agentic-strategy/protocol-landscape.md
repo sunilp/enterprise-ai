@@ -5,7 +5,7 @@ layout: standard
 slug: protocol-landscape
 discipline: design
 order: 7
-dek: How MCP, A2A, AIP and LDP compose into a multi-agent stack that is vendor-portable, auditable and interoperable, and in what order to adopt them.
+dek: How MCP for tools, A2A for agents and an identity layer compose into a multi-agent stack that is vendor-portable, auditable and interoperable, and in what order to adopt them.
 summary:
   decide: Which protocols to standardize on for tool access, coordination and identity, and in what sequence, before proprietary integrations set the switching cost.
   cost: Point-to-point agent integrations become technical debt; proprietary orchestration makes the switching cost your whole multi-agent estate; identity is the costliest layer to retrofit.
@@ -21,7 +21,7 @@ Protocols give multi-agent systems the same thing HTTP gave the web: a shared la
 
 ## The Emerging Protocol Stack
 
-Four protocols have emerged as the foundation of enterprise multi-agent infrastructure. They are complementary, not competing.
+Two open protocols have broad backing and neutral governance: MCP for tools and A2A for agents. A third part, who is acting and with whose authority, is not settled yet. AIP and LDP are two proposals for it, both by the author of this playbook. The layers are complementary, not competing.
 
 ### MCP: Model Context Protocol
 
@@ -49,6 +49,8 @@ Developed by Google and donated to the Linux Foundation in June 2025, where it r
 
 ### AIP: Agent Identity Protocol
 
+AIP is written by the author of this playbook. It is an open proposal, not a standard.
+
 [AIP](https://sunilprakash.com/aip/) addresses a question MCP and A2A intentionally leave open: when an agent calls a tool or hands a task to another agent, who is acting, with what authority, and how is that authority verified at the boundary. The protocol defines signed identity tokens for agents, cryptographically chained delegation, scoped attenuation as authority moves down the chain, and policy verification at hook boundaries in the runtime.
 
 **What AIP handles:**
@@ -64,9 +66,11 @@ Developed by Google and donated to the Linux Foundation in June 2025, where it r
 
 **Implementation maturity:** Reference implementations cover the three languages enterprise agent work lands in. Python (`agent-identity-protocol` and `aip-agents` on PyPI) and TypeScript (`@aip-sdk/*` on npm) are published; the Rust crates (`aip-core`, `aip-token`, `aip-mcp`) ship in the protocol repository. An OpenClaw plugin and a Claude Code plugin demonstrate the hook-level policy verification model inside real agent runtimes. A separate policy gateway (`aip-gateway`) acts as a drop-in MCP and A2A proxy that enforces YAML-defined policy, which is the pattern most useful for retrofitting existing deployments without changing application code.
 
-**Standards path:** AIP is published as an individual Internet-Draft at the IETF (the `draft-prakash-aip-NN` series), with the specification developed in the open. That matters for enterprise adoption because the identity and authorization layer for autonomous systems is the part of the stack least tolerable as a proprietary dependency. An identity protocol that one vendor controls is not a trust layer; it is a single point of failure.
+**Standards path:** AIP is published as an individual Internet-Draft at the IETF (the `draft-prakash-aip-NN` series), with the specification developed in the open. An individual draft is a proposal by its author, and no working group has adopted it. The IETF working group on [workload identity](https://datatracker.ietf.org/group/wimse/about/) is developing its own draft for AI agents, so expect this layer to change. The open process matters for enterprise adoption because the identity and authorization layer for autonomous systems is the part of the stack least tolerable as a proprietary dependency. An identity protocol that one vendor controls is not a trust layer; it is a single point of failure.
 
 ### LDP: LLM Delegate Protocol
+
+LDP is research by the author of this playbook. It is a design proposal with a reference implementation, not a standard.
 
 LDP addresses the governance layer that MCP and A2A leave open: identity, authorization, and provenance in multi-agent systems. When Agent A delegates a task to Agent B, and Agent B calls a tool, the audit trail needs to answer: who authorized this action, under what conditions, and what is the chain of delegation that led here?
 
@@ -76,7 +80,7 @@ LDP addresses the governance layer that MCP and A2A leave open: identity, author
 - Provenance tracking for actions taken by autonomous systems
 - Governance-compatible audit trails
 
-**Why it matters for enterprises:** Regulators do not accept "the agent did it" as an explanation. LDP makes the delegation chain auditable and verifiable. For regulated industries, this is not optional infrastructure. It is a compliance requirement dressed in technical clothing.
+**Why it matters for enterprises:** Regulators do not accept "the agent did it" as an explanation. LDP makes the delegation chain auditable and verifiable. Regulated industries need such a chain, whichever protocol provides it.
 
 :::insight
 **LDP Research Background**
@@ -130,10 +134,10 @@ graph TD
 - A human or orchestrating system initiates a workflow. AIP attaches a signed identity and a scoped delegation to that initiation.
 - A2A handles the coordination between agents: who does what, in what sequence, with what handoff conditions. Each handoff carries the AIP chain forward.
 - MCP handles each agent's access to the tools and data it needs to execute. Each tool call carries the AIP identity that the runtime can verify at the hook boundary.
-- LDP sits alongside AIP at the governance layer as the research foundation on provenance and authorization in multi-agent systems.
-- Every layer is observable, auditable, and standards-compliant.
+- LDP sits alongside AIP at the governance layer as a second research proposal, on provenance and authorization in multi-agent systems.
+- Every layer is observable and auditable.
 
-This composition gives you a multi-agent system where every action is attributable, every delegation is authorized, and every tool call is mediated through a defined interface.
+This composition gives you a multi-agent system where every action can be traced, every delegation is on record, and every tool call goes through a defined interface. The checks still have to run on every call. A protocol carries the proof, it does not enforce the limits.
 
 ---
 
@@ -153,7 +157,7 @@ This is not theoretical. Organizations that built deeply proprietary RAG pipelin
 
 ### Audit Trails
 
-In regulated environments, audit trails are non-negotiable. Standard protocols, especially AIP, are designed with auditability as a first-class concern. The delegation chain is the audit trail. Proprietary systems require custom audit infrastructure built on top of an opaque foundation.
+In regulated environments, audit trails are non-negotiable. An identity layer that sits on open protocols makes the delegation chain part of the audit trail. Proprietary systems require custom audit infrastructure built on top of an opaque foundation.
 
 :::warning
 **The Proprietary Lock-In Risk**
@@ -167,24 +171,28 @@ Several major platform vendors are offering "managed agent orchestration" with p
 
 The practical question for most enterprises is not which protocol to adopt in isolation. It is how to introduce protocol-aware infrastructure into an existing technology estate.
 
-Most organizations will start with MCP because tool access is the immediate need. A2A becomes relevant when you have multiple agents coordinating on complex tasks. AIP and LDP become non-negotiable when you need to answer regulators, auditors, or executives about who authorized an action taken by an autonomous system, and the audit trail needs to be cryptographically verifiable rather than reconstructed from logs.
+One thing comes before any protocol: every agent gets its own identity and its own limits before it gets its first tool.
+
+Most organizations will start with MCP because tool access is the immediate need. A2A becomes relevant when you have multiple agents coordinating on complex tasks. An identity layer, the part AIP and LDP propose, becomes non-negotiable when you need to answer regulators, auditors, or executives about who authorized an action taken by an autonomous system, and the audit trail needs to be cryptographically verifiable rather than reconstructed from logs.
 
 The sequencing typically looks like this:
 
 1. **MCP first:** Standardize tool access for your first agent deployments. Build your tool library against MCP interfaces from day one.
 2. **A2A when coordinating:** As you build workflows that span multiple specialized agents, adopt A2A for coordination rather than building custom orchestration.
-3. **AIP from the start for regulated workloads:** Identity, delegation, and policy enforcement are the parts of the stack that are most expensive to retrofit. Introduce signed identity and verifiable delegation chains before the first production agent ships, not after. A policy gateway in front of existing MCP and A2A endpoints is the lowest-friction starting point.
+3. **Identity from the start for regulated workloads:** Identity, delegation, and policy enforcement are the parts of the stack that are most expensive to retrofit. Introduce signed identity and verifiable delegation chains before the first production agent ships, not after. A policy gateway in front of existing MCP and A2A endpoints is the lowest-friction starting point.
 
 ---
 
 ## What Enterprises Should Do Now
 
-**Adopt standards early.** The protocols described here are not speculative. They have production implementations, active development communities, and growing enterprise adoption. Early adoption means your infrastructure is forward-compatible.
+**Adopt standards early.** MCP and A2A are not speculative. They have production implementations, active development communities, and growing enterprise adoption. Early adoption means your infrastructure is forward-compatible. The identity layer is younger, so ask for what it must do, not for a brand.
 
 **Audit your current agent builds for protocol alignment.** If you have agents in production or pilots underway, map what protocols they use for tool access, coordination, and governance. Identify where proprietary dependencies exist and assess the switching cost.
 
 **Build protocol-aware infrastructure.** Your developer platforms, CI/CD pipelines, and monitoring infrastructure should be designed to work with these protocols natively, not as afterthoughts.
 
-**Require protocol compliance in vendor evaluations.** When evaluating agent platforms, orchestration tools, or managed agent services, require MCP compatibility, A2A support, AIP-compatible identity and delegation, and audit trails that preserve the delegation chain. Vendors who resist this are selling proprietary lock-in.
+**Require protocol compliance in vendor evaluations.** When evaluating agent platforms, orchestration tools, or managed agent services, require MCP compatibility, A2A support, signed agent identity, and audit trails that preserve the delegation chain. Vendors who resist this are selling proprietary lock-in. The open AI Governance Framework has the [contract clauses for AI vendors](https://github.com/sunilp/ai-governance-framework/blob/main/framework/compliance/ai-procurement-clauses.md), including notice before a model changes and a way out.
+
+**For your team:** [step 18 of the governance guide](https://agenticlab.sunilprakash.com/governance/18-agents-identity-and-bounded-authority/) on the Agentic Lab gives agents an identity and bounded authority.
 
 The protocol layer is boring infrastructure work. It is also the foundation that determines whether your multi-agent architecture is maintainable, auditable, and vendor-portable five years from now.
