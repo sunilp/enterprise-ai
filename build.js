@@ -497,7 +497,7 @@ function safeJson(value) {
 
 function convertMdLinks(html, pages) {
   // Convert href="...something.md" (with an optional #fragment) to a site path. A link to another site stays as it is.
-  return html.replace(/href="(?!https?:)([^"#]*\.md)(#[^"]*)?"/g, function(match, mdLink, fragment) {
+  return html.replace(/href="(?!https?:|\/\/)([^"#]*\.md)(#[^"]*)?"/gi, function(match, mdLink, fragment) {
     var frag = fragment || '';
     // Strip ../ prefixes and normalize
     var cleaned = mdLink.replace(/^(\.\.\/)+/, '');
