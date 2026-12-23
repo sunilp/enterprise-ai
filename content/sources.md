@@ -209,7 +209,7 @@ The pictures compare the seven disciplines with seven places on the Roman aquedu
 Some pages open with a story from the Roman water supply. Each one is in an ancient text, and these are the translations used. The drawings beside them are imagined.
 
 54. Frontinus. [On the Water Supply of Rome](https://homepages.uc.edu/~martinj/Latin/LacusCurtius%20-%20Frontinus%20on%20the%20Water%20Supply%20of%20Rome.txt), sections 102 and 115. The year he took office, which was AD 97, the secret pipes under the pavements, the businesses they fed, and the small quantity left for public use.
-55. Pliny the Younger. [Letters to Trajan](https://www.attalus.org/pliny/ep10a.html), Book 10, letters 37 and 38. The two unfinished aqueducts of Nicomedia, the pure spring, the request for an engineer, and the emperor's question of who was to blame. Editions differ on the exact sum of the first aqueduct, so the page says more than three million sesterces. The letters carry no date. Letters close to them are from AD 111 and 112.
+55. Pliny the Younger. [Letters to Trajan](https://www.attalus.org/pliny/ep10a.html), Book 10, letters 37 and 38. The two unfinished aqueducts of Nicomedia, the pure spring, the request for an engineer, and the emperor's question of who was to blame. Editions differ on the exact sum of the first aqueduct, so the page says more than three million sesterces. The notes there date letter 17 to AD 111 and letter 35 to January 112, so the page says around AD 111.
 
 ## About the Author
 
