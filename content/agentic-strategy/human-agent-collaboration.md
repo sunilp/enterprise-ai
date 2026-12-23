@@ -55,7 +55,7 @@ The agent acts. Humans watch dashboards, review logs, and intervene when somethi
 
 **When to use:** High-volume, repetitive tasks where errors are detectable and correctable before material harm. Processes where human review of every action is cost-prohibitive. Mature deployments with demonstrated reliability.
 
-**Examples:** Customer service agents that draft answers to routine questions, with a separate checked step that sends them and supervisors who review a sample every day. Document processing agents with human QA sampling. Scheduling and logistics optimization running autonomously with operations staff on alert.
+**Examples:** Customer service agents that draft answers to routine questions. A person reads and sends them, or a fixed program does, not another agent, once the [five safeguards](https://github.com/sunilp/ai-governance-framework/blob/main/framework/responsible-ai/human-in-loop-patterns.md#pattern-selection-matrix) of the AI Governance Framework are in place. One of them is a sample that people read every day. Document processing agents with human QA sampling. Scheduling and logistics optimization running autonomously with operations staff on alert.
 
 **Risk:** Alert fatigue. Humans stop paying attention. By the time they notice a problem, the agent has propagated the error across thousands of cases.
 
@@ -73,20 +73,22 @@ The agent handles the normal case autonomously. When it encounters something out
 
 ---
 
-### 5. Agent Executes Autonomously (Full Autonomy)
+### 5. System Executes Autonomously (Full Autonomy)
 
-No human in the loop. The agent acts, completes tasks, and reports results. Human involvement is retrospective (reviewing logs, auditing outcomes) rather than prospective (approving or monitoring).
+No human in the loop. The system acts, completes tasks, and reports results. Human involvement is retrospective (reviewing logs, auditing outcomes) rather than prospective (approving or monitoring).
 
-**When to use:** Rarely. Appropriate only for well-bounded, reversible, low-stakes tasks with mature agents that have demonstrated high reliability. Requires strong monitoring and rollback capability even if humans are not actively watching.
+**When to use:** Rarely. Appropriate only for well-bounded, reversible, low-stakes tasks with a mature system that has demonstrated high reliability. Requires strong monitoring and rollback capability even if humans are not actively watching.
 
-**Examples:** Automated data pipeline maintenance. Log analysis and alert generation. Routine database optimization. Infrastructure scaling in response to load.
+**Examples:** Log analysis and alert generation. Summaries of internal documents that a person edits anyway.
+
+**For agents:** Not this pattern. In the AI Governance Framework it is for systems of low or medium risk, and an agent that uses tools counts as high risk at least. An agent can still handle routine cases alone, within a set limit, as long as people read samples and can stop it. That is supervised autonomy or exception-based work.
 
 **Risk:** Everything. This pattern is for a few tasks, not the goal for all of them. Deploying full autonomy before establishing reliability is how organizations create expensive, embarrassing failures.
 
 :::warning
 **The Full Autonomy Trap**
 
-Full autonomy looks best in a demo and is easy to deploy too early. Working without a person is something an agent earns, not a design choice for a new one. Start with a person who decides or approves.
+Full autonomy looks best in a demo and is easy to deploy too early. Working with less supervision is something an agent earns, not a design choice for a new one. Start with a person who decides or approves.
 :::
 
 ---
@@ -100,11 +102,11 @@ Use this decision matrix to map task characteristics to collaboration patterns.
 | **Error reversibility** | Low (hard to reverse) | Medium | Medium-High | High | High |
 | **Stakes of error** | Very high | High | Medium | Low-Medium | Low |
 | **Task frequency** | Low | Medium | High | Very high | Very high |
-| **Agent reliability** | Unproven | Emerging | Demonstrated | Mature | Proven, long track record |
+| **Reliability so far** | Unproven | Emerging | Demonstrated | Mature | Proven, long track record |
 | **Regulatory exposure** | High | Medium-High | Medium | Low | Very low |
 | **Task novelty** | High | Medium | Low | Low | Very low |
 
-Tasks can move to the right as an agent proves reliable, but only as far as their risk allows. Many never reach the last column. A task that starts in the copilot model can migrate to approval-gate, then supervised autonomy, as the agent proves itself.
+Tasks can move to the right as an agent proves reliable, but only as far as their risk allows. The last column is for simple systems of low or medium risk, not for agents that use tools. A task that starts in the copilot model can migrate to approval-gate, then supervised autonomy, as the agent proves itself.
 
 :::insight
 **Pattern Migration**
@@ -130,7 +132,7 @@ flowchart TD
 
     Rev -->|No| Stakes{Stakes\nof Error?}
     Stakes -->|Very High| Copilot[Copilot Model\nAgent assists, human decides]
-    Stakes -->|High| Gate[Approval Gate\nAgent proposes, human approves]
+    Stakes -->|High or lower| Gate[Approval Gate\nAgent proposes, human approves]
 
     Rev -->|Yes| Freq{Task\nFrequency?}
     Freq -->|Low-Medium| Gate
@@ -139,14 +141,14 @@ flowchart TD
     Maturity -->|Unproven or emerging| Gate
     Maturity -->|Demonstrated| Supervised[Supervised Autonomy\nAgent executes, human monitors]
     Maturity -->|Mature| Exception[Exception-Based\nAgent executes, human handles exceptions]
-    Maturity -->|Proven long-term| Full[Full Autonomy\nRare. Requires strong monitoring.]
 
     style Copilot fill:#5a3a3a,color:#fff
     style Gate fill:#5a4a2a,color:#fff
     style Supervised fill:#3a4a3a,color:#fff
     style Exception fill:#2a4a5a,color:#fff
-    style Full fill:#3a3a5a,color:#fff
 ```
+
+Full autonomy is not in this chart, because an agent that uses tools counts as high risk at least.
 
 ---
 

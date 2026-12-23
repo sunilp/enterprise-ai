@@ -178,7 +178,7 @@ The debate about whether the CAIO is transitional reflects a misunderstanding of
 - Business units bypass the CAIO office for vendor AI procurement
 - The model inventory is incomplete or not current
 - Incidents are handled ad hoc with no defined process
-- The CAIO is not in the room when the CFO allocates AI budget
+- The CAIO is not in the room when the CFO sets the limit for AI spending
 
 Each of these means that the title is there and the mandate is not. Recognizing them early is the difference between course-correcting and rebuilding after a significant failure.
 

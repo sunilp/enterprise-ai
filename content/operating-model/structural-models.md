@@ -141,6 +141,7 @@ graph TD
 ```mermaid
 graph TD
     Central["Nominal AI Council\n(advisory only)"]
+    Common["Common to all units\n(rules, independent risk function,\nlist of all AI systems)"]
     BU1["Business Unit A\n(owns AI end-to-end)"]
     BU2["Business Unit B\n(owns AI end-to-end)"]
     BU3["Finance\n(owns AI end-to-end)"]
@@ -150,6 +151,10 @@ graph TD
     Central -. "guidance (non-binding)" .-> BU2
     Central -. "guidance (non-binding)" .-> BU3
     Central -. "guidance (non-binding)" .-> BU4
+    BU1 -- "must follow" --> Common
+    BU2 -- "must follow" --> Common
+    BU3 -- "must follow" --> Common
+    BU4 -- "must follow" --> Common
 ```
 
 ---

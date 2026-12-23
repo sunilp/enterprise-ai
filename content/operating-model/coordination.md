@@ -83,9 +83,9 @@ Without CHRO involvement, AI projects are deployed without considering how they 
 
 A standing executive-level committee that meets regularly, owns the AI portfolio roadmap, and makes cross-functional decisions that no single function can make unilaterally. This is not a project review meeting. It is a governance body with decision authority.
 
-Membership: CAIO (chair), CIO, CDO, CISO, CFO, CHRO, head of risk, General Counsel, and rotating business unit heads. Quorum requirements should be defined. Decisions made by the committee should be binding, with defined escalation to CEO or board for decisions outside committee authority. It does not approve critical systems. That is the job of a separate risk committee, which the head of risk chairs (see [Decision Rights](decision-rights.md)).
+Membership: CAIO (chair), CIO, CDO, CISO, CFO, CHRO, head of risk, General Counsel, and rotating business unit heads. Quorum requirements should be defined. Decisions made by the committee should be binding, with defined escalation to CEO or board for decisions outside committee authority. It does not grade the risk of a project, and it does not approve critical systems. For critical systems, a separate risk committee does both, and the head of risk chairs it (see [Decision Rights](decision-rights.md)).
 
-Agenda structure: portfolio status and sequencing decisions; risk and incident review; cross-functional blockers; regulatory and policy updates; investment allocation decisions.
+Agenda structure: portfolio status and sequencing decisions; risk and incident review; cross-functional blockers; regulatory and policy updates; investment priorities.
 
 Cadence: monthly at minimum for most organizations. Quarterly for mature portfolios with stable governance.
 
@@ -158,11 +158,11 @@ Integrated roadmaps require a governance process to maintain. They need a quarte
 
 69% of organizations suspect or have evidence that their employees are using public GenAI tools that are prohibited by policy, in a Gartner survey of 302 cybersecurity leaders (Gartner, 2025). The instinct is to treat this as a security and compliance problem, to tighten access controls, increase monitoring, and communicate policy more aggressively.
 
-This approach will not work. It does not address the reason employees are using prohibited tools.
+On its own, this will not work. It does not address the reason employees are using prohibited tools.
 
-Shadow AI is also a demand signal. It tells you that the approved tool set does not meet the needs of a significant portion of your workforce. Employees are using prohibited tools because the tools solve real problems that the approved stack does not solve. Blocking access without addressing the underlying need creates resentment and more sophisticated evasion, not compliance.
+Shadow AI is also a demand signal. Often the approved tools do not solve a real problem that the prohibited ones do. Sometimes approval takes too long, or nobody knows the rules. Blocking access without addressing the underlying need creates resentment and more sophisticated evasion, not compliance.
 
-The correct response has two components. First, treat shadow AI data as product feedback. What tools are being used? For what tasks? By which roles? The answers tell you where the approved AI portfolio has gaps. Second, accelerate the process for evaluating and approving tools that meet the evident demand. If 30% of your workforce is using an unapproved AI writing tool, the right response is to evaluate and approve a compliant alternative, not to declare war on the behavior.
+The correct response has three steps. First, find out what data went into these tools, and contain the harm. Second, treat what you find as product feedback. What tools are being used? For what tasks? By which roles? The answers tell you where the approved AI portfolio has gaps. Third, accelerate the process for evaluating and approving tools that meet the evident demand. If 30% of your workforce is using an unapproved AI writing tool, the right response is to evaluate and approve a compliant alternative, not to declare war on the behavior.
 
 :::note
 **Shadow AI Inventory**

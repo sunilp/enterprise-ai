@@ -249,7 +249,9 @@ test('a count in the line on a folded part is right', () => {
       const id = part.match(/<h2 id="([^"]+)"/)[1], text = digits(plain(part.slice(part.indexOf('</summary>')))), n = re => (part.match(re) || []).length;
       // things a reader can count: points of a list, rows of a table (totals are bold), headings, bold openings, points on a map
       const map = n(/class="data-point"/g);
-      const counted = [n(/<li\b/g), n(/<h3/g), n(/<h4/g), n(/<p><strong>/g), n(/<tr>\s*<td>(?!<strong>)/g), n(/<tr>\s*<td>/g), n(/<p\b/g), map];
+      // a bold row is a total, unless every row of its table opens in bold
+      const rows = (part.match(/<table[\s\S]*?<\/table>/g) || []).reduce((sum, t) => { const all = (t.match(/<tr>\s*<td>/g) || []).length, thin = (t.match(/<tr>\s*<td>(?!<strong>)/g) || []).length; return sum + (thin || all); }, 0);
+      const counted = [n(/<li\b/g), n(/<h3/g), n(/<h4/g), n(/<p><strong>/g), rows, n(/<p\b/g), map];
       for (const [x] of count(folds[id]).matchAll(/\b\d+\b/g)) if (+x > 5) assert.ok(counted.includes(+x) || figure(x, text), `${at}: "${folds[id]}" but the part has ${counted}`);
     }
   }
@@ -441,7 +443,7 @@ test('the Organize and Sustain pages sign, stop, count and time as their text an
   const arch = md('architecture/operating-architecture'); assert.ok(/critical risk \| C \| R \| A \| I \| C \|/.test(arch) && /high risk \| C \| R \| C \| I \| A \|/.test(arch), 'the short table of the live page gives high risk to the CAIO and critical risk to governance, too');
 
   // the CAIO never grades critical risk alone, on any page
-  assert.ok(/Independent risk staff do that, and the risk committee decides on the critical ones/.test(show('operating-model/caio-mandate')) && /### What the CAIO Should Not Decide Alone/.test(md('operating-model/caio-mandate')) && /does not approve critical systems/.test(md('operating-model/coordination')));
+  assert.ok(/At high risk, independent risk staff do that\. At critical risk, the risk committee does/.test(show('operating-model/caio-mandate')) && /### What the CAIO Should Not Decide Alone/.test(md('operating-model/caio-mandate')) && /does not approve critical systems/.test(md('operating-model/coordination')));
   const own = heads => heads.length; assert.equal(own(raw('operating-model/caio-mandate').match(/<ol class="named">[\s\S]*?<\/ol>/)[0].match(/<li>/g)), 6); assert.equal(own(md('operating-model/caio-mandate').split(/^## The Six Operational Responsibilities$/m)[1].split(/^## /m)[0].match(/^### /gm)), 6);
 
   // the roadmap: names and months of the four phases; the gates: who signs which
@@ -456,4 +458,9 @@ test('the Organize and Sustain pages sign, stop, count and time as their text an
   const pat = md('agentic-strategy/human-agent-collaboration');
   assert.ok(/What cannot be undone, or could do serious harm, waits for a person/.test(pat) && /then a person says yes first, too/.test(show('agentic-strategy/human-agent-collaboration')) && /if not, a person says yes first/.test(show('agentic-strategy/human-agent-collaboration')));
   assert.doesNotMatch(pat, /Unproven[^\n]*Supervised|supervised autonomy at minimum/i);
+  assert.ok(!/```mermaid[\s\S]*Full Autonomy[\s\S]*?\n```/.test(pat) && /\*\*For agents:\*\* Not this pattern/.test(pat) && /People read samples and can stop it/.test(show('agentic-strategy/human-agent-collaboration')), 'an agent is high risk at least, so none works without oversight');
+
+  // money: the CFO sets the limit, the CAIO divides it
+  assert.match(rights, /The CFO sets the overall limit\. Within it, enterprise-level AI investment decisions sit with the CAIO/);
+  for (const p of ['operating-model/caio-mandate', 'operating-model/coordination', 'transformation/roadmap']) assert.doesNotMatch(md(p), /CFO allocates|investment allocation decisions|Rebalance Decision \| CAIO \/ CFO/, `${p}: who divides the money`);
 });

@@ -48,13 +48,14 @@ gantt
 
     section Phase 3: Scale
     Pilots to production              :2025-07, 8w
-    Measurement validation            :2025-07, 6w
+    Measurement in production         :2025-07, 6w
     Governance automation             :2025-08, 6w
     Agent strategy definition         :2025-08, 4w
+    Board reporting set up            :2025-08, 6w
 
     section Phase 4: Optimize
     Portfolio rebalancing             :2025-10, 4w
-    Board reporting cadence           :2025-10, 12w
+    Quarterly board reports           :2025-10, 12w
     Agentic deployment                :2025-10, 8w
     Continuous improvement system     :2025-11, 6w
 ```
@@ -149,7 +150,7 @@ See [Portfolio Logic](../portfolio/prioritization.md) for the prioritization fra
 
 **Pilot Launch**
 
-Launch pilots with full measurement infrastructure in place. Each pilot requires: a documented baseline, a measurement owner, a defined success threshold, and a scheduled evaluation date. Pilots without these elements are not pilots. They are experiments without controls.
+Launch pilots with full measurement infrastructure in place. Each pilot requires: a documented baseline, a measurement owner, a defined success threshold, and a scheduled evaluation date. Pilots without these elements are not pilots. They are experiments without controls. Before Gate 2, Finance confirms that the measurement is reliable and reviews the results.
 
 **Workforce Planning**
 
@@ -167,7 +168,7 @@ Work with process owners to redesign workflows before deployment. Time saved by 
 | Pilot Plans | Use Case Owners | Per-pilot plan including measurement framework, timeline, success criteria |
 | Workflow Redesign Specs | Process Owners | Documented future-state workflows for each pilot |
 | Skills Gap Analysis | HR / CAIO | Capability gaps by role, with learning path recommendations |
-| Pilot Launch Report | CAIO | Status at end of Phase 2: adoption, early signals, issues |
+| Pilot Results Report | CAIO | End of Phase 2: measured results against the baseline, reviewed by Finance, plus adoption and issues |
 
 ### Governance Cadence
 
@@ -196,9 +197,9 @@ Work with process owners to redesign workflows before deployment. Time saved by 
 
 ## Phase 3: Scale (Months 7-9)
 
-**Purpose:** Promote pilots that passed Gate 2 to production. Validate the measurement framework. Begin governance automation. Define the agent strategy.
+**Purpose:** Promote pilots that passed Gate 2 to production. Check that the results hold in production. Begin governance automation. Define the agent strategy.
 
-**Phase owner:** CTO and CAIO jointly for production deployment and agent strategy. Finance for measurement validation. Legal / Compliance for governance systematization.
+**Phase owner:** CTO and CAIO jointly for production deployment and agent strategy. Finance for measurement in production. Legal / Compliance for governance systematization.
 
 ### Key Activities
 
@@ -206,9 +207,9 @@ Work with process owners to redesign workflows before deployment. Time saved by 
 
 Apply the [Production Deployment Gate checklist](../proof/checklists.md#production-deployment-gate) to each pilot candidate. Not every pilot will graduate. That is expected. Force the decision explicitly rather than letting pilots linger indefinitely.
 
-**Measurement Validation**
+**Measurement in Production**
 
-Confirm that the measurement framework is producing reliable data. Compare pilot-phase measurements against production-phase measurements. Look for confounds, collection errors, and attribution gaps. Fix them before the quarterly board report.
+Gate 2 has confirmed that the pilots were measured reliably. Now compare pilot-phase measurements against production-phase measurements. Look for confounds, collection errors, and attribution gaps. Fix them before the quarterly board report.
 
 **Governance Automation**
 
@@ -218,27 +219,32 @@ Manual governance does not scale. By Phase 3, the intake process, risk classific
 
 As production deployments mature, the natural next question is: where do agents make sense? Define the criteria for agent deployment, the authorization model, and the human oversight requirements before any agent deployment occurs. See [Agentic Strategy](../agentic-strategy/the-shift.md).
 
+**Board Reporting**
+
+Make AI a standing item on the board agenda before Gate 3, and draft the first full report. See [Board Reporting](../measurement/board-reporting.md).
+
 ### Deliverables
 
 | Deliverable | Owner | Description |
 |---|---|---|
 | Production Deployment Reports | Use Case Owners | Outcome vs. baseline for each production deployment |
-| Measurement Validation Report | Finance / CAIO | Confirmed attribution methodology and data quality |
+| Production Measurement Report | Finance / CAIO | Pilot and production results compared, attribution and data quality confirmed |
 | Governance Playbook | CAIO / Legal | Systematized intake, classification, and approval process |
 | Agent Strategy Document | CTO / CAIO | Criteria, authorization model, and oversight framework for agents |
 | Workforce Transition Update | HR | Progress against skills development and role transition plans |
+| Gate 3 Papers | CAIO | Proposal for the portfolio, draft of the Year 2 roadmap, and draft of the first full board report |
 
 ### Governance Cadence
 
 | Cadence | Forum | Purpose |
 |---|---|---|
-| Monthly | Steering Committee | Production deployment status, measurement validation, governance audit results |
+| Monthly | Steering Committee | Production deployment status, measurement in production, governance audit results |
 | Quarterly | Board Update | Q3 board AI report: production outcomes, measurement actuals vs. projections, agent strategy |
-| End of Phase | Phase-Gate Review | Gate 3 decision: portfolio promotion decisions, agent authorization, Phase 4 investment level |
+| End of Phase | Phase-Gate Review | Gate 3 decision: portfolio proposal, draft of the Year 2 roadmap, agent authorization, Phase 4 investment level |
 
 ### Decision Points
 
-- Which pilots promote to production (Gate 2 decisions)
+- Which of the pilots that got more time at Gate 2 now go to production
 - Agent deployment authorization model
 - Portfolio rebalancing candidates for Phase 4
 
@@ -256,7 +262,7 @@ As production deployments mature, the natural next question is: where do agents 
 
 ## Phase 4: Optimize (Months 10-12)
 
-**Purpose:** Rebalance the portfolio based on evidence. Establish permanent board reporting. Deploy agents where authorized. Build the continuous improvement system.
+**Purpose:** Rebalance the portfolio based on evidence. Make board reporting routine. Deploy agents where authorized. Build the continuous improvement system.
 
 **Phase owner:** CAIO for portfolio management and board reporting. CFO for the overall investment limit. CTO for agent deployment. Business unit leaders for continuous improvement embedding within their functions.
 
@@ -268,7 +274,7 @@ Review the portfolio against performance data. Make explicit decisions: which us
 
 **Board Reporting Cadence**
 
-By Month 10, the quarterly board AI report should be a standard agenda item. See [Board Reporting](../measurement/board-reporting.md) for format and content guidance. The first two quarters of reports are the hardest. Establish the cadence now so it is routine by Year 2.
+By Month 10, the quarterly board AI report should be a standard agenda item. See [Board Reporting](../measurement/board-reporting.md) for format and content guidance. The first two quarters of reports are the hardest. Keep to the cadence, so that it is routine by Year 2.
 
 **Agentic Deployment**
 
@@ -282,10 +288,10 @@ By the end of Month 12, the transformation program should be self-sustaining: a 
 
 | Deliverable | Owner | Description |
 |---|---|---|
-| Portfolio Rebalance Decision | CAIO / CFO | Documented investment decisions by use case |
+| Portfolio Rebalance Decision | CAIO | Documented investment decisions by use case, within the CFO's limit |
 | Q4 Board AI Report | CAIO | First full-format board report with actuals vs. projections |
 | Agentic Deployment Record | CTO | Deployed agents with authorization documentation |
-| Year 2 Roadmap | CAIO | Next 12-month plan based on Year 1 learnings |
+| Year 2 Roadmap | CAIO | Final plan for the next 12 months, from the draft agreed at Gate 3 |
 | Transformation Retrospective | CAIO | Honest assessment of what worked, what did not, and what changed |
 
 ### Governance Cadence

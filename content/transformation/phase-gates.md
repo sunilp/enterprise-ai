@@ -121,7 +121,7 @@ A Gate 2 exit is evidence that the measurement framework is working. It takes di
 
 ### Approval Authority
 
-The CAIO or CIO for individual use case promotion decisions. The release itself also needs the signature that its level of risk calls for (see [Decision Rights](../operating-model/decision-rights.md#deployment-authorization)). The executive sponsor for decisions to significantly reduce or expand the portfolio scope.
+The CAIO or CIO for individual use case promotion decisions. The release itself needs the signature that its level of risk calls for (see [Decision Rights](../operating-model/decision-rights.md#deployment-authorization)). The executive sponsor for decisions to significantly reduce or expand the portfolio scope.
 
 ### Common Failure Points
 

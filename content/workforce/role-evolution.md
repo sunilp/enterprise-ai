@@ -41,7 +41,7 @@ These roles are not eliminated overnight. They can shrink through attrition, rea
 
 **Routine analysis:** Standard variance analysis, templated reporting, first-cut competitive intelligence from public sources, summary generation from structured data. These tasks represent a significant fraction of analyst time at most organizations. Agents do not do analysis better than skilled analysts. They can do the routine part faster. What that means for the number of people depends on how much checking is left and how much more analysis you want.
 
-**First-level support:** Tier-1 customer service, IT helpdesk triage, HR policy lookups, internal knowledge retrieval. Well-designed agents resolve a large fraction of these interactions without human involvement. The fraction depends heavily on the quality of the underlying knowledge architecture.
+**First-level support:** Tier-1 customer service, IT helpdesk triage, HR policy lookups, internal knowledge retrieval. Well-designed agents can take over many of the simple questions. People check samples and take the hard cases. How many questions that is depends heavily on the quality of the underlying knowledge architecture.
 
 **Scheduled reporting:** Any role whose primary output is a recurring report assembled from existing systems is at high substitution risk.
 
