@@ -361,10 +361,11 @@ li.task.done .box { background:var(--river) }
 /* The diagnostic */
 .toolgrid { display:grid; grid-template-columns:minmax(230px,.55fr) 1.45fr; gap:28px clamp(36px,6vw,96px); align-items:start }
 .toolgrid .aside { color:var(--soft) }
-/* room kept for the questions, which arrive with the script */
-html:not(.no-js) #tool-app { min-height:390px }
-@media (max-width:600px) { html:not(.no-js) #tool-app { min-height:650px } }
-@media (max-width:400px) { html:not(.no-js) #tool-app { min-height:690px } }
+/* room kept for the tallest question, as the questions arrive with the script */
+html:not(.no-js) #tool-app { min-height:490px }
+@media (max-width:600px) { html:not(.no-js) #tool-app { min-height:740px } }
+@media (max-width:380px) { html:not(.no-js) #tool-app { min-height:770px } }
+@media (max-width:350px) { html:not(.no-js) #tool-app { min-height:825px } }
 .q-progress { display:flex; justify-content:space-between; color:var(--soft); font-size:16px }
 .q-bar { height:8px; background:var(--slate); margin:8px 0 26px }
 .q-bar span { display:block; height:100%; background:#4fb3a8; border-right:4px solid var(--ochre); transition:width .3s }
