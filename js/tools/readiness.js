@@ -297,8 +297,9 @@
     var cp = el('button', 'ghost', 'Copy link'); cp.type = 'button';
     cp.addEventListener('click', function () {
       T.fireEvent('assessment_shared', { method: 'copy_link' });
-      var done = function () { cp.textContent = 'Copied'; setTimeout(function () { cp.textContent = 'Copy link'; }, 1500); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareUrl()).then(done, done); else done();
+      var say = function (t) { cp.textContent = t; setTimeout(function () { cp.textContent = 'Copy link'; }, 1500); };
+      var byHand = function () { window.prompt('Copy this link', shareUrl()); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareUrl()).then(function () { say('Copied'); }, byHand); else byHand();
     });
     var li = el('button', 'ghost', 'Share on LinkedIn'); li.type = 'button';
     li.addEventListener('click', function () { T.fireEvent('assessment_shared', { method: 'linkedin' }); window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl()), '_blank', 'noopener,noreferrer'); });
@@ -353,17 +354,19 @@
 
   function renderRadar(container, dimScores) {
     if (typeof d3 === 'undefined') return;
-    var W = 560, H = 420, cx = 280, cy = 206, R = 130, n = DIMENSIONS.length;
+    // Short names keep the labels large inside the card; the full names stand beside each score.
+    var SHORT = ['Data', 'Process', 'Talent', 'Governance', 'Organization'];
+    var W = 480, H = 340, cx = 240, cy = 180, R = 118, n = DIMENSIONS.length;
     var ang = function (i) { return (Math.PI * 2 / n) * i - Math.PI / 2; };
     var svg = d3.select(container).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).style('overflow', 'visible')
       .attr('role', 'img').attr('aria-label', 'Radar chart of the five readiness dimensions');
     for (var lvl = 1; lvl <= 5; lvl++) svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', R * lvl / 5).attr('fill', 'none').attr('stroke', 'rgba(227,180,92,' + (lvl === 5 ? 0.45 : 0.15) + ')');
     for (var a = 0; a < n; a++) {
       svg.append('line').attr('x1', cx).attr('y1', cy).attr('x2', cx + R * Math.cos(ang(a))).attr('y2', cy + R * Math.sin(ang(a))).attr('stroke', 'rgba(227,180,92,0.25)');
-      var lx = cx + (R + 22) * Math.cos(ang(a)), ly = cy + (R + 22) * Math.sin(ang(a));
+      var lx = cx + (R + 12) * Math.cos(ang(a)), ly = cy + (R + 20) * Math.sin(ang(a));
       var anchor = Math.abs(Math.cos(ang(a))) > 0.3 ? (Math.cos(ang(a)) > 0 ? 'start' : 'end') : 'middle';
       svg.append('text').attr('x', lx).attr('y', ly).attr('text-anchor', anchor).attr('dominant-baseline', 'central')
-        .attr('fill', '#e3b45c').attr('font-family', 'Anek Latin, sans-serif').attr('font-size', 11).text(DIMENSIONS[a].name);
+        .attr('fill', '#e3b45c').attr('font-family', 'Anek Latin, sans-serif').text(SHORT[a]);
     }
     var pts = dimScores.map(function (v, i) { var r = R * v / 5; return { x: cx + r * Math.cos(ang(i)), y: cy + r * Math.sin(ang(i)) }; });
     var path = pts.map(function (p, i) { return (i ? 'L' : 'M') + p.x + ',' + p.y; }).join(' ') + ' Z';
@@ -413,6 +416,8 @@
     appEl.setAttribute('tabindex', '-1');
     appEl.style.outline = 'none';
     document.addEventListener('keydown', handleKeyboard);
+    // A second shared link opened in the same tab only changes the part after #.
+    window.addEventListener('hashchange', function () { if (T.hashState(HASH_KEY)) window.location.reload(); });
     answers = []; for (var i = 0; i < TOTAL_QUESTIONS; i++) answers.push(0);
 
     var shared = T.hashState(HASH_KEY);

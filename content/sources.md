@@ -197,7 +197,7 @@ The following statistics appear throughout the playbook. Each is cited with its 
 
 ### The Aqueduct of Nîmes
 
-The pictures compare the seven disciplines with seven places on the Roman aqueduct that brought water to Nîmes. They are drawings, not records. The facts in their captions come from these sources.
+The pictures compare the seven disciplines with seven places on the Roman aqueduct that brought water to Nîmes. They are drawings, not records, and they simplify: almost the whole channel had a vaulted roof, and flat slabs covered it only on the bridge. The facts in the captions come from these sources.
 
 50. Pont du Gard, the official site. [The monument](https://pontdugard.fr/en/discover/monument). The spring at Uzès, about 50 kilometres of route, three tiers of arches, and the fountains, baths and houses the water served.
 51. Pont du Gard, the official site. [Guide to the works along the aqueduct](https://pontdugard.fr/sites/default/files/2023-05/parcoursbd.pdf), in French. The gates at Uzès that sent the water back to the Alzon during repairs, the order of the works along the route, and lime almost 50 cm thick on each wall near the bridge.

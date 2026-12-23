@@ -7,7 +7,7 @@ og_title: The Enterprise AI Operating System
 og_description: "The management system for enterprise AI. Seven disciplines, executive summaries, diagnostics and proof for the leaders who own the outcome."
 ---
 
-<section class="sec white route" id="route"><div class="in"><div class="os two"><h2>Seven disciplines, from the spring to the city</h2><p>Each discipline owns a question the leadership team has to answer. Follow them in order, or go straight to where the program is stuck.</p></div>
+<section class="sec white route" id="route"><div class="in"><div class="os two"><h2 id="spine">Seven disciplines, from the spring to the city</h2><p>Each discipline owns a question the leadership team has to answer. Follow them in order, or go straight to where the program is stuck.</p></div>
 <!-- seven places --></div></section>
 
 <section class="sec slate"><div class="in split"><div><h2>Spending is growing faster than the ability to manage it</h2></div><dl class="gap">

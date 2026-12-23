@@ -29,7 +29,11 @@
       wrap.classList.contains('open') ? close() : open();
     });
     document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !wrap.classList.contains('open')) return;
+      if (menu.contains(document.activeElement)) btn.focus();
+      close();
+    });
   }
 
   // --- Mobile sheet ----------------------------------------------------------
@@ -69,6 +73,13 @@
     toggle.addEventListener('click', function () { isOpen() ? close() : open(); });
     sheet.querySelector('.close').addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    // While the sheet is open the keyboard stays inside it.
+    sheet.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var stops = sheet.querySelectorAll('a, button'), first = stops[0], last = stops[stops.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     // A viewport that grows past the mobile breakpoint hides the sheet in CSS;
     // release the scroll lock with it.
     window.addEventListener('resize', function () {

@@ -352,7 +352,7 @@ const PLACES = {
   },
   prepare: {
     alt: 'Masons lay a stone channel in a long trench. Further on it is covered with slabs and earth.',
-    caption: 'Most of the route is a covered channel below the ground. Nobody sees it, and nothing works without it.',
+    caption: 'Most of the route is a covered channel below the ground. Few people saw it, and nothing worked without it.',
   },
   govern: {
     alt: 'A keeper raises a sluice gate, so that part of the water leaves the basin by a side channel.',

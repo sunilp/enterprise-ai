@@ -36,4 +36,4 @@ The site is drawn after the Roman aqueduct of Nîmes. Each discipline is a real 
 
 White ground, ink `#0b2321`, one river green `#1d675f`, pale stone, and a gold accent `#e3b45c` only inside dark panels. Marcellus for titles, Anek Latin for everything else, both served from `fonts/`. On the cover the channel between the pictures fills as you scroll. It is full from the start under reduced motion.
 
-The email address is never written in a published file. `js/core/mail.js` puts it together when someone presses "Email me".
+The email address is never written in plain text in a published file. `js/core/mail.js` puts it together when someone presses "Email me".

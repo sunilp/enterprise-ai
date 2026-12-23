@@ -25,7 +25,7 @@
   .metric-strip svg [stroke], .scorecard svg [stroke] { stroke: #000 !important; }
   figure.diagram { page-break-inside: avoid; }
   figure.diagram { background: #fff !important; padding: 0 !important; overflow: visible !important; }
-  figure.diagram .diagram-svg { min-width: 0 !important; max-width: 100% !important; }
+  figure.diagram .diagram-svg { min-width: 0 !important; max-height: 225mm; }
   h1 { font-size: 24pt; } h2 { font-size: 16pt; page-break-after: avoid; } h3 { page-break-after: avoid; }
   .card, .obsidian-table-wrap, .insight-box, .note-box, .warning-box { page-break-inside: avoid; }
   .insight-box, .note-box, .warning-box { background: #fff; border-left: 2pt solid #000; }

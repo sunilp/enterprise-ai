@@ -448,7 +448,7 @@ function init() {
     // Hover: highlight connections
     item.addEventListener('mouseenter', () => {
       highlightConnections(connectionLines, i);
-      item.style.transform = 'translateX(4px)';
+      if (!prefersReducedMotion()) item.style.transform = 'translateX(4px)';
     });
     item.addEventListener('mouseleave', () => {
       resetConnections(connectionLines);
