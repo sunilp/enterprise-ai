@@ -602,7 +602,7 @@ function generateLlmsTxt(nav, pages) {
   lines.push('');
   lines.push('> The management system for enterprise AI, by Sunil Prakash. Seven disciplines (Diagnose, Prepare, Govern, Design, Operate, Organize, Sustain), each owning a question the leadership team has to answer. Every page opens with an executive summary: the decision, the cost of skipping it, the metric. Includes the Readiness Diagnostic, proof artifacts, and role-based reading paths.');
   lines.push('');
-  lines.push(`Cover: ${url('')}`);
+  lines.push(`Overview: ${url('')}`);
   lines.push(`The operating system on one page: ${url('framework')}`);
   lines.push(`Start by role: ${url('reading-paths')}`);
   lines.push('');
@@ -651,7 +651,7 @@ function generate404(common) {
     description: 'The page you are looking for does not exist.',
     slug: '404',
     dek: '',
-    content: '<div class="error-page"><p class="label">Error 404</p><p>This page does not exist. Use search (<kbd>⌘K</kbd>) or start from the <a href="' + BASE_PATH + '/">cover</a>.</p></div>',
+    content: '<div class="error-page"><p class="label">Error 404</p><p>This page does not exist. Use search (<kbd>⌘K</kbd>) or start from the <a href="' + BASE_PATH + '/">overview</a>.</p></div>',
     ogTags: '',
     jsonLd: '',
     canonicalPath: '404',

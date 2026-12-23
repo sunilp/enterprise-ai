@@ -1,12 +1,21 @@
 /* Print: hubs and reading pages print as a clean brief */
 @media print {
-  .osbar, .strip, .all, .foot, .news, .rail, .share, .page-actions, .prevnext, .progress, .palette, .sheet, .menu-toggle, .hub-next, .skip-link { display: none !important; }
+  .osbar, .strip, .all, .foot, .news, .rail, .share, .page-actions, .prevnext, .progress, .palette, .sheet, .menu-toggle, .hub-next, .skip-link, .acts, .way > svg, #cover-radar, .sec .btn { display: none !important; }
   body { background: #fff; color: #000; font-size: 11pt; line-height: 1.45; }
   .in, .article, .article > * { width: auto; max-width: none; }
   .essay, .hubtop, .split, .station { display: block; padding: 0; }
-  .sec { padding: 12pt 0; background: #fff !important; color: #000 !important; }
+  .sec { padding: 12pt 0; background: #fff !important; }
+  .sec, .sec * { color: #000 !important; }
   .station figure { max-width: 60%; margin: 8pt 0; }
   .hub-decisions { margin: 12pt 0; }
+  /* the overview: the seven places as a compact list, picture beside words */
+  .way { display: block; margin: 8pt 0; }
+  .way li { display: grid; grid-template-columns: 50mm 1fr; column-gap: 8mm; align-items: center; padding: 0 !important; margin: 0 0 5mm; page-break-inside: avoid; }
+  .way a { display: contents; }
+  .way img { grid-row: 1 / 4; }
+  .way b { align-self: end; margin: 0; font-size: 15pt; }
+  .way span, .way p { margin: 0; max-width: none; font-size: 10pt; }
+  .way p { align-self: start; }
   a { color: #000; text-decoration: none; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444; }
   .summary-box { border-left: 2pt solid #000; background: #fff; page-break-inside: avoid; }
@@ -15,7 +24,8 @@
   .metric-strip svg text, .scorecard svg text { fill: #000 !important; }
   .metric-strip svg [stroke], .scorecard svg [stroke] { stroke: #000 !important; }
   figure.diagram { page-break-inside: avoid; }
-  figure.diagram .diagram-svg { max-width: 100% !important; }
+  figure.diagram { background: #fff !important; padding: 0 !important; overflow: visible !important; }
+  figure.diagram .diagram-svg { min-width: 0 !important; max-width: 100% !important; }
   h1 { font-size: 24pt; } h2 { font-size: 16pt; page-break-after: avoid; } h3 { page-break-after: avoid; }
   .card, .obsidian-table-wrap, .insight-box, .note-box, .warning-box { page-break-inside: avoid; }
   .insight-box, .note-box, .warning-box { background: #fff; border-left: 2pt solid #000; }

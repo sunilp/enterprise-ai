@@ -68,11 +68,11 @@ flowchart TD
     PI -->|Gate 3| PR[Production]
     PR -->|Gate 4| S[Scale]
 
-    style D fill:#ecf6f5
-    style P fill:#99faef
-    style PI fill:#0af2d9
-    style PR fill:#0ad8c2
-    style S fill:#0b9687,color:#fff
+    style D fill:#f0f4f8
+    style P fill:#dbeafe
+    style PI fill:#bfdbfe
+    style PR fill:#93c5fd
+    style S fill:#3b82f6,color:#fff
 ```
 
 ---

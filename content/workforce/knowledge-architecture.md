@@ -115,12 +115,12 @@ graph TD
     PD --> Agent
     EC --> Agent
 
-    style Agent fill:#3a4c4a,color:#fff
+    style Agent fill:#3a4a5a,color:#fff
     style DT fill:#3a5a4a,color:#fff
     style SL fill:#5a4a3a,color:#fff
     style PD fill:#5a3a4a,color:#fff
     style EC fill:#4a3a5a,color:#fff
-    style TK fill:#2b3c3a,color:#fff
+    style TK fill:#2a3a4a,color:#fff
     style OR fill:#2a4a3a,color:#fff
 ```
 

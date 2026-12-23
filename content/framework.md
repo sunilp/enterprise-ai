@@ -11,7 +11,7 @@ dek: "Seven disciplines, the questions they answer, the decisions they own, and 
 ---
 
 <section class="showcase-hero">
-    <h1>The operating system on one page</h1>
+  <h1>The operating system on one page</h1>
   <p class="hero-thesis">Enterprise AI does not fail because of technology. It fails because organizations deploy AI without the management system to convert capability into results. This page is that system in one view: seven disciplines, each owning a question the leadership team has to answer.</p>
 </section>
 

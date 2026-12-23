@@ -47,7 +47,7 @@ html:not(.dark) .open .n, html:not(.dark) .end .d { opacity:0 }
 .sec { padding:clamp(60px,7.5vw,116px) 0 }
 .white { background:#fff }
 .deep { background:var(--ink); color:#fff }
-.blue { background:var(--river); color:#fff }
+.river { background:var(--river); color:#fff }
 .slate { background:var(--slate) }
 .sec h2 { font-size:clamp(31px,3.5vw,54px) }
 .sec h3 { font-size:clamp(23px,1.9vw,28px); line-height:1.18 }
@@ -422,6 +422,7 @@ li.task.done .box { background:var(--river) }
 .article .stages h3 { margin:0; font:500 25px/1.2 Marcellus,serif }
 .article .stages p { margin:4px 0 0 }
 .principles-row { display:block; height:auto }
+body[data-page="404"] .page-actions { display:none }
 .article .principles-list { display:none }
 .article h4 { font:500 21px/1.2 Marcellus,serif; margin:1.6em 0 .4em }
 .layer-name-wrap { min-width:230px!important }

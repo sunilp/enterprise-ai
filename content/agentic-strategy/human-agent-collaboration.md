@@ -135,8 +135,8 @@ flowchart TD
     style Copilot fill:#5a3a3a,color:#fff
     style Gate fill:#5a4a2a,color:#fff
     style Supervised fill:#3a4a3a,color:#fff
-    style Exception fill:#254d48,color:#fff
-    style Full fill:#31403e,color:#fff
+    style Exception fill:#2a4a5a,color:#fff
+    style Full fill:#3a3a5a,color:#fff
 ```
 
 ---

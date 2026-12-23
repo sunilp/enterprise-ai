@@ -116,7 +116,7 @@ flowchart TD
     C --> D[Transition Support\nCareer paths,\ntime to transition,\ninternal mobility]
     D --> E[Outcome Tracking\nDid people land\nin new roles?]
 
-    style A fill:#3a4c4a,color:#fff
+    style A fill:#3a4a5a,color:#fff
     style B fill:#3a5a4a,color:#fff
     style C fill:#5a4a3a,color:#fff
     style D fill:#5a3a4a,color:#fff
