@@ -417,7 +417,10 @@
     appEl.style.outline = 'none';
     document.addEventListener('keydown', handleKeyboard);
     // A second shared link opened in the same tab only changes the part after #.
-    window.addEventListener('hashchange', function () { if (T.hashState(HASH_KEY)) window.location.reload(); });
+    window.addEventListener('hashchange', function () {
+      var link = T.hashState(HASH_KEY);
+      if (link && T.decode(link, TOTAL_QUESTIONS)) window.location.reload();
+    });
     answers = []; for (var i = 0; i < TOTAL_QUESTIONS; i++) answers.push(0);
 
     var shared = T.hashState(HASH_KEY);

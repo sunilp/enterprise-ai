@@ -8,11 +8,12 @@
 /* stand-ins of the same width, so the lines do not jump when the fonts arrive */
 @font-face { font-family:"Marcellus Local"; src:local("Georgia"); size-adjust:101.6%; ascent-override:95.9%; descent-override:27.5%; line-gap-override:0% }
 @font-face { font-family:"Anek Local"; src:local("Arial"), local("Helvetica Neue"), local("Roboto"); size-adjust:94.6%; ascent-override:95.1%; descent-override:21.1%; line-gap-override:0% }
+@font-face { font-family:"Anek Local"; font-weight:600 700; src:local("Arial Bold"), local("Helvetica Neue Bold"), local("Roboto Bold"); size-adjust:94.6%; ascent-override:95.1%; descent-override:21.1%; line-gap-override:0% }
 
 /* Base */
 :root { color-scheme:light; --ink:#0b2321; --river:#1d675f; --ochre:#e3b45c; --marble:#f2f5f4; --slate:#dde7e6; --soft:#445957; --pale:#9eded7; --line:#0b232133; --night:#061a18; --read:19px; --side:clamp(20px,5vw,72px) }
 * { box-sizing:border-box; min-width:0 }
-html { scroll-behavior:smooth; scroll-padding-top:24px }
+html { scroll-behavior:smooth; scroll-padding-top:92px }
 body { margin:0; background:#fff; color:var(--ink); font:400 18px/1.5 "Anek Latin","Anek Local",system-ui,sans-serif; overflow-x:clip }
 h1, h2, h3 { margin:0; font-family:Marcellus,"Marcellus Local",Georgia,serif; font-weight:500; line-height:1.08; letter-spacing:-.01em; text-wrap:balance }
 p { margin:0; text-wrap:pretty }
@@ -362,7 +363,8 @@ li.task.done .box { background:var(--river) }
 .toolgrid .aside { color:var(--soft) }
 /* room kept for the questions, which arrive with the script */
 html:not(.no-js) #tool-app { min-height:390px }
-@media (max-width:640px) { html:not(.no-js) #tool-app { min-height:690px } }
+@media (max-width:600px) { html:not(.no-js) #tool-app { min-height:650px } }
+@media (max-width:400px) { html:not(.no-js) #tool-app { min-height:690px } }
 .q-progress { display:flex; justify-content:space-between; color:var(--soft); font-size:16px }
 .q-bar { height:8px; background:var(--slate); margin:8px 0 26px }
 .q-bar span { display:block; height:100%; background:#4fb3a8; border-right:4px solid var(--ochre); transition:width .3s }
