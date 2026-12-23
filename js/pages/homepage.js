@@ -122,15 +122,15 @@
       var r = R * lvl / 5;
       svg.append('polygon')
         .attr('points', axes.map(function (_, i) { return (cx + r * Math.cos(ang(i))) + ',' + (cy + r * Math.sin(ang(i))); }).join(' '))
-        .attr('fill', 'none').attr('stroke', 'rgba(200,180,140,' + (lvl === 5 ? 0.5 : 0.18) + ')').attr('stroke-width', 1);
+        .attr('fill', 'none').attr('stroke', 'rgba(227,180,92,' + (lvl === 5 ? 0.5 : 0.18) + ')').attr('stroke-width', 1);
     });
     axes.forEach(function (a, i) {
-      svg.append('line').attr('x1', cx).attr('y1', cy).attr('x2', cx + R * Math.cos(ang(i))).attr('y2', cy + R * Math.sin(ang(i))).attr('stroke', 'rgba(200,180,140,.25)');
+      svg.append('line').attr('x1', cx).attr('y1', cy).attr('x2', cx + R * Math.cos(ang(i))).attr('y2', cy + R * Math.sin(ang(i))).attr('stroke', 'rgba(227,180,92,.25)');
       svg.append('text').attr('x', cx + (R + 16) * Math.cos(ang(i))).attr('y', cy + (R + 16) * Math.sin(ang(i)) + 4)
-        .attr('text-anchor', 'middle').attr('fill', '#c8b48c').attr('font-family', 'IBM Plex Mono, monospace').attr('font-size', 10).text(a);
+        .attr('text-anchor', 'middle').attr('fill', '#e3b45c').attr('font-family', 'Anek Latin, sans-serif').attr('font-size', 10).text(a);
     });
     var pts = vals.map(function (v, i) { var r = R * v / 5; return (cx + r * Math.cos(ang(i))) + ',' + (cy + r * Math.sin(ang(i))); }).join(' ');
-    var poly = svg.append('polygon').attr('points', pts).attr('fill', 'rgba(200,180,140,.18)').attr('stroke', '#c8b48c').attr('stroke-width', 1.5);
+    var poly = svg.append('polygon').attr('points', pts).attr('fill', 'rgba(227,180,92,.18)').attr('stroke', '#e3b45c').attr('stroke-width', 1.5);
     if (!reduced) { poly.style('opacity', 0).transition().delay(300).duration(700).style('opacity', 1); }
   }
 

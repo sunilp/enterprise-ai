@@ -4,19 +4,18 @@
 <body class="showcase" data-layout="showcase" data-discipline="{{disciplineKey}}" data-page="{{slug}}"{{{hasMermaidAttr}}}>
 <a href="#main-content" class="skip-link">Skip to content</a>
 {{> nav}}
-<main id="main-content" class="showcase-content page">
-<article>
-<nav class="breadcrumb" aria-label="Breadcrumb">{{{breadcrumb}}}</nav>
+{{> strip}}
+<main id="main-content" class="in essay"><aside class="rail" aria-label="In this discipline">{{{rail}}}</aside>
+<article class="article"><nav class="breadcrumb" aria-label="Breadcrumb">{{{breadcrumb}}}</nav>
 {{{showcaseHeader}}}
 {{> summary-box}}
 {{{content}}}
 {{{interactiveSlot}}}
 {{{related}}}
 {{> book-strip}}
-{{{prevNext}}}
 {{> newsletter-cta}}
-</article>
-</main>
+{{{prevNext}}}
+</article></main>
 {{> footer}}
 {{{pageScript}}}
 </body>

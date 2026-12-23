@@ -21,7 +21,7 @@
     var menu = wrap && wrap.querySelector('.menu');
     if (!wrap || !btn || !menu) return;
     menu.innerHTML = NAV.disciplines.map(function (d) {
-      return '<a role="menuitem" href="' + href(d.path) + '"><span class="n">' + pad2(d.number) + '</span><span>' + esc(d.name) + '<span class="q">' + esc(d.question) + '</span></span></a>';
+      return '<a role="menuitem" href="' + href(d.path) + '"><span>' + esc(d.name) + '<span class="q">' + esc(d.question) + '</span></span></a>';
     }).join('');
     function open() { wrap.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
     function close() { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
@@ -40,7 +40,7 @@
     if (!toggle || !sheet) return;
     var html = '<button type="button" class="close">Close menu</button>';
     html += '<h2 class="foot-h">Disciplines</h2>' + NAV.disciplines.map(function (d) {
-      return '<a href="' + href(d.path) + '">' + pad2(d.number) + ' ' + esc(d.name) + '<span class="q">' + esc(d.question) + '</span></a>';
+      return '<a href="' + href(d.path) + '">' + esc(d.name) + '<span class="q">' + esc(d.question) + '</span></a>';
     }).join('');
     html += '<h2 class="foot-h">Start here</h2><a href="' + href('') + '">Cover</a><a href="' + href('framework') + '">The operating system on one page</a><a href="' + href('reading-paths') + '">Start by role</a>';
     if (NAV.tools.length) html += '<h2 class="foot-h">Tools</h2>' + NAV.tools.map(function (t) { return '<a href="' + href(t.path) + '">' + esc(t.title) + '</a>'; }).join('');
@@ -83,9 +83,9 @@
     if (INDEX) return INDEX;
     INDEX = [];
     NAV.disciplines.forEach(function (d) {
-      INDEX.push({ title: pad2(d.number) + ' ' + d.name, where: d.question, path: d.path, hay: (d.name + ' ' + d.question).toLowerCase() });
+      INDEX.push({ title: d.name, where: d.question, path: d.path, hay: (d.name + ' ' + d.question).toLowerCase() });
       (d.pages || []).forEach(function (p) {
-        INDEX.push({ title: p.title, where: pad2(d.number) + ' ' + d.name, path: p.path, hay: (p.title + ' ' + (p.dek || '') + ' ' + d.name).toLowerCase() });
+        INDEX.push({ title: p.title, where: d.name, path: p.path, hay: (p.title + ' ' + (p.dek || '') + ' ' + d.name).toLowerCase() });
       });
     });
     NAV.groups.forEach(function (g) {

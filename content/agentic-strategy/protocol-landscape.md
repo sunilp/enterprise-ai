@@ -118,11 +118,11 @@ graph TD
     Agent2 --> MCP
     MCP --> Tools
 
-    style AIP fill:#4a4a6a,color:#fff
-    style LDP fill:#4a4a6a,color:#fff
+    style AIP fill:#41504e,color:#fff
+    style LDP fill:#41504e,color:#fff
     style A2A fill:#3a5a4a,color:#fff
     style MCP fill:#5a3a3a,color:#fff
-    style Tools fill:#3a3a5a,color:#fff
+    style Tools fill:#31403e,color:#fff
 ```
 
 **Reading the diagram:**

@@ -8,8 +8,8 @@
 (function (root) {
   'use strict';
 
-  var BOARD = '#0b0a08', BOARD_INK = '#f0ece4', GOLD = '#c8b48c';
-  var MUTED = 'rgba(240,236,228,0.6)', FAINT = 'rgba(200,180,140,0.18)';
+  var BOARD = '#0b2321', BOARD_INK = '#ffffff', GOLD = '#e3b45c';
+  var MUTED = 'rgba(255,255,255,0.6)', FAINT = 'rgba(227,180,92,0.18)';
 
   function basePath() { return (root.__BASE_PATH__ || '').replace(/\/$/, ''); }
 
@@ -61,20 +61,20 @@
     ctx.fillStyle = GOLD; ctx.fillRect(0, 0, W, 3);
     ctx.textBaseline = 'alphabetic';
     if (opts.label) {
-      ctx.fillStyle = GOLD; ctx.font = '500 12px "IBM Plex Mono", Menlo, monospace'; ctx.textAlign = 'left';
+      ctx.fillStyle = GOLD; ctx.font = '500 12px "Anek Latin", Menlo, sans-serif'; ctx.textAlign = 'left';
       ctx.fillText(String(opts.label).toUpperCase().split('').join(' '), 60, 68);
     }
     if (opts.title) {
-      ctx.fillStyle = BOARD_INK; ctx.font = '300 40px Fraunces, Georgia, serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = BOARD_INK; ctx.font = '300 40px Marcellus, Georgia, serif'; ctx.textAlign = 'left';
       ctx.fillText(opts.title, 60, 112);
     }
     if (opts.subtitle) {
-      ctx.fillStyle = MUTED; ctx.font = '14px "IBM Plex Mono", Menlo, monospace';
+      ctx.fillStyle = MUTED; ctx.font = '14px "Anek Latin", Menlo, sans-serif';
       ctx.fillText(opts.subtitle, 60, 140);
     }
     var footerY = H - 36;
     ctx.fillStyle = FAINT; ctx.fillRect(60, H - 64, W - 120, 1);
-    ctx.fillStyle = MUTED; ctx.font = '12px "IBM Plex Mono", Menlo, monospace'; ctx.textAlign = 'left';
+    ctx.fillStyle = MUTED; ctx.font = '12px "Anek Latin", Menlo, sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('The Enterprise AI Operating System  ·  sunilprakash.com/enterprise-ai', 60, footerY);
     return { canvas: canvas, ctx: ctx, footerY: footerY, W: W, H: H, colors: { board: BOARD, ink: BOARD_INK, gold: GOLD, muted: MUTED, faint: FAINT } };
   }

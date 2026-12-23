@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regenerate favicons and touch icons from static/img/logo-ink.svg on a paper background.
+// Regenerate favicons and touch icons from static/img/logo-ink.svg on white.
 const sharp = require('sharp');
 const fs = require('fs');
 const path = require('path');
@@ -8,7 +8,7 @@ const svg = fs.readFileSync(path.join(ROOT, 'static/img/logo-ink.svg'));
 async function icon(size, out, pad = 0.08) {
   const inner = Math.round(size * (1 - pad * 2));
   const logo = await sharp(svg).resize(inner, inner).png().toBuffer();
-  await sharp({ create: { width: size, height: size, channels: 4, background: '#f5f1e8' } })
+  await sharp({ create: { width: size, height: size, channels: 4, background: '#ffffff' } })
     .composite([{ input: logo, left: Math.round(size * pad), top: Math.round(size * pad) }])
     .png().toFile(path.join(ROOT, 'static/img', out));
   console.log('wrote', out);

@@ -32,7 +32,7 @@ const BASE_PATH = '/enterprise-ai';
 const SITE_URL = 'https://sunilprakash.com/enterprise-ai';
 const SITE_CONFIG_PATH = path.join(ROOT, 'site.config.json');
 const DIAGRAM_DIR = path.join(ROOT, 'static', 'diagrams');
-const DIAGRAM_THEME = 'paper-v3';
+const DIAGRAM_THEME = 'river-v1';
 
 // ─── Site Config (book switch) ─────────────────────────────────────────────
 
@@ -333,6 +333,38 @@ const DISCIPLINES = [
   { key: 'organize', number: 6, name: 'Organize', question: 'Who owns AI, and how does adoption spread?' },
   { key: 'sustain',  number: 7, name: 'Sustain',  question: 'What survives the next model cycle?' },
 ];
+// Each discipline is a real place on the Roman aqueduct of Nîmes, from the spring to the city.
+// Sources for the captions are listed on the sources page.
+const PLACES = {
+  diagnose: {
+    alt: 'A Roman engineer kneels at a clear spring and holds a glass of its water up to the light.',
+    caption: 'The water came from a spring near Uzès. Everything after it depended on that first choice.',
+  },
+  prepare: {
+    alt: 'Masons lay a stone channel in a long trench. Further on it is covered with slabs and earth.',
+    caption: 'Most of the route is a covered channel below the ground. Nobody sees it, and nothing works without it.',
+  },
+  govern: {
+    alt: 'A keeper raises a sluice gate, so that part of the water leaves the basin by a side channel.',
+    caption: 'At Uzès, gates in a basin could send the water back to the river Alzon, so the channel could be repaired.',
+  },
+  design: {
+    alt: 'The great bridge being built. A new arch rests on a wooden frame while a treadwheel crane lifts a block.',
+    caption: 'The Pont du Gard carries the channel over the river Gardon. The stones left sticking out held the wooden frames.',
+  },
+  operate: {
+    alt: 'Water runs out of a tunnel. An inspector reads its depth on a rod and a boy writes the reading down.',
+    caption: 'Past the bridge come the tunnels near Sernhac. On part of the route the channel falls only 7 millimetres in 100 metres.',
+  },
+  organize: {
+    alt: 'A round stone basin takes in the water and shares it out through a row of round holes.',
+    caption: 'In Nîmes, a round basin shared the water out through ten openings, to fountains, baths and houses.',
+  },
+  sustain: {
+    alt: 'A worker with a lamp scrapes thick lime from the walls of the covered channel.',
+    caption: 'Workers crawled along the channel to clean its walls. Near the bridge, lime still built up to almost half a metre on each side.',
+  },
+};
 const GROUPS = [
   { key: 'start',     name: 'Start here' },
   { key: 'proof',     name: 'Proof' },
@@ -565,7 +597,7 @@ function generateLlmsTxt(nav, pages) {
   lines.push(`Start by role: ${url('reading-paths')}`);
   lines.push('');
   for (const d of nav.disciplines) {
-    lines.push(`## ${pad2(d.number)} ${d.name}: ${d.question}`);
+    lines.push(`## ${d.name}: ${d.question}`);
     lines.push(`- Hub: ${url(d.path)}`);
     for (const p of d.pages) lines.push(`- ${p.title}: ${url(p.path)}${p.dek ? ' : ' + p.dek : ''}`);
     lines.push('');
@@ -577,7 +609,7 @@ function generateLlmsTxt(nav, pages) {
     lines.push('');
   }
   lines.push('## Author');
-  lines.push('Sunil Prakash, https://sunilprakash.com, sunil@sunilprakash.com. Related: Agent Engineering Lab https://agenticlab.sunilprakash.com, Agent Identity Protocol https://sunilprakash.com/aip/');
+  lines.push('Sunil Prakash, https://sunilprakash.com. Contact: https://www.linkedin.com/in/sunilprakash. Related: Agent Engineering Lab https://agenticlab.sunilprakash.com, Agent Identity Protocol https://sunilprakash.com/aip/');
   return lines.join('\n') + '\n';
 }
 
@@ -625,119 +657,87 @@ function generate404(common) {
   return renderTemplate(layout, data);
 }
 
-// ─── OG Image Generation ──────────────────────────────────────────────────
+// ─── Sharing pictures ──────────────────────────────────────────────────────
 
 const OG_W = 1200;
 const OG_H = 630;
-const OG_PAPER = '#f5f1e8';
-const OG_INK = '#16130e';
-const OG_BRONZE = '#7a5c1e';
-const OG_MUTED = '#7d766a';
-const OG_RULE = '#d9d2c3';
+const OG_PICTURES = path.join(ROOT, 'static', 'aqueduct');
+const OG_INK = '#0b2321';
+const OG_SOFT = '#445957';
+const OG_RIVER = '#1d675f';
+const OG_BED = '#dde7e6';
 
-function wrapTitle(title, maxChars, maxLines) {
-  const words = String(title).split(' ');
+// Letters are drawn as shapes taken from Marcellus (scripts/make-outlines.py), so the
+// cards come out the same on a laptop and on the build server, whatever fonts they have.
+const MARCELLUS = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'marcellus-outlines.json'), 'utf-8'));
+
+function setLine(text, size) {
+  const scale = size / MARCELLUS.unitsPerEm;
+  let x = 0;
+  let shapes = '';
+  const chars = [...String(text)];
+  chars.forEach((char, i) => {
+    const letter = MARCELLUS.letters[char];
+    if (!letter) throw new Error(`Sharing picture for "${text}": no letter shape for "${char}". Add it in scripts/make-outlines.py.`);
+    if (letter[1]) shapes += `<path transform="translate(${(x * scale).toFixed(2)} 0) scale(${scale.toFixed(5)} ${(-scale).toFixed(5)})" d="${letter[1]}"/>`;
+    x += letter[0] + (MARCELLUS.kerning[char + chars[i + 1]] || 0);
+  });
+  return { width: x * scale, shapes };
+}
+
+// Break text into lines that fit, and return it as SVG with the height it takes.
+function setText(text, { size, color, width, x, y, leading = 1.12 }) {
   const lines = [];
-  let cur = '';
-  for (const w of words) {
-    const t = cur ? `${cur} ${w}` : w;
-    if (t.length > maxChars && cur) { lines.push(cur); cur = w; } else cur = t;
-    if (lines.length === maxLines) { cur = ''; break; }
+  let current = '';
+  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+    const next = current ? `${current} ${word}` : word;
+    if (current && setLine(next, size).width > width) { lines.push(current); current = word; } else current = next;
   }
-  if (cur && lines.length < maxLines) lines.push(cur);
-  if (!lines.length) lines.push(String(title).substring(0, maxChars));
-  return lines;
+  lines.push(current);
+  const step = size * leading;
+  const svg = lines.map((l, i) => `<g transform="translate(${x} ${(y + size * 0.78 + i * step).toFixed(1)})">${setLine(l, size).shapes}</g>`).join('');
+  return { svg: `<g fill="${color}">${svg}</g>`, height: size * 0.78 + (lines.length - 1) * step };
 }
 
-function ogFrame(inner) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_W}" height="${OG_H}" viewBox="0 0 ${OG_W} ${OG_H}">
-  <rect width="${OG_W}" height="${OG_H}" fill="${OG_PAPER}"/>
-  <rect x="0" y="0" width="${OG_W}" height="10" fill="${OG_BRONZE}"/>
-  <line x1="72" y1="548" x2="1128" y2="548" stroke="${OG_RULE}" stroke-width="1"/>
-  <text x="72" y="582" font-family="'Courier New', Courier, monospace" font-size="15" fill="${OG_MUTED}" letter-spacing="1">THE ENTERPRISE AI OPERATING SYSTEM  ·  sunilprakash.com/enterprise-ai</text>
-  ${inner}
-</svg>`;
-}
-
-function buildOgSvg({ title, label, sub }) {
-  const lines = wrapTitle(title, 30, 2);
-  const size = lines.length > 1 ? 56 : 64;
-  const lh = Math.round(size * 1.15);
-  const subLines = sub ? wrapTitle(sub, 78, 2) : [];
-  const startY = (subLines.length ? 270 : 300) - Math.round(((lines.length - 1) * lh) / 2);
-  const subSvg = subLines.map((l, i) => `<text x="72" y="${startY + (lines.length - 1) * lh + 52 + i * 30}" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="${OG_MUTED}">${escHtml(l)}</text>`).join('\n  ');
-  const titleLines = lines.map((line, i) =>
-    `<text x="72" y="${startY + i * lh}" font-family="Georgia, 'Times New Roman', serif" font-size="${size}" font-weight="400" fill="${OG_INK}">${escHtml(line)}</text>`
-  ).join('\n  ');
-  const labelText = label ? `<text x="72" y="${startY - size - 18}" font-family="'Courier New', Courier, monospace" font-size="16" fill="${OG_BRONZE}" letter-spacing="3">${escHtml(String(label).toUpperCase())}</text>` : '';
-  return ogFrame(`${labelText}\n  ${titleLines}\n  ${subSvg}`);
-}
-
-function buildDefaultOgSvg() {
-  return ogFrame(`
-  <text x="72" y="180" font-family="'Courier New', Courier, monospace" font-size="16" fill="${OG_BRONZE}" letter-spacing="3">THE MANAGEMENT SYSTEM FOR ENTERPRISE AI</text>
-  <text x="72" y="270" font-family="Georgia, 'Times New Roman', serif" font-size="72" fill="${OG_INK}">The Enterprise AI</text>
-  <text x="72" y="356" font-family="Georgia, 'Times New Roman', serif" font-size="72" fill="${OG_INK}">Operating System</text>
-  <text x="72" y="430" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="${OG_MUTED}">Seven disciplines. An executive summary on every page. Diagnostics and proof.</text>`);
-}
-
-async function ensureDefaultOgImage(ogDistDir) {
-  const dest = path.join(ogDistDir, 'default.png');
-  const staticSrc = path.join(ROOT, 'static', 'og', 'default.png');
-
-  // Generate from SVG using sharp
-  if (sharp) {
-    try {
-      await sharp(Buffer.from(buildDefaultOgSvg())).png().toFile(dest);
-      return;
-    } catch (err) {
-      console.warn(`  WARN: Could not generate default.png via sharp: ${err.message}`);
-    }
-  }
-
-  // Last resort: write a 1x1 transparent PNG so the file always exists
-  const minimalPng = Buffer.from(
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
-    'base64'
-  );
-  fs.writeFileSync(dest, minimalPng);
+// A discipline page shows its own place on the aqueduct and how far along the water is.
+// Every other page shows the bridge.
+async function ogCard({ title, line, discipline }) {
+  const x = 64;
+  const picture = discipline
+    ? { input: await sharp(path.join(OG_PICTURES, `${discipline.key}.webp`)).resize(660, 440).png().toBuffer(), left: OG_W - 668, top: 128 }
+    : { input: await sharp(path.join(OG_PICTURES, 'hero-wide.webp')).resize(OG_W, 400).png().toBuffer(), left: 0, top: OG_H - 400 };
+  const width = discipline ? 470 : 640;
+  const size = title.length > 44 ? 46 : title.length > 24 ? 54 : 68;
+  const lineWidth = discipline ? 430 : 560;
+  const measure = setText(title, { size, width, x, y: 0 }).height + 34 + setText(line, { size: 26, width: lineWidth, x, y: 0, leading: 1.3 }).height;
+  const top = discipline ? Math.max(70, (OG_H - 40 - measure) / 2) : 64;
+  const heading = setText(title, { size, color: OG_INK, width, x, y: top });
+  const sub = setText(line, { size: 26, color: OG_SOFT, width: lineWidth, x, y: top + heading.height + 34, leading: 1.3 });
+  const water = discipline
+    ? `<rect width="${OG_W}" height="14" fill="${OG_BED}"/><rect width="${Math.round(OG_W * discipline.number / DISCIPLINES.length)}" height="14" fill="${OG_RIVER}"/>${setText('The Enterprise AI Operating System', { size: 23, color: OG_RIVER, width: 480, x, y: OG_H - 64 }).svg}`
+    : '';
+  const words = `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_W}" height="${OG_H}">${water}${heading.svg}${sub.svg}</svg>`;
+  return sharp({ create: { width: OG_W, height: OG_H, channels: 3, background: '#ffffff' } })
+    .composite([picture, { input: Buffer.from(words), left: 0, top: 0 }])
+    .png({ palette: true, quality: 90, effort: 7 })
+    .toBuffer();
 }
 
 async function generateOGImages(pages) {
-  const ogDistDir = path.join(DIST_DIR, 'og');
-  fs.mkdirSync(ogDistDir, { recursive: true });
-
-  // Always produce default.png first
-  await ensureDefaultOgImage(ogDistDir);
-
-  if (!sharp) {
-    console.warn('  WARN: sharp not available — copying default.png for all OG images');
-    for (const page of pages) {
-      const dest = path.join(ogDistDir, `${page.meta.slug}.png`);
-      fs.copyFileSync(path.join(ogDistDir, 'default.png'), dest);
-    }
-    console.log(`  OG images: ${pages.length} fallback copies written`);
-    return;
-  }
-
-  const defaultPng = path.join(ogDistDir, 'default.png');
-
-  const tasks = pages.map(async (page) => {
-    const dest = path.join(ogDistDir, `${page.meta.slug}.png`);
-    try {
-      const d = DISCIPLINES.find(x => x.key === page.meta.discipline);
-      const g = GROUPS.find(x => x.key === page.meta.group);
-      const label = page.meta.hub ? `Discipline ${pad2(d.number)}` : d ? `${pad2(d.number)} · ${d.name}` : g ? g.name : '';
-      const sub = page.meta.hub ? page.meta.question : (page.meta.dek || page.meta.og_description || '');
-      const svg = page.meta.slug === 'homepage' ? buildDefaultOgSvg() : buildOgSvg({ title: page.meta.og_title || page.meta.title, label, sub });
-      await sharp(Buffer.from(svg)).png().toFile(dest);
-    } catch (err) {
-      console.warn(`  WARN: OG image failed for "${page.meta.slug}": ${err.message}`);
-      try { fs.copyFileSync(defaultPng, dest); } catch (_) {}
-    }
-  });
-
-  await Promise.all(tasks);
+  if (!sharp) throw new Error('sharp is not installed, so the sharing pictures cannot be made. Run npm ci.');
+  const dir = path.join(DIST_DIR, 'og');
+  fs.mkdirSync(dir, { recursive: true });
+  const cover = await ogCard({ title: 'The Enterprise AI Operating System', line: 'Seven disciplines, from the spring to the city' });
+  fs.writeFileSync(path.join(dir, 'default.png'), cover);
+  await Promise.all(pages.map(async ({ meta }) => {
+    const discipline = DISCIPLINES.find(d => d.key === meta.discipline);
+    const card = meta.slug === 'homepage' ? cover : await ogCard({
+      title: meta.og_title || meta.title,
+      line: discipline ? discipline.question : 'The Enterprise AI Operating System',
+      discipline,
+    });
+    fs.writeFileSync(path.join(dir, `${meta.slug}.png`), card);
+  }));
   console.log(`  Generated: og/ (${pages.length} image(s))`);
 }
 
@@ -794,7 +794,7 @@ function renderBreadcrumb(meta, nav, d) {
   const home = `<a href="${BASE_PATH}/">Operating System</a>`;
   if (d) {
     const hub = nav.disciplines.find(x => x.key === d.key);
-    return `${home}<span class="sep">/</span><a href="${BASE_PATH}/${hub.path}/">${pad2(d.number)} ${d.name}</a><span class="sep">/</span><span>${escHtml(meta.title)}</span>`;
+    return `${home}<span class="sep">/</span><a href="${BASE_PATH}/${hub.path}/">${d.name}</a>`;
   }
   const g = GROUPS.find(x => x.key === meta.group);
   return `${home}<span class="sep">/</span><span>${g ? g.name : ''}</span>`;
@@ -832,11 +832,20 @@ function renderFooterLists(nav) {
   const li = (href, text) => `<li><a href="${BASE_PATH}/${href}">${escHtml(text)}</a></li>`;
   const group = key => (nav.groups.find(g => g.key === key) || { pages: [] }).pages;
   return {
-    footerDisciplines: nav.disciplines.map(d => li(d.path + '/', `${pad2(d.number)} ${d.name}`)).join(''),
-    footerStart: [li('', 'Cover'), li('framework/', 'The operating system on one page'), li('reading-paths/', 'Start by role'), li('assessment/tool/', 'Readiness Diagnostic')].join(''),
+    footerDisciplines: nav.disciplines.map(d => li(d.path + '/', d.name)).join(''),
+    footerStart: [li('', 'Overview'), li('framework/', 'The operating system on one page'), li('reading-paths/', 'Start by role'), li('assessment/tool/', 'Readiness Diagnostic')].join(''),
     footerProof: group('proof').map(p => li(p.path + '/', p.title)).join(''),
     footerReference: group('reference').map(p => li(p.path + '/', p.title)).join(''),
   };
+}
+
+// The cover's walk from the spring to the city. js/pages/way.js draws the channel between the pictures.
+function renderPlaces() {
+  const items = DISCIPLINES.map(d => {
+    const { alt, caption } = PLACES[d.key];
+    return `<li><a href="${BASE_PATH}/${d.key}/"><img src="${BASE_PATH}/static/aqueduct/${d.key}.webp" alt="${escHtml(alt)}" loading="lazy" width="1200" height="800"><b>${escHtml(d.name)}</b><span>${escHtml(d.question)}</span></a><p>${escHtml(caption)}</p></li>`;
+  });
+  return `<ol class="way">${items.join('')}</ol>`;
 }
 
 function renderBookStrip(meta, cfg) {
@@ -855,7 +864,7 @@ function renderHubBits(page, nav, pagesBySlug, cfg) {
   const card = (p, i, label) => {
     const src = pagesBySlug[p.slug];
     const rt = src ? readingTime(src.body) : '';
-    return `<a class="card" href="${BASE_PATH}/${p.path}/"><span class="n">${label || pad2(i + 1)}</span><div><h3>${escHtml(p.title)}</h3>${p.dek ? `<p>${escHtml(p.dek)}</p>` : ''}</div><span class="rt">${rt}</span></a>`;
+    return `<a class="card" href="${BASE_PATH}/${p.path}/"><div><h3>${escHtml(p.title)}</h3>${p.dek ? `<p>${escHtml(p.dek)}</p>` : ''}</div><span class="rt">${rt}</span></a>`;
   };
   const readPages = disc.pages.filter(p => !p.tool);
   const toolPages = disc.pages.filter(p => p.tool);
@@ -866,7 +875,7 @@ function renderHubBits(page, nav, pagesBySlug, cfg) {
     .map(p => card({ path: p.outputPath, title: p.meta.title, dek: p.meta.dek, slug: p.meta.slug }, 0, 'Proof')).join('');
   const nextD = DISCIPLINES[(d.number) % DISCIPLINES.length];
   const nextDisc = nav.disciplines.find(x => x.key === nextD.key);
-  const nextDiscipline = `<h2 class="section-h">Next discipline</h2><a href="${BASE_PATH}/${nextDisc.path}/">${pad2(nextD.number)} ${nextD.name}<span class="q">${escHtml(nextD.question)}</span></a>`;
+  const nextDiscipline = `<h2 class="section-h">Next discipline</h2><a href="${BASE_PATH}/${nextDisc.path}/">${nextD.name}<span class="q">${escHtml(nextD.question)}</span></a>`;
   return { hubDecisions, hubPages, hubTools, hubProof, nextDiscipline };
 }
 
@@ -893,6 +902,8 @@ function pageData(page, nav, cfg, pagesBySlug, contentHtml, layoutName, common) 
       ? `<header class="page-header"><h1>${escHtml(meta.title)}</h1>${meta.dek ? `<p class="dek">${escHtml(meta.dek)}</p>` : ''}<div class="page-actions"><span class="meta">${readingTime(page.body)}</span><div class="share"><button type="button" class="share-btn" aria-haspopup="true" aria-expanded="false">Share</button><div class="share-menu"></div></div><button type="button" class="print-btn">Print brief</button></div></header>`
       : '',
     disciplineKey: d ? d.key : (meta.group || ''),
+    placeAlt: d ? PLACES[d.key].alt : '',
+    placeCaption: d ? PLACES[d.key].caption : '',
     disciplineName: d ? d.name : '',
     disciplineNumber: d ? pad2(d.number) : '',
     disciplineQuestion: d ? d.question : '',
@@ -1010,6 +1021,7 @@ async function build() {
     let contentHtml = marked.parse(body);
     contentHtml = convertMdLinks(contentHtml, activePages);
     contentHtml = convertTaskCheckboxes(contentHtml);
+    if (layoutName === 'cover') contentHtml = contentHtml.replace('<!-- seven places -->', renderPlaces);
 
     const data = pageData(page, nav, cfg, pagesBySlug, contentHtml, layoutName, common);
     const html = renderTemplate(layout, data);
@@ -1061,7 +1073,7 @@ async function build() {
   if (errors > 0) process.exitCode = 1;
 }
 
-module.exports = { renderTemplate, parseFrontmatter, buildNavigation, neighbours, computeOutputPath, loadSiteConfig, DISCIPLINES, GROUPS, build, diagramHash, extractMermaidBlocks, normalizeMermaid, DIAGRAM_DIR };
+module.exports = { PLACES, renderTemplate, parseFrontmatter, buildNavigation, neighbours, computeOutputPath, loadSiteConfig, DISCIPLINES, GROUPS, build, diagramHash, extractMermaidBlocks, normalizeMermaid, DIAGRAM_DIR };
 
 if (require.main === module) {
   build().catch(err => {

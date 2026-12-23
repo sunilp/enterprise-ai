@@ -35,10 +35,10 @@ graph TB
     SOA -->|"state updates, completed tasks"| SOR
     SOA -->|"results, confirmations"| SOE
 
-    style SOR fill:#1a1a2e,color:#e0e0e0,stroke:#4a90d9
-    style SOE fill:#16213e,color:#e0e0e0,stroke:#4a90d9
-    style SOI fill:#0f3460,color:#e0e0e0,stroke:#7ab3e0
-    style SOA fill:#1a1a2e,color:#e0e0e0,stroke:#e07a5f
+    style SOR fill:#151e1d,color:#e0e0e0,stroke:#259d90
+    style SOE fill:#0e2623,color:#e0e0e0,stroke:#259d90
+    style SOI fill:#0b3a35,color:#e0e0e0,stroke:#32c0b1
+    style SOA fill:#151e1d,color:#e0e0e0,stroke:#e07a5f
 ```
 
 The flow reads as: records feed intelligence, engagement surfaces intelligence to users, action closes the loop back into records. The control boundary runs across all four. A gap in any connection is where value leaks.

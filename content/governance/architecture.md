@@ -73,9 +73,9 @@ graph TD
     Technical -->|Feedback & Alerts| Process
     Process -->|Policy Gaps & Exceptions| Policy
 
-    style Policy fill:#1a1a2e,color:#e0e0e0,stroke:#4a90d9
-    style Process fill:#16213e,color:#e0e0e0,stroke:#4a90d9
-    style Technical fill:#0f3460,color:#e0e0e0,stroke:#4a90d9
+    style Policy fill:#151e1d,color:#e0e0e0,stroke:#259d90
+    style Process fill:#0e2623,color:#e0e0e0,stroke:#259d90
+    style Technical fill:#0b3a35,color:#e0e0e0,stroke:#259d90
 ```
 
 ### Layer 1: Policy

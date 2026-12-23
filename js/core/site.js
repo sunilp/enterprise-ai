@@ -66,13 +66,13 @@
         startOnLoad: false,
         theme: 'base',
         themeVariables: {
-          primaryColor: '#fbf9f4',
-          primaryTextColor: '#16130e',
-          primaryBorderColor: '#7a5c1e',
-          lineColor: '#7d766a',
-          secondaryColor: '#ece6d8',
-          tertiaryColor: '#f5f1e8',
-          fontFamily: 'IBM Plex Sans, system-ui, sans-serif',
+          primaryColor: '#ffffff',
+          primaryTextColor: '#0b2321',
+          primaryBorderColor: '#1d675f',
+          lineColor: '#445957',
+          secondaryColor: '#dde7e6',
+          tertiaryColor: '#f2f5f4',
+          fontFamily: 'Anek Latin, system-ui, sans-serif',
           fontSize: '14px'
         }
       });

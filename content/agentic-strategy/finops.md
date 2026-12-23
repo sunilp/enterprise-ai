@@ -121,7 +121,7 @@ flowchart TD
     O --> E[Enforce\nRuntime caps,\napproval gates\nfor expensive paths]
     E --> M
 
-    style M fill:#3a4a5a,color:#fff
+    style M fill:#3a4c4a,color:#fff
     style A fill:#3a5a4a,color:#fff
     style O fill:#5a4a3a,color:#fff
     style E fill:#5a3a4a,color:#fff
