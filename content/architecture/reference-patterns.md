@@ -29,7 +29,7 @@ Copilots, suggestions, drafting assistance. The human decides; the AI recommends
 
 **Control requirements:** Basic access control and usage monitoring are sufficient. Output quality sampling -- periodic human review of AI-generated content -- catches systematic errors before they propagate. Input filtering for PII and sensitive data applies, but full inline policy enforcement at every inference call is not required.
 
-**Governance:** Lightweight approval process. Standard acceptable use policy covering what data can be submitted and what outputs can be shared externally. No use-case-specific risk assessment required for standard deployments.
+**Governance:** Lightweight approval process. Standard acceptable use policy covering what data can be submitted and what outputs can be shared externally. For standard deployments a short self-assessment is enough. An assistant that works with customer data is a different case: give it a risk level first, because the data can put it in the highest one.
 
 **Maturity required:** Level 1-2. This pattern can be deployed without a mature control architecture, which is why it is the right starting point for most enterprises. The absence of autonomy limits the blast radius of control gaps.
 
@@ -107,3 +107,7 @@ AI recommends; human approves. Required by regulatory mandate or professional li
 ---
 
 Most enterprises should have all four patterns operating simultaneously. The architectural mistake is treating all AI deployments as if they require the same controls. The organizational mistake is deploying agentic patterns before the control architecture exists to support them.
+
+**Ask for:** a list of your AI systems with the pattern and the risk level of each one.
+
+**For your team:** [step 4 of the governance guide](https://agenticlab.sunilprakash.com/governance/04-tier-every-system/) on the Agentic Lab gives every system its risk level. The pattern [Workflow First](https://agenticlab.sunilprakash.com/patterns/workflow-first/) shows when a fixed workflow is enough and an agent is not needed.

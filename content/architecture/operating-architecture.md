@@ -21,6 +21,8 @@ For structural model options -- centralized, hub-and-spoke, federated -- see [St
 
 ## Five Team Functions
 
+Four of the five are teams. The fifth, incident ownership, runs across all four.
+
 ### Platform Team
 
 The platform team builds and maintains shared infrastructure: model services, orchestration frameworks, the control plane, and the developer surfaces that domain teams use to build on top of them. Its job is to function as an internal product team, not an internal services team. The distinction matters. A services team responds to tickets. A product team ships capabilities that reduce what domain teams have to build themselves.
@@ -73,18 +75,27 @@ The absence of pre-defined incident ownership does not mean incidents are handle
 
 ## Decision Ownership
 
-RACI for key decisions across the five functions. R = Responsible, A = Accountable, C = Consulted, I = Informed.
+RACI for key decisions across the four teams and the CAIO. R = Responsible, A = Accountable, C = Consulted, I = Informed.
 
 | Decision | Platform Team | Domain AI Team | Governance | Production Support | CAIO |
 |---|:---:|:---:|:---:|:---:|:---:|
-| Model deployment to production | C | R | A | I | I |
+| Model deployment to production, high risk | C | R | A | I | I |
+| Model deployment to production, low risk | C | R/A | I | I | -- |
 | Data access for new use case | I | R | A | -- | I |
 | Incident response (Sev 1-2) | C | I | I | R | A |
 | Policy exception request | -- | R | A | -- | I |
-| New vendor/model procurement | C | R | A | -- | A |
+| New vendor/model procurement | C | R | C | -- | A |
 | Production SLA definition | A | C | I | R | I |
 
-Two patterns in this table deserve attention. First, the governance function holds Accountability on every decision that touches risk or standards. Accountability sits in governance, not in the teams doing the work. This is intentional. Domain teams own responsibility for execution; governance owns accountability for compliance. Second, the CAIO holds Accountability on incident response for Sev 1-2. Senior incidents require executive ownership, not because the CAIO manages the response, but because consequences at that severity require someone with organizational authority to make decisions and absorb accountability for them.
+Two patterns in this table deserve attention. First, every decision has exactly one accountable name. Governance holds it where the risk is high, and for data access and policy exceptions. Low-risk releases stay with the domain team, because the governance function is not a gate. Second, the CAIO holds Accountability on incident response for Sev 1-2. Senior incidents require executive ownership, not because the CAIO manages the response, but because consequences at that severity require someone with organizational authority to make decisions and absorb accountability for them.
+
+This is the short version. The framework linked below goes further: four risk levels with a named approver for each, a second signature where the risk is high, and AI Operations accountable for the incident response itself, while this table asks who answers for the consequences.
+
+---
+
+**Ask for:** a list with one accountable name for each decision. The open AI Governance Framework has one to start from: [who approves what](https://github.com/sunilp/ai-governance-framework/blob/main/framework/operating-model/roles-responsibilities.md#approvals-by-tier).
+
+**For your team:** [step 8 of the governance guide](https://agenticlab.sunilprakash.com/governance/08-owners-and-decision-rights/) on the Agentic Lab names the owners and their decision rights.
 
 ---
 

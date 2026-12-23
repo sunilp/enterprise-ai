@@ -17,8 +17,6 @@ A layered view of AI architecture is not an academic exercise. It is the basis f
 
 The capability stack is a capital allocation framework. Each layer requires investment. Skipping a layer does not save money -- it creates hidden costs that surface as incidents, rework, and regulatory exposure.
 
-<div id="capability-stack-interactive" class="interactive-mount content-wide"></div>
-
 ---
 
 ## The Seven Layers
@@ -131,6 +129,8 @@ A well-functioning data foundation for AI requires: data that is accessible wher
 
 The most common architectural mistake is treating data as an AI project input rather than as infrastructure. Each AI use case then builds its own data preparation layer, which means fragmentation compounds over time and the underlying quality problems are never resolved.
 
+**Who owns it:** the CDO organization and the domain data teams, together.
+
 For a comprehensive treatment of enterprise data architecture including data products, mesh patterns, quality frameworks, and platform design, see [Enterprise Data Architecture](https://sunilprakash.com/enterprise-data-architecture/).
 
 ---
@@ -182,3 +182,5 @@ The dangerous pattern is reversing this: building commodity infrastructure (expe
 ---
 
 Investment decisions made without this stack view consistently misallocate capital toward visible layers (applications, models) and away from foundational ones (data, control plane, knowledge). The applications stop working when the foundation degrades. The costs are just deferred, not avoided.
+
+**Ask for:** one page that shows all seven layers, and for each one the owner, build or buy, and its share of the money.

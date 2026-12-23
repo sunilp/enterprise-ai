@@ -196,7 +196,7 @@ test('a number in a chart or a list stands beside its own name in the text', () 
     }
     for (const [, name, value] of html.matchAll(/<h3>([^<,]+), (\d+%)<\/h3>/g)) assert.ok(together(name, [value], md), `${at}: the text does not say ${value} for "${name}"`);
     for (const [part] of source.matchAll(/<section[\s\S]*?<\/section>/g)) assert.ok(new Set([...part.matchAll(/\[\[bars (\S+) ?([\d.]*)\s*\|([^\]]*)/g)].map(m => +m[2] || Math.max(...m[3].match(/= [\d.-]+/g).map(v => +v.slice(2).split('-').pop())))).size <= 1, `${at}: bars side by side need one scale`);
-    const limits = t => ranges(t).toLowerCase().replace(/\b(above|over|more than)\b/g, '>').replace(/\b(below|under|fewer than|less than)\b/g, '<');
+    const limits = t => ranges(t).toLowerCase().replace(/\b(\d+) in 100\b/g, '$1%').replace(/\b(above|over|more than)\b/g, '>').replace(/\b(below|under|fewer than|less than)\b/g, '<');
     const say = limits(html.replace(/<(figcaption|cite|small)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' '));
     for (const [limit] of say.matchAll(/(?:[<>]|grew by) \d[\d.]*%?/g)) assert.ok(new RegExp(`${limit.replace('.', '\\.')}(?![\\d%]|\\.\\d)`).test(limits(md)), `${at}: the text does not say "${limit}"`);
     for (const [, name, say] of (at === MILES ? html.replace(/<ol class="miles">[\s\S]*?<\/ol>/, '') : html).matchAll(/<li><b>([^<]+)<\/b><span>([^<]*\d[^<]*)<\/span>/g)) {
@@ -259,7 +259,7 @@ test('every number and every old story on show has its source', () => {
   const all = fs.readFileSync(path.join(ROOT, 'content', 'sources.md'), 'utf-8').split('\n'), books = all.filter(l => /^\d+\. /.test(l));
   for (const at of told()) {
     const { html, source } = readPicturePage(at), md = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8');
-    const [body, list] = md.replace(/^---[\s\S]*?\n---\n/, '').split(/^## Sources$/m), text = digits(body), claims = claimsOf(text);
+    const [body, list] = md.replace(/^---[\s\S]*?\n---\n/, '').split(/^## Sources$/m), text = digits(body.replace(/#[0-9a-f]{6}\b/gi, ' ')), claims = claimsOf(text); // colours of a diagram are not numbers
     const named = (line, who) => line.includes(who) || (who === 'BCG' && line.includes('Boston Consulting Group'));
     for (const [part] of html.matchAll(/<section[\s\S]*?<\/section>/g)) {
       const plainPart = part.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/&amp;/g, '&'), seen = plainPart.replace(/<[^>]+>/g, ' ');
@@ -277,12 +277,18 @@ test('every number and every old story on show has its source', () => {
       }
       const [, who, year, count] = credit.match(/^(?:[^:]+: )?([A-Z][\w& ]+), (20\d\d)(?:, (?:survey|study) of (?:more than )?([\d,]+) .+)?$/) || assert.fail(`${at}: "${credit}" does not say who and when`);
       assert.ok(list.split('\n').some(l => named(l, who) && l.includes(year) && (!count || (figure(count, l) && [l, ...all.filter(x => named(x, who) && figure(count, x))].some(x => credit.split(count)[1].split(/\W+/).filter(w => w.length > 4).every(w => x.toLowerCase().includes(w.toLowerCase())))))), `${at}: "${credit}" is not in the source list of the page`);
+      // a year named beside the number stands beside it in the text too
+      for (const y of seen.replace(credit, '').match(/\b20\d\d\b/g) || []) for (const f of figures) assert.ok(text.split('\n').some(l => figure(f, l) && l.replace(/\([^()]*, 20\d\d\)/g, '').includes(y)), `${at}: the text does not say ${y} beside ${f}`); // the year in a credit does not count
       for (const f of figures) assert.ok(claims.some(c => c.by === `${who}, ${year}` && figure(f, c.said)), `${at}: the text does not give ${f} to ${who}, ${year}`);
     }
     // any other figure on show is in the text too
     const shown = html.replace(/<(svg|small)[\s\S]*?<\/\1>/g, ' ').replace(/<(figcaption|p)\b[^>]*>(?:(?!<\/\1>)[\s\S])*<cite>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
     for (const [n] of digits(shown).matchAll(/\$?\d[\d.,]*\d|\d/g)) if (n !== '100') assert.ok(figure(n, text), `${at}: ${n} is not in the text`);
-    assert.deepEqual([...source.matchAll(/\[\[dots (\d+)/g)].map(m => m[1]), [...source.matchAll(/<b>(\d+) in 100<\/b>/g)].map(m => m[1]), `${at}: the dots and the numbers beside them, in order`);
+    // a length of time or way on show stands in the text with its unit
+    for (const [, n, unit] of digits(shown).matchAll(/\b(\d[\d,]*) (hours|days|weeks|months|years|feet|miles)\b/g)) assert.ok(new RegExp(`(?<![\\d.,])${n}[- ]${unit.slice(0, -1)}`).test(text), `${at}: the text does not say ${n} ${unit}`);
+    // both ends of a range
+    for (const [, a, z, unit] of digits(shown).matchAll(/\b(\d+) to (\d+) (hours|days|weeks|months|years|feet|miles)\b/g)) assert.ok(new RegExp(`(?<![\\d.,])${a}(?:[- ]to[- ]|[-–])${z}[- ]${unit.slice(0, -1)}`).test(text), `${at}: the text does not say ${a} to ${z} ${unit}`);
+    assert.deepEqual([...source.matchAll(/\[\[dots (\d+)/g)].map(m => m[1]), [...source.matchAll(/<b>(?:Over )?(\d+) in 100<\/b>/g)].map(m => m[1]), `${at}: the dots and the numbers beside them, in order`);
     // an old story names the passage, and the sources page lists that passage
     for (const [, , story] of html.replace(/<li\b[\s\S]*?<\/li>/g, ' ').matchAll(/<(figcaption|p)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
       if (!/\bAD \d|\b(Frontinus|Pliny|Vitruvius|Rome|Romans?|Nicomedia)\b/.test(story)) continue;
@@ -296,4 +302,71 @@ test('every number and every old story on show has its source', () => {
       }
     }
   }
+});
+
+test('every decision in the table of owners has exactly one accountable name', () => {
+  const md = fs.readFileSync(path.join(ROOT, 'content/architecture/operating-architecture.md'), 'utf-8');
+  const rows = md.split(/^## Decision Ownership$/m)[1].split(/^## /m)[0].split('\n').filter(l => /^\s*\|/.test(l) && !/^\s*\|(?: Decision |[-:| ]+$)/.test(l));
+  assert.equal(rows.length, 7, 'every decision of the table is checked');
+  for (const r of rows) assert.equal(r.trim().replace(/\|$/, '').split('|').slice(2).filter(c => c.split('/').map(x => x.trim()).includes('A')).length, 1, r);
+});
+
+test('the author of the site is named as the author of the two proposals', () => {
+  const h = page('agentic-strategy/protocol-landscape');
+  for (const name of ['AIP', 'LDP']) assert.ok(new RegExp(`<h3 id="${name.toLowerCase()}-[^"]*">(?:(?!<h[23]\\b)[\\s\\S])*?author of this playbook`).test(h), `${name}: the reader is not told who wrote it`);
+  assert.doesNotMatch(plain(h), /Four protocols have emerged as the foundation|AIP-compatible/);
+});
+
+test('the first look at Protocol Landscape says which standards are shared and whose proposal it names', () => {
+  const at = 'agentic-strategy/protocol-landscape', { html } = readPicturePage(at), md = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8');
+  assert.match(html, /<h2>Two connections have a shared standard<\/h2>/);
+  const shared = [...html.matchAll(/<b>(Agent to \w+)<\/b><span>[^<]*The standard is (\w+)\.<\/span>/g)].map(m => [m[1], m[2]]);
+  assert.deepEqual(shared, [['Agent to tool', 'MCP'], ['Agent to agent', 'A2A']]);
+  for (const [, name] of shared) assert.match(md, new RegExp(`^### ${name}\\b`, 'm'));
+  assert.match(html, /There are several proposals, but no agreed standard yet\. One of them, <a href="https:\/\/sunilprakash\.com\/aip\/">AIP<\/a>, is by the author of this playbook\./);
+  assert.equal((html.match(/\bAIP\b/g) || []).length, 1); assert.doesNotMatch(html, /\bLDP\b/);
+});
+
+test('a page counts what it shows', () => {
+  const li = (html, re) => (html.match(re)[0].match(/<li\b/g) || []).length;
+  for (const [at, thing, n, block] of [
+    ['architecture/capability-stack', /(\d+) layers/g, 7, /<ol class="named seven">[\s\S]*?<\/ol>/], ['architecture/capability-stack', /(\d+) layers/g, 7, /<ol class="pins"[\s\S]*?<\/ol>/],
+    ['architecture/systems-model', /(\d+) systems/g, 4, /<ol class="four even">[\s\S]*?<\/ol>/],
+    ['architecture/control-architecture', /(\d+) (?:controls|questions)/g, 7, /<ul class="checks">[\s\S]*?<\/ul>/],
+    ['architecture/operating-architecture', /(\d+) (?:teams|jobs)/g, 4, /<ol class="four even">[\s\S]*?<\/ol>/]]) {
+    const { html, lede } = readPicturePage(at), said = [...digits(`${lede} ${html.replace(/<[^>]+>/g, ' ')}`).matchAll(thing)].map(m => +m[1]);
+    assert.ok(said.length, `${at}: counts nothing`); assert.deepEqual([...new Set(said)], [n], at); assert.equal(li(html, block), n, at);
+  }
+});
+
+test('no page shows a build or buy share that nobody measured', () => {
+  assert.doesNotMatch(page('architecture/capability-stack'), /capability-stack-interactive|js\/pages\/capability-stack/);
+  assert.ok(!fs.existsSync(path.join(ROOT, 'js/pages/capability-stack.js')));
+  assert.doesNotMatch(plain(page('architecture/capability-stack')), /\d+ ?(?:%|percent|in 100) (?:build|buy|built|bought)/i);
+  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'content/architecture/systems-model.md'), 'utf-8'), /largest part of most budgets/);
+});
+
+test('the names on the Design pages are the names of the text, in its order', () => {
+  const md = at => fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8'), names = (at, re) => [...readPicturePage(at).html.matchAll(re)].map(m => m[1].replace(/&amp;/g, '&'));
+  const same = (at, shown, heads, n) => { assert.equal(shown.length, n, `${at}: ${shown}`); assert.equal(heads.length, n, `${at}: ${heads}`); shown.forEach((x, i) => assert.ok(new RegExp(`\\b${x.replace(/s$/, '')}s?\\b`, 'i').test(heads[i]), `${at}: "${x}" stands where the text has "${heads[i]}"`)); };
+  const heads = (at, re) => [...md(at).matchAll(re)].map(m => m[1]), list = (at, cls) => readPicturePage(at).html.match(new RegExp(`<(ol|ul) class="${cls}">[\\s\\S]*?</\\1>`))[0], bold = part => [...part.matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]);
+  let at = 'architecture/capability-stack'; same(at, bold(list(at, 'named seven')), heads(at, /^## Layer \d: (.+)$/gm), 7);
+  at = 'architecture/control-architecture'; same(at, names(at, /\?<span>([^<]+)<\/span><\/li>/g), heads(at, /^### (.+)$/gm), 7);
+  at = 'architecture/reference-patterns'; same(at, bold(list(at, 'three two')), heads(at, /^### (.+)$/gm), 4);
+  at = 'architecture/operating-architecture'; same(at, bold(list(at, 'four even')), heads(at, /^### (.+)$/gm).slice(0, 4).map(h => h.replace('Domain AI Teams', 'Domain Teams')), 4);
+  at = 'architecture/systems-model'; assert.deepEqual(bold(list(at, 'four even')), ['Record', 'Intelligence', 'Engagement', 'Action'], `${at}: the order of the buildings in the drawing`); assert.deepEqual(heads(at, /^### System of (.+)$/gm).sort(), ['Action', 'Engagement', 'Intelligence', 'Record']);
+});
+
+test('a link that names a step of the guide opens that step, and one of the framework opens the framework', () => {
+  let steps = 0;
+  for (const at of told()) for (const [, to, inner] of readPicturePage(at).html.matchAll(/<a\b[^>]*?href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const say = inner.replace(/<[^>]+>/g, ''), n = say.match(/\bstep (\d+)$/)?.[1], guide = to.match(/agenticlab\.sunilprakash\.com\/governance\/(\d\d)-/)?.[1];
+    if (n || guide) { steps++; assert.equal(+n, +guide, `${at}: "${say}" opens ${to}`); }
+    const BLOB = 'https://github.com/sunilp/ai-governance-framework/blob/main/';
+    const file = { 'Who approves what': 'framework/operating-model/roles-responsibilities.md#approvals-by-tier', 'Contract clauses for AI vendors': 'framework/compliance/ai-procurement-clauses.md', 'AI policy template': 'templates/ai-policy.md', 'Quarterly report for the board': 'templates/board-ai-risk-report.md' }[say];
+    assert.equal(!!file, to.startsWith('https://github.com/sunilp/ai-governance-framework/blob'), `${at}: ${say}`); if (file) assert.equal(to, BLOB + file, `${at}: "${say}"`);
+    const GUIDE = { 2: 'mandate-and-one-page-policy', 4: 'tier-every-system', 8: 'owners-and-decision-rights', 9: 'gates-between-idea-and-production', 10: 'evidence-that-blocks-releases', 18: 'agents-identity-and-bounded-authority' };
+    if (guide) assert.equal(to, `https://agenticlab.sunilprakash.com/governance/${guide}-${GUIDE[+guide]}/`, `${at}: "${say}"`);
+  }
+  assert.ok(steps >= 6);
 });

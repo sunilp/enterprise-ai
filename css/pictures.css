@@ -50,9 +50,10 @@
 .three span { display:block; font-size:18px; line-height:1.45; margin-top:8px; max-width:32ch }
 .three.two span { max-width:46ch }
 .three .best b { color:var(--river) }
-.opening .three+figcaption { margin-top:22px }
+.opening :is(.three,.named,.four)+figcaption { margin-top:22px }
 .build a { color:var(--river) }
-.build .three a { display:block; width:fit-content; padding:5px 0; font-size:17px; line-height:1.4 }
+.build .three a, .go { display:block; width:fit-content; padding:5px 0; font-size:17px; line-height:1.4 }
+.go { font-family:"Anek Latin","Anek Local",system-ui,sans-serif }
 .build .three span+a { margin-top:12px }
 @media screen and (min-width:821px) { .build .three span { min-height:2.9em } } /* the links start on one line */
 
@@ -106,6 +107,7 @@
 .checks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(28px,4.6vw,76px) }
 .checks li { font:400 clamp(22px,1.95vw,30px)/1.2 Marcellus,"Marcellus Local",Georgia,serif; padding:18px 0 18px 46px; border-top:1px solid var(--line); position:relative }
 .checks li::before { content:""; position:absolute; left:2px; top:calc(18px + .6em - 11px); width:22px; height:22px; border:2px solid var(--river) }
+.checks span { display:block; font:400 17px/1.4 "Anek Latin","Anek Local",system-ui,sans-serif; color:var(--soft); margin-top:4px }
 .checks.steps { counter-reset:step }
 .checks.steps li { counter-increment:step }
 .checks.steps li::before { content:counter(step); border:0; width:auto; height:auto; top:18px; color:var(--river) }
@@ -137,6 +139,7 @@
 .named li::before { position:absolute; left:0; top:0 }
 .named b { display:block; font:400 clamp(22px,1.95vw,30px)/1.15 Marcellus,"Marcellus Local",Georgia,serif }
 .named span { display:block; font-size:18px; line-height:1.4; margin-top:4px }
+@media screen and (min-width:1001px) { .named.seven { grid-template-columns:repeat(4,minmax(0,1fr)) } }
 
 /* Five small drawings in a row */
 .risks { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 clamp(14px,1.8vw,30px) }

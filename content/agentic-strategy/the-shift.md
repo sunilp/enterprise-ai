@@ -79,7 +79,7 @@ Agents are not a future-state curiosity. They are already generating enterprise 
 
 - Agents were hardly spoken of in 2024. They account for about **17% of total AI value** reported by companies in 2025 and are expected to reach **29% by 2028** (BCG, 2025). That value goes to the organizations that deploy agents with the control architecture to sustain them.
 - **23% of respondents** say their organization is scaling an agentic AI system in at least one business function (McKinsey, 2025).
-- But only **11% are actively using agentic systems in production**, against 38% piloting and 30% still exploring (Deloitte, 2025). The gap between piloting and operating tells you how many agent projects are stalled.
+- But only **11% are actively using agentic systems in production**, against 38% piloting and 30% still exploring (Deloitte, 2025). More than three times as many are piloting as are operating.
 - **Gartner predicts that over 40% of agentic AI projects will be cancelled by the end of 2027**, citing escalating costs, unclear business value and inadequate risk controls (Gartner, 2025).
 
 The window between early mover advantage and commodity availability is narrow. But shipping something broken does not help you.
@@ -143,6 +143,8 @@ The right question is: "What workflows, if redesigned around agent capabilities,
 That is a different analysis. It requires understanding what agents are good at (dynamic task execution, parallel processing, tireless execution of well-defined steps), what they are bad at (novel judgment, ethical nuance, stakeholder relationships), and where the combination of human and agent produces something neither could achieve alone.
 
 That is the analysis your leadership team should be doing now.
+
+**For your team:** [step 18 of the governance guide](https://agenticlab.sunilprakash.com/governance/18-agents-identity-and-bounded-authority/) on the Agentic Lab gives agents an identity and bounded authority.
 
 The architectural consequence of this shift is that the runtime around the model, the harness, becomes the platform. The model is interchangeable. The harness is where identity, policy, tools, memory, and oversight live. For a longer treatment, see [The Model Is Not the Product. The Harness Is.](https://sunilprakash.com/writing/harness-is-the-platform/) and the Field Note [Anthropic just told you the harness is the product](https://agenticlab.sunilprakash.com/field-notes/003-anthropic-told-you-harness-is-product/).
 

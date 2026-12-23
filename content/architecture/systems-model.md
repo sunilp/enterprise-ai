@@ -90,10 +90,10 @@ The flow reads as: records feed intelligence, engagement surfaces intelligence t
 :::warning
 **Where the real architecture problem lives**
 
-Most enterprise AI investment concentrates in the System of Intelligence. New models, better embeddings, more sophisticated RAG pipelines. That investment is necessary but not sufficient. Value is realized only when intelligence connects to Systems of Engagement and Action, grounded in a System of Record that can support it. The architecture challenge is integration, not intelligence. You do not have an AI problem. You have a systems integration problem with an AI component inside it.
+Most of the attention goes to the System of Intelligence. New models, better embeddings, more sophisticated RAG pipelines. That work is necessary but not sufficient. Value is realized only when intelligence connects to Systems of Engagement and Action, grounded in a System of Record that can support it. The architecture challenge is integration, not intelligence. You do not have an AI problem. You have a systems integration problem with an AI component inside it.
 :::
 
-The implication is budget and team structure. Organizations that treat AI architecture as a model selection exercise will underfund the data engineering, API development, engagement design, and governance work that integration actually requires. Model selection is the smallest part of the work and the largest part of most budgets.
+The implication is budget and team structure. Organizations that treat AI architecture as a model selection exercise will underfund the data engineering, API development, engagement design, and governance work that integration actually requires. Model selection is the smallest part of the work, and it gets most of the attention.
 
 ---
 
@@ -112,3 +112,5 @@ If you expect your underlying model infrastructure to change significantly in th
 Organizations that build tight integrations without documenting the coupling inherit technical debt that compounds. Every model upgrade, vendor switch, or ERP migration becomes a coordinated project across four systems instead of an isolated change in one.
 
 The systems model exists to make those choices visible before they are made by accident.
+
+**Ask:** if we change the AI model next year, what else has to change?

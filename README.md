@@ -12,7 +12,7 @@ Seven disciplines (Diagnose, Prepare, Govern, Design, Operate, Organize, Sustain
 - `pictures/<path>.html` tells a page in pictures first. The markdown in `content/` stays the whole text and is folded underneath. See the top of `lib/pictures.js` for how to write one.
 - `layouts/` cover, hub, standard, pictured, tool, showcase, book. `partials/` head, nav, strip, footer, summary-box, newsletter-cta, book-strip.
 - `css/` site.css (fonts, tokens, layout, blocks, page types), pictures.css, print.css.
-- `js/core/` site.js, nav.js, share.js, mail.js, tool.js, folds.js. `js/pages/` homepage, way, framework, capability-stack. `js/tools/` readiness.
+- `js/core/` site.js, nav.js, share.js, mail.js, tool.js, folds.js. `js/pages/` homepage, way, framework. `js/tools/` readiness.
 - `build.js` generator; `site.config.json` holds the book switch (`{ "book": { "enabled": false } }`).
 - `scripts/` check-no-book.sh (content gate), snap.sh (screenshots), make-icons.js, make-outlines.py (letter shapes for the sharing pictures), migrate-frontmatter.js, apply-patches.js.
 

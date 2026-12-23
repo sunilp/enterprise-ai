@@ -1,0 +1,18 @@
+---
+lede: Rules on paper stop nothing. Seven controls have to work while the AI runs, so that one mistake stays small.
+folds:
+  introduction: What this page covers, and what the governance pages cover.
+  seven-control-domains: Each control in detail, with what goes wrong without it.
+  the-granularity-tradeoff: How fine the controls should be, and what that costs.
+---
+<section class="in opening"><figure>[[pic control-break | A long water line with stone basins at even distances crosses open country. One piece between two basins has broken. A man has already shut the gate above it, so only a puddle is left, and two workmen arrive with a new piece. The basins on both sides are still full. | first]]
+</figure>
+<p class="under-line">Vitruvius advised a basin every 24,000 feet, on the level stretches of a water line. A break then does not ruin the whole work, and the place is easy to find. <cite>Vitruvius, The Ten Books on Architecture, book 8, chapter 6</cite></p></section>
+
+<section class="in idea"><h2>Seven questions to put to your team</h2><ul class="checks"><li>Who is acting?<span>Identity</span></li><li>What may it do?<span>Entitlements</span></li><li>What did it do, and with which data?<span>Audit</span></li><li>What is stopped on the way in and out?<span>Policy enforcement</span></li><li>Who can stop it?<span>Human override</span></li><li>What do we keep, and for how long?<span>Retention</span></li><li>Has it changed since launch?<span>Observability</span></li></ul></section>
+
+<section class="in pictalk"><figure>[[pic control-drift | A stone cistern whose water has sunk far below the old lines on the wall. A keeper kneels at the edge with a lamp and a measuring rod. Two colleagues walk past and notice nothing.]]</figure><div><h2>AI gets worse without an error</h2><p>The system still runs, so few people look. Meanwhile the answers can slip over months.</p><p>Have the quality measured too. Otherwise your customers find out first.</p></div></section>
+
+<section class="in ask"><p>How tight should the limits be? Look at what a failure would cost.</p><ul><li><b>An agent that can change your systems</b>Limits for each action, and a record of each one.</li><li><b>A tool that only reads internal documents</b>Broader limits will do, unless it sees customer data.</li></ul></section>
+
+<section class="in pictalk build"><figure>[[pic control-show | A record hall with a long wall full of small writing tablets. A clerk has picked out a single one and lays it on a table in front of two officials.]]</figure><div><h2>Ask for one decision</h2><p>Pick one thing your AI decided last week. Who or what decided it, with which data, and who could have stopped it?</p><p><a class="go" href="https://agenticlab.sunilprakash.com/architecture/">For your team: the blueprints</a></p></div></section>

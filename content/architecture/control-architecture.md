@@ -119,6 +119,10 @@ The right point on this spectrum depends on the risk profile of the workload. Ag
 
 Calibrate granularity to the consequence of a control failure, not to the cost of the control itself.
 
+**Ask for:** one decision your AI made last week, and who or what made it, with which data, and who could have stopped it.
+
+**For your team:** the [architecture blueprints](https://agenticlab.sunilprakash.com/architecture/) on the Agentic Lab show how these controls are built.
+
 ---
 
 For the policy and process layers that the control architecture enforces, see [Governance Architecture](../governance/architecture.md).
