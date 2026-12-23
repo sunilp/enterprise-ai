@@ -101,23 +101,32 @@ test('pictures are light, each used, and carry their true size', () => {
 });
 
 test('every number and every old story on show has its source', () => {
-  const sources = page('sources');
+  const books = fs.readFileSync(path.join(ROOT, 'content', 'sources.md'), 'utf-8').split('\n').filter(l => /^\d+\. /.test(l));
   for (const at of told()) {
     const { html, source } = readPicturePage(at), md = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8');
-    const [text, list] = md.split(/^## Sources$/m);
-    // who said it, in which year, and how many were asked: all three have to be in the page's own source list or text
-    const credits = [...html.matchAll(/<small>([^<]*)<\/small>/g)].map(m => m[1].replace(/&amp;/g, '&'));
-    for (const credit of credits) {
+    const [text, list] = md.replace(/^---[\s\S]*?\n---\n/, '').split(/^## Sources$/m);
+    // the text says "39% of ... (McKinsey, 2025)": each claim there ends with who said it
+    const claims = [...text.matchAll(/([^()\n]*(?:\([^()]*\)[^()\n]*)*?)\(([A-Z][^(),]+), (20\d\d)\)/g)].map(([, said, who, year]) => ({ said, by: `${who}, ${year}` }));
+    const named = (line, who) => line.includes(who) || (who === 'BCG' && line.includes('Boston Consulting Group'));
+    for (const [part] of html.matchAll(/<section[\s\S]*?<\/section>/g)) {
+      const plainPart = part.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/&amp;/g, '&');
+      const figures = [...plainPart.matchAll(/<b>(\d+) in 100<\/b>/g)].map(m => `${m[1]}%`).concat(plainPart.match(/\$[\d.]+ (?:trillion|billion)/g) || []);
+      const credit = plainPart.match(/<small>([^<]*)<\/small>/)?.[1];
+      if (figures.length) assert.ok(credit, `${at}: ${figures} without a source`);
+      if (!credit) continue;
       const [, who, year, count] = credit.match(/^(?:[^:]+: )?([A-Z][\w& ]+), (20\d\d)(?:, (?:survey|study) of (?:more than )?([\d,]+) .+)?$/) || assert.fail(`${at}: "${credit}" does not say who and when`);
-      const line = list.split('\n').find(l => (l.includes(who) || (who === 'BCG' && l.includes('Boston Consulting Group'))) && l.includes(year) && (!count || l.includes(count) || text.includes(count)));
-      assert.ok(line, `${at}: "${credit}" is not in the sources of the page`);
+      assert.ok(list.split('\n').some(l => named(l, who) && l.includes(year) && (!count || l.includes(` ${count} `))), `${at}: "${credit}" is not in the source list of the page`);
+      for (const f of figures) assert.ok(claims.some(c => c.by === `${who}, ${year}` && ` ${c.said}`.includes(` ${f}`)), `${at}: the text does not give ${f} to ${who}, ${year}`);
     }
-    for (const [stat] of html.matchAll(/<section class="in stat[\s\S]*?<\/section>/g)) assert.match(stat, /<small>/, `${at}: a number without its source`);
-    if (/\$[\d.]+ (?:trillion|billion)/.test(html)) assert.match(html.match(/<section class="in opening"[\s\S]*?<\/section>/)[0], /<small>/, `${at}: a sum without its source`);
-    // the figures themselves come from the text
+    // any other figure on show is in the text too
     const shown = html.replace(/<(svg|small)[\s\S]*?<\/\1>/g, ' ').replace(/<figcaption>[\s\S]*?<\/figcaption>/g, ' ').replace(/<[^>]+>/g, ' ');
     for (const [n] of shown.matchAll(/\$?\d[\d.,]*\d|\d/g)) if (n !== '100') assert.ok(new RegExp(`(^|[^\\d.])${n.replace(/[$.]/g, '\\$&')}(?![\\d]|\\.\\d)`).test(text), `${at}: ${n} is not in the text`);
-    for (const [, n] of source.matchAll(/\[\[dots (\d+)/g)) assert.ok(html.includes(`<b>${n} in 100</b>`), `${at}: ${n} dots, but another number beside them`);
-    for (const who of ['Frontinus', 'Pliny', 'Vitruvius', 'Nicomedia']) if (html.includes(who)) assert.ok(sources.includes(who), `${at}: ${who} is not on the sources page`);
+    assert.deepEqual([...source.matchAll(/\[\[dots (\d+)/g)].map(m => m[1]), [...source.matchAll(/<b>(\d+) in 100<\/b>/g)].map(m => m[1]), `${at}: the dots and the numbers beside them, in order`);
+    // an old story names the passage, and the sources page lists that passage
+    for (const [, story] of html.matchAll(/<figcaption>([\s\S]*?)<\/figcaption>/g)) {
+      if (!/\bAD \d/.test(story)) continue;
+      const [, author, work, book, kind, n] = story.match(/<cite>(\w+), ([^,<]+), (?:book (\d+), )?(section|letter) (\d+)<\/cite>/) || assert.fail(`${at}: an old story without its passage`);
+      assert.ok(books.some(l => l.includes(author) && l.includes(work) && (!book || l.includes(`Book ${book}`)) && new RegExp(`${kind}s? [^.]*\\b${n}\\b`).test(l)), `${at}: ${author}, ${kind} ${n} is not on the sources page`);
+    }
   }
 });

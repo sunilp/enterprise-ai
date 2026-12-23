@@ -20,7 +20,10 @@
     if (!part) return;
     part.open = true;
     target.scrollIntoView();
-    part.querySelector('summary').focus({ preventScroll: true }); // the next Tab goes on from here
+    // the next Tab goes on from here: the part's own line, or the heading further down in it
+    var spot = target.closest('summary') || target;
+    if (spot === target && target.tabIndex < 0) target.tabIndex = -1;
+    spot.focus({ preventScroll: true });
   }
   window.addEventListener('hashchange', openLinked);
   // a second press on the same link does not change the address, so listen for the press too
