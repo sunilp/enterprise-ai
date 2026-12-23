@@ -17,8 +17,6 @@ A layered view of AI architecture is not an academic exercise. It is the basis f
 
 The capability stack is a capital allocation framework. Each layer requires investment. Skipping a layer does not save money -- it creates hidden costs that surface as incidents, rework, and regulatory exposure.
 
-<div id="capability-stack-interactive" class="interactive-mount content-wide"></div>
-
 ---
 
 ## The Seven Layers
@@ -182,3 +180,5 @@ The dangerous pattern is reversing this: building commodity infrastructure (expe
 ---
 
 Investment decisions made without this stack view consistently misallocate capital toward visible layers (applications, models) and away from foundational ones (data, control plane, knowledge). The applications stop working when the foundation degrades. The costs are just deferred, not avoided.
+
+**Ask for:** one page that shows all seven layers, and for each one the owner, build or buy, and its share of the money.
