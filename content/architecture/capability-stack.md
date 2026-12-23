@@ -129,6 +129,8 @@ A well-functioning data foundation for AI requires: data that is accessible wher
 
 The most common architectural mistake is treating data as an AI project input rather than as infrastructure. Each AI use case then builds its own data preparation layer, which means fragmentation compounds over time and the underlying quality problems are never resolved.
 
+**Who owns it:** the CDO organization and the domain data teams, together.
+
 For a comprehensive treatment of enterprise data architecture including data products, mesh patterns, quality frameworks, and platform design, see [Enterprise Data Architecture](https://sunilprakash.com/enterprise-data-architecture/).
 
 ---

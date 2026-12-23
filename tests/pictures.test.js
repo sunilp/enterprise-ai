@@ -196,7 +196,7 @@ test('a number in a chart or a list stands beside its own name in the text', () 
     }
     for (const [, name, value] of html.matchAll(/<h3>([^<,]+), (\d+%)<\/h3>/g)) assert.ok(together(name, [value], md), `${at}: the text does not say ${value} for "${name}"`);
     for (const [part] of source.matchAll(/<section[\s\S]*?<\/section>/g)) assert.ok(new Set([...part.matchAll(/\[\[bars (\S+) ?([\d.]*)\s*\|([^\]]*)/g)].map(m => +m[2] || Math.max(...m[3].match(/= [\d.-]+/g).map(v => +v.slice(2).split('-').pop())))).size <= 1, `${at}: bars side by side need one scale`);
-    const limits = t => ranges(t).toLowerCase().replace(/\b(above|over|more than)\b/g, '>').replace(/\b(below|under|fewer than|less than)\b/g, '<');
+    const limits = t => ranges(t).toLowerCase().replace(/\b(\d+) in 100\b/g, '$1%').replace(/\b(above|over|more than)\b/g, '>').replace(/\b(below|under|fewer than|less than)\b/g, '<');
     const say = limits(html.replace(/<(figcaption|cite|small)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' '));
     for (const [limit] of say.matchAll(/(?:[<>]|grew by) \d[\d.]*%?/g)) assert.ok(new RegExp(`${limit.replace('.', '\\.')}(?![\\d%]|\\.\\d)`).test(limits(md)), `${at}: the text does not say "${limit}"`);
     for (const [, name, say] of (at === MILES ? html.replace(/<ol class="miles">[\s\S]*?<\/ol>/, '') : html).matchAll(/<li><b>([^<]+)<\/b><span>([^<]*\d[^<]*)<\/span>/g)) {
@@ -278,7 +278,7 @@ test('every number and every old story on show has its source', () => {
       const [, who, year, count] = credit.match(/^(?:[^:]+: )?([A-Z][\w& ]+), (20\d\d)(?:, (?:survey|study) of (?:more than )?([\d,]+) .+)?$/) || assert.fail(`${at}: "${credit}" does not say who and when`);
       assert.ok(list.split('\n').some(l => named(l, who) && l.includes(year) && (!count || (figure(count, l) && [l, ...all.filter(x => named(x, who) && figure(count, x))].some(x => credit.split(count)[1].split(/\W+/).filter(w => w.length > 4).every(w => x.toLowerCase().includes(w.toLowerCase())))))), `${at}: "${credit}" is not in the source list of the page`);
       // a year named beside the number stands beside it in the text too
-      for (const y of seen.replace(credit, '').match(/\b20\d\d\b/g) || []) for (const f of figures) assert.ok(text.split('\n').some(l => figure(f, l) && l.includes(y)), `${at}: the text does not say ${y} beside ${f}`);
+      for (const y of seen.replace(credit, '').match(/\b20\d\d\b/g) || []) for (const f of figures) assert.ok(text.split('\n').some(l => figure(f, l) && l.replace(/\([^()]*, 20\d\d\)/g, '').includes(y)), `${at}: the text does not say ${y} beside ${f}`); // the year in a credit does not count
       for (const f of figures) assert.ok(claims.some(c => c.by === `${who}, ${year}` && figure(f, c.said)), `${at}: the text does not give ${f} to ${who}, ${year}`);
     }
     // any other figure on show is in the text too
@@ -286,7 +286,9 @@ test('every number and every old story on show has its source', () => {
     for (const [n] of digits(shown).matchAll(/\$?\d[\d.,]*\d|\d/g)) if (n !== '100') assert.ok(figure(n, text), `${at}: ${n} is not in the text`);
     // a length of time or way on show stands in the text with its unit
     for (const [, n, unit] of digits(shown).matchAll(/\b(\d[\d,]*) (hours|days|weeks|months|years|feet|miles)\b/g)) assert.ok(new RegExp(`(?<![\\d.,])${n}[- ]${unit.slice(0, -1)}`).test(text), `${at}: the text does not say ${n} ${unit}`);
-    assert.deepEqual([...source.matchAll(/\[\[dots (\d+)/g)].map(m => m[1]), [...source.matchAll(/<b>(\d+) in 100<\/b>/g)].map(m => m[1]), `${at}: the dots and the numbers beside them, in order`);
+    // both ends of a range
+    for (const [, a, z, unit] of digits(shown).matchAll(/\b(\d+) to (\d+) (hours|days|weeks|months|years|feet|miles)\b/g)) assert.ok(new RegExp(`(?<![\\d.,])${a}(?:[- ]to[- ]|[-–])${z}[- ]${unit.slice(0, -1)}`).test(text), `${at}: the text does not say ${a} to ${z} ${unit}`);
+    assert.deepEqual([...source.matchAll(/\[\[dots (\d+)/g)].map(m => m[1]), [...source.matchAll(/<b>(?:Over )?(\d+) in 100<\/b>/g)].map(m => m[1]), `${at}: the dots and the numbers beside them, in order`);
     // an old story names the passage, and the sources page lists that passage
     for (const [, , story] of html.replace(/<li\b[\s\S]*?<\/li>/g, ' ').matchAll(/<(figcaption|p)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
       if (!/\bAD \d|\b(Frontinus|Pliny|Vitruvius|Rome|Romans?|Nicomedia)\b/.test(story)) continue;
