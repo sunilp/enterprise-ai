@@ -9,9 +9,10 @@ Seven disciplines (Diagnose, Prepare, Govern, Design, Operate, Organize, Sustain
 - `content/` markdown pages. Each page carries `discipline:` (one of the seven keys) or `group:` (start | proof | reference), `order:`, `dek:`, and `summary: {decide, cost, metric}`.
 - `content/disciplines/<key>.md` hub pages (`layout: hub`, `permalink: <key>`).
 - `content/index.md` the cover (`layout: cover`).
-- `layouts/` cover, hub, standard, tool, showcase, book. `partials/` head, nav, strip, footer, summary-box, newsletter-cta, book-strip.
-- `css/` site.css (fonts, tokens, layout, blocks, page types), print.css.
-- `js/core/` site.js, nav.js, share.js, mail.js, tool.js. `js/pages/` homepage, way, framework, capability-stack. `js/tools/` readiness.
+- `pictures/<path>.html` tells a page in pictures first. The markdown in `content/` stays the whole text and is folded underneath. See the top of `lib/pictures.js` for how to write one.
+- `layouts/` cover, hub, standard, pictured, tool, showcase, book. `partials/` head, nav, strip, footer, summary-box, newsletter-cta, book-strip.
+- `css/` site.css (fonts, tokens, layout, blocks, page types), pictures.css, print.css.
+- `js/core/` site.js, nav.js, share.js, mail.js, tool.js, folds.js. `js/pages/` homepage, way, framework, capability-stack. `js/tools/` readiness.
 - `build.js` generator; `site.config.json` holds the book switch (`{ "book": { "enabled": false } }`).
 - `scripts/` check-no-book.sh (content gate), snap.sh (screenshots), make-icons.js, make-outlines.py (letter shapes for the sharing pictures), migrate-frontmatter.js, apply-patches.js.
 
@@ -33,6 +34,8 @@ Plain voice, no em dashes, no unsourced numbers, no employer names. Structure-on
 ## Design
 
 The site is drawn after the Roman aqueduct of Nîmes. Each discipline is a real place between the spring and the city, and `PLACES` in `build.js` holds its description and caption. Every fact in a caption is listed on the sources page.
+
+A page told in pictures shows one idea per drawing and at most 330 words before the full text. A number on show carries its source beside it, and an old story is only told when its text is listed on the sources page.
 
 White ground, ink `#0b2321`, one river green `#1d675f`, pale stone, and a gold accent `#e3b45c` only inside dark panels. Marcellus for titles, Anek Latin for everything else, both served from `fonts/`. On the cover the channel between the pictures fills as you scroll. It is full from the start under reduced motion.
 

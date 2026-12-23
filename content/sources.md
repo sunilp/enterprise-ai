@@ -204,6 +204,13 @@ The pictures compare the seven disciplines with seven places on the Roman aquedu
 52. Wikipedia. [Pont du Gard](https://en.wikipedia.org/wiki/Pont_du_Gard). The 35 kilometres below ground, the stones left out to hold the frames, the tunnels near Sernhac, the fall of 7 millimetres in 100 metres between the bridge and St Bonnet, and the workers who crawled along the channel to clean it.
 53. Wikipedia. [Castellum divisorium de Nîmes](https://fr.wikipedia.org/wiki/Castellum_divisorium_de_N%C3%AEmes), in French. The round basin and its ten openings.
 
+### Old Stories on the Pages Told in Pictures
+
+Some pages open with a story from the Roman water supply. Each one is in an ancient text, and these are the translations used. The drawings beside them are imagined.
+
+54. Frontinus. [On the Water Supply of Rome](https://homepages.uc.edu/~martinj/Latin/LacusCurtius%20-%20Frontinus%20on%20the%20Water%20Supply%20of%20Rome.txt), section 115. The secret pipes under the pavements, and the businesses they fed.
+55. Pliny the Younger. [Letters to Trajan](https://www.attalus.org/pliny/ep10a.html), Book 10, letters 37 and 38. The two unfinished aqueducts of Nicomedia, the pure spring, the request for an engineer, and the emperor's question of who was to blame. Editions differ on the exact sum of the first aqueduct, so the page says more than three million sesterces.
+
 ## About the Author
 
 [Sunil Prakash](https://sunilprakash.com) is an AI and data platform leader with experience building enterprise AI programs, governance frameworks, and agent infrastructure. His research on multi-agent systems includes the [LLM Delegate Protocol](https://arxiv.org/abs/2603.08852) (LDP) for agent identity and governance, and [Deliberative Collective Intelligence](https://arxiv.org/abs/2603.11781) (DCI) for structured multi-agent reasoning.

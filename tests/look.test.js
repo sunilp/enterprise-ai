@@ -115,3 +115,11 @@ test('no timeline carries a "today" line, which would only be right on the day i
     if (/class="today"/.test(svg)) assert.match(svg, /\.today\{display:none/, f);
   }
 });
+
+test('no page uses an id twice, and every arrow finds its arrowhead', () => {
+  for (const f of walk(DIST).filter(x => x.endsWith('.html'))) {
+    const h = read(f), ids = [...h.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual([...new Set(ids.filter((x, i) => ids.indexOf(x) !== i))], [], rel(f));
+    for (const [, id] of h.matchAll(/url\(#([^)"']+)\)/g)) assert.ok(ids.includes(id), `${rel(f)}: nothing called ${id}`);
+  }
+});

@@ -11,6 +11,7 @@ const path = require('path');
 const crypto = require('crypto');
 const YAML = require('yaml');
 const { marked } = require('marked');
+const { foldParts, readPicturePage } = require('./lib/pictures.js');
 
 // sharp is optional — OG generation degrades gracefully if unavailable
 let sharp = null;
@@ -306,6 +307,9 @@ function inlineDiagram(hash) {
   const idMatch = svg.match(/<svg[^>]*\sid="([^"]+)"/);
   const newId = 'diagram-' + hash;
   if (idMatch) svg = svg.split(idMatch[1]).join(newId);
+  svg = svg.replace(/\sid="node-undefined"/g, ''); // timelines give every box this same empty name
+  // boxes and arrows carry short ids of their own ("L-A-B-0") that repeat from diagram to diagram
+  svg = svg.replace(/(\sid="|url\(#)([\w-]+)/g, (all, before, id) => id.startsWith(newId) ? all : `${before}${newId}-${id}`);
   svg = svg.replace(/<svg([^>]*)>/, (all, attrs) => {
     let a = attrs.replace(/\s(width|height|style)="[^"]*"/g, '') + diagramSize(attrs);
     if (!/\sid="/.test(a)) a += ` id="${newId}"`;
@@ -1016,6 +1020,10 @@ async function build() {
       }
     }
 
+    // A page with a file in pictures/ is told in pictures, with its text folded below
+    const told = readPicturePage(page.outputPath, BASE_PATH);
+    if (told) layoutName = 'pictured';
+
     const layoutPath = path.join(LAYOUTS_DIR, `${layoutName}.html`);
     if (!fs.existsSync(layoutPath)) {
       console.error(`  ERROR: Layout "${layoutName}" not found, skipping ${page.filePath}`);
@@ -1032,8 +1040,10 @@ async function build() {
     contentHtml = convertMdLinks(contentHtml, activePages);
     contentHtml = convertTaskCheckboxes(contentHtml);
     if (layoutName === 'cover') contentHtml = contentHtml.replace('<!-- seven places -->', renderPlaces);
+    if (told) contentHtml = foldParts(contentHtml, told.folds, page.outputPath);
 
     const data = pageData(page, nav, cfg, pagesBySlug, contentHtml, layoutName, common);
+    if (told) Object.assign(data, { pictured: true, lede: told.lede, pictures: told.html });
     const html = renderTemplate(layout, data);
 
     const distPath = computeDistPath(page.outputPath);

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>{{> head}}</head>
+<body class="pictured" data-layout="standard" data-discipline="{{disciplineKey}}" data-page="{{slug}}"{{{hasMermaidAttr}}}>
+<a href="#main-content" class="skip-link">Skip to content</a>
+{{> nav}}
+{{> strip}}
+<main id="main-content">
+<header class="in told-head"><nav class="breadcrumb" aria-label="Breadcrumb">{{{breadcrumb}}}</nav><h1>{{title}}</h1><p class="lede">{{lede}}</p></header>
+{{{pictures}}}
+<div class="in essay full"><aside class="rail" aria-label="In this discipline">{{{rail}}}</aside>
+<article class="article"><div class="full-head"><h2 id="full-text">The full text</h2>
+<div class="page-actions"><span class="meta">{{readingTime}}</span><button type="button" class="open-all">Open all parts</button><div class="share"><button type="button" class="share-btn" aria-haspopup="true" aria-expanded="false">Share</button><div class="share-menu"></div></div><button type="button" class="print-btn">Print as a brief</button></div></div>
+{{> summary-box}}
+{{{content}}}
+{{{related}}}
+{{> book-strip}}
+{{> newsletter-cta}}
+{{{prevNext}}}
+</article></div></main>
+{{> footer}}
+<script src="{{basePath}}/js/core/folds.js"></script>
+</body>
+</html>
