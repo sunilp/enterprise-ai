@@ -319,9 +319,10 @@
   .score b { font-size:14pt } .score strong, .score span, .ask li { font-size:10pt }
   .ask { margin-top:14pt; padding:6mm } .ask p { font-size:15pt }
   .named { gap:3mm; break-inside:avoid } .named b { font-size:12pt } .named span { font-size:10pt }
-  .miles, .risks { break-inside:avoid; gap:0 3mm }
-  .miles::before { top:18mm } .miles b { font-size:11pt; height:18mm; width:20mm } .miles span { font-size:9pt; padding-top:6mm }
-  .risks b { font-size:11pt; margin-top:3pt } .risks span { font-size:9pt; margin-top:2pt }
+  .miles, .risks { break-inside:avoid }
+  .miles li { padding:4pt 0 } .miles b { font-size:12pt; height:15mm } .miles span, .risks span { font-size:10pt } .risks b { font-size:12pt }
+  .idea>h2, .over-line, .idea>figure { break-after:avoid }
+  .four, .named { break-inside:avoid }
   .pins li::before, .named li::before, .miles::before, .miles b, .bars i, .piers, .piers i, .score li, .ask { print-color-adjust:exact; -webkit-print-color-adjust:exact }
   .faults h2 { font-size:15pt }
   .faults p { font-size:11pt; margin-top:5pt }
