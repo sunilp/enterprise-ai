@@ -32,7 +32,7 @@ const BASE_PATH = '/enterprise-ai';
 const SITE_URL = 'https://sunilprakash.com/enterprise-ai';
 const SITE_CONFIG_PATH = path.join(ROOT, 'site.config.json');
 const DIAGRAM_DIR = path.join(ROOT, 'static', 'diagrams');
-const DIAGRAM_THEME = 'river-v1';
+const DIAGRAM_THEME = 'river-v3';
 
 // ─── Site Config (book switch) ─────────────────────────────────────────────
 
@@ -256,7 +256,7 @@ function configureMarked() {
       }
       const lang = /^[\w+-]{1,24}$/.test(token.lang || '') ? token.lang : '';
       const langClass = lang ? ` class="language-${lang}"` : '';
-      return `<pre><code${langClass}>${escHtml(token.text)}</code></pre>\n`;
+      return `<pre tabindex="0"><code${langClass}>${escHtml(token.text)}</code></pre>\n`;
     },
   };
 
@@ -285,6 +285,16 @@ function extractMermaidBlocks(markdown) {
   return out;
 }
 
+// Size a diagram by its letters, not by its width: they show at 17px where there is
+// room, shrink to 12.5px to fit a narrow screen, and past that the figure scrolls.
+// scripts/prerender-mermaid.js records the smallest letter of each as data-letter.
+function diagramSize(attrs) {
+  const wide = parseFloat((attrs.match(/viewBox="\S+ \S+ (\S+)/) || [])[1]);
+  const letter = parseFloat((attrs.match(/data-letter="([\d.]+)"/) || [])[1]);
+  if (!wide || !letter) return '';
+  return ` style="min-width:${Math.ceil(wide * 12.5 / letter)}px;max-width:${Math.round(wide * 17 / letter)}px"`;
+}
+
 // Inline a pre-rendered SVG, made responsive and given a figure wrapper.
 // Mermaid scopes the diagram's own CSS by the svg element id, so the id has to
 // survive; it is renamed to the content hash so two diagrams on one page cannot
@@ -297,7 +307,7 @@ function inlineDiagram(hash) {
   const newId = 'diagram-' + hash;
   if (idMatch) svg = svg.split(idMatch[1]).join(newId);
   svg = svg.replace(/<svg([^>]*)>/, (all, attrs) => {
-    let a = attrs.replace(/\s(width|height)="[^"]*"/g, '');
+    let a = attrs.replace(/\s(width|height|style)="[^"]*"/g, '') + diagramSize(attrs);
     if (!/\sid="/.test(a)) a += ` id="${newId}"`;
     return `<svg${a} class="diagram-svg">`;
   });

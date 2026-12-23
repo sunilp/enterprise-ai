@@ -10,7 +10,6 @@
   var BASE = (window.__BASE_PATH__ || '').replace(/\/$/, '');
 
   function href(p) { return p === '' ? BASE + '/' : BASE + '/' + p + '/'; }
-  function pad2(n) { return String(n).padStart(2, '0'); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
@@ -42,7 +41,7 @@
     html += '<h2 class="foot-h">Disciplines</h2>' + NAV.disciplines.map(function (d) {
       return '<a href="' + href(d.path) + '">' + esc(d.name) + '<span class="q">' + esc(d.question) + '</span></a>';
     }).join('');
-    html += '<h2 class="foot-h">Start here</h2><a href="' + href('') + '">Cover</a><a href="' + href('framework') + '">The operating system on one page</a><a href="' + href('reading-paths') + '">Start by role</a>';
+    html += '<h2 class="foot-h">Start here</h2><a href="' + href('') + '">Overview</a><a href="' + href('framework') + '">The operating system on one page</a><a href="' + href('reading-paths') + '">Start by role</a>';
     if (NAV.tools.length) html += '<h2 class="foot-h">Tools</h2>' + NAV.tools.map(function (t) { return '<a href="' + href(t.path) + '">' + esc(t.title) + '</a>'; }).join('');
     NAV.groups.forEach(function (g) {
       if (g.key === 'start' || !g.pages.length) return;

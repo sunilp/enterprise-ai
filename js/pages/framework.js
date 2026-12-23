@@ -100,71 +100,22 @@
         desc: 'Design the new composition of work before deploying the AI that changes it.' }
     ];
 
-    var width = container.clientWidth;
-    var isMobile = width < 600;
-    var height = isMobile ? principles.length * 100 + 40 : 220;
+    // Narrow screens get the five as a list, wide ones as the drawing; the stylesheet picks.
+    var list = document.createElement('ol');
+    list.className = 'stages principles-list';
+    list.innerHTML = principles.map(function (p) { return '<li><span>' + p.num + '</span><div><h3>' + p.title + '</h3><p>' + p.desc + '</p></div></li>'; }).join('');
+    container.appendChild(list);
 
+    var width = 900, height = 170;
     var svg = d3.select(container)
       .append('svg')
+      .attr('class', 'principles-row')
+      .attr('role', 'img')
+      .attr('aria-label', 'The five principles in order: ' + principles.map(function (p) { return p.title; }).join(', '))
       .attr('viewBox', '0 0 ' + width + ' ' + height)
-      .attr('width', '100%')
-      .style('overflow', 'visible');
+      .attr('width', '100%');
 
-    if (isMobile) {
-      // Vertical layout
-      var yStep = 90;
-      var groups = svg.selectAll('.principle')
-        .data(principles)
-        .enter().append('g')
-        .attr('class', 'principle')
-        .attr('transform', function(d, i) { return 'translate(40,' + (i * yStep + 30) + ')'; })
-        .style('cursor', 'pointer');
-
-      // Connecting lines
-      svg.selectAll('.conn-line')
-        .data(principles.slice(0, -1))
-        .enter().append('line')
-        .attr('x1', 40).attr('x2', 40)
-        .attr('y1', function(d, i) { return i * yStep + 50; })
-        .attr('y2', function(d, i) { return (i + 1) * yStep + 10; })
-        .attr('stroke', 'rgba(43,91,169,0.35)')
-        .attr('stroke-width', 1);
-
-      // Number circles
-      groups.append('circle')
-        .attr('r', 16)
-        .attr('fill', 'rgba(43,91,169,0.08)')
-        .attr('stroke', function(d) { return d.color; })
-        .attr('stroke-width', 1);
-
-      groups.append('text')
-        .attr('text-anchor', 'middle')
-        .attr('dy', '0.35em')
-        .attr('fill', function(d) { return d.color; })
-        .attr('font-family', 'Marcellus, serif')
-        .attr('font-size', '18px')
-        .text(function(d) { return d.num; });
-
-      // Title + description
-      groups.append('text')
-        .attr('x', 30)
-        .attr('dy', '-0.2em')
-        .attr('fill', '#0b2321')
-        .attr('font-family', 'Anek Latin, sans-serif')
-        .attr('font-size', '16px')
-        .attr('font-weight', '500')
-        .text(function(d) { return d.title + ' — ' + d.subtitle; });
-
-      groups.append('text')
-        .attr('x', 30)
-        .attr('dy', '1.2em')
-        .attr('fill', '#445957')
-        .attr('font-family', 'Anek Latin, sans-serif')
-        .attr('font-size', '17px')
-        .text(function(d) { return d.desc.substring(0, 70) + '...'; });
-
-    } else {
-      // Horizontal layout
+    {
       var xStep = (width - 150) / (principles.length - 1);
       var cy = height / 2;
 
@@ -172,7 +123,7 @@
       svg.append('line')
         .attr('x1', 40).attr('x2', width - 40)
         .attr('y1', cy).attr('y2', cy)
-        .attr('stroke', 'rgba(43,91,169,0.25)')
+        .attr('stroke', '#afc6c3')
         .attr('stroke-width', 1);
 
       var groups = svg.selectAll('.principle')
@@ -276,7 +227,7 @@
     var isMobile = width < 600;
 
     // Build HTML-based maturity path
-    container.innerHTML = '<ol class="stages">' + stages.map(function (s) { return '<li class="maturity-stage"><span>' + s.range + '</span><div><h4>' + s.name + '</h4><p>' + s.desc + ' ' + s.focus + '</p></div></li>'; }).join('') + '</ol>';
+    container.innerHTML = '<ol class="stages">' + stages.map(function (s) { return '<li class="maturity-stage"><span>' + s.range + '</span><div><h3>' + s.name + '</h3><p>' + s.desc + ' ' + s.focus + '</p></div></li>'; }).join('') + '</ol>';
     // Animate entry
     if (!prefersReducedMotion) {
       var stageEls = container.querySelectorAll('.maturity-stage');

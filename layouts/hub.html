@@ -5,7 +5,7 @@
 <a href="#main-content" class="skip-link">Skip to content</a>
 {{> nav}}
 {{> strip}}
-<header class="in station"><div><h1>{{title}}</h1><p class="lede">{{disciplineQuestion}}</p></div><figure><img src="{{basePath}}/static/aqueduct/{{disciplineKey}}.webp" alt="{{placeAlt}}"><figcaption>{{placeCaption}}</figcaption></figure></header>
+<header class="in station"><div><h1>{{title}}</h1><p class="lede">{{disciplineQuestion}}</p></div><figure><img src="{{basePath}}/static/aqueduct/{{disciplineKey}}.webp" alt="{{placeAlt}}" width="1200" height="800" fetchpriority="high"><figcaption>{{placeCaption}}</figcaption></figure></header>
 <main id="main-content"><section class="sec white"><div class="in hubtop"><div class="intro">{{{content}}}</div><aside class="hub-decisions"><h2>Decisions to make here</h2>{{{hubDecisions}}}</aside></div></section>
 <section class="sec slate"><div class="in split"><h2>Read</h2><div class="list">{{{hubPages}}}</div></div>
 {{#hubTools}}<div class="in split more-list"><h2>Tools</h2><div class="list">{{{hubTools}}}</div></div>{{/hubTools}}

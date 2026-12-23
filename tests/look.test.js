@@ -87,3 +87,31 @@ test('the numbers told about the aqueduct are listed with their sources', () => 
   const sources = read(path.join(DIST, 'sources', 'index.html'));
   for (const needle of ['pontdugard.fr', 'wikipedia.org/wiki/Pont_du_Gard', 'Castellum_divisorium']) assert.ok(sources.includes(needle), needle);
 });
+
+test('every diagram is sized by its letters: readable on a phone, never oversized', () => {
+  let seen = 0;
+  for (const page of walk(DIST).filter(f => f.endsWith('.html'))) {
+    for (const [, tag] of read(page).matchAll(/<figure class="diagram"[^>]*>\s*(<svg[^>]*>)/g)) {
+      const wide = +tag.match(/viewBox="\S+ \S+ (\S+)/)[1], letter = +(tag.match(/data-letter="([\d.]+)"/) || [])[1];
+      const min = +(tag.match(/min-width:(\d+)px/) || [])[1], max = +(tag.match(/max-width:(\d+)px/) || [])[1];
+      const at = rel(page);
+      assert.ok(letter > 0, `${at}: a diagram has no recorded letter size`);
+      assert.ok(letter * min / wide >= 12, `${at}: letters can shrink to ${(letter * min / wide).toFixed(1)}px`);
+      assert.ok(letter * max / wide <= 18, `${at}: letters can grow to ${(letter * max / wide).toFixed(1)}px`);
+      seen++;
+    }
+  }
+  assert.ok(seen >= 30, `only ${seen} diagrams found`);
+});
+
+test('no colour of the old looks is left in the code that draws', () => {
+  const old = /43, ?91, ?169|#2b5ba9|139, ?90, ?43|#9b4a3f/i;
+  for (const f of walk(DIST).filter(f => /\.(js|css|html|svg)$/.test(f) && !/vendor|\.min\./.test(f))) assert.ok(!old.test(read(f)), rel(f));
+});
+
+test('no timeline carries a "today" line, which would only be right on the day it was drawn', () => {
+  for (const f of fs.readdirSync(path.join(ROOT, 'static', 'diagrams'))) {
+    const svg = read(path.join(ROOT, 'static', 'diagrams', f));
+    if (/class="today"/.test(svg)) assert.match(svg, /\.today\{display:none/, f);
+  }
+});
