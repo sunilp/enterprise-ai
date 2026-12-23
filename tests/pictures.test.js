@@ -197,10 +197,26 @@ test('a number in a chart or a list stands beside its own name in the text', () 
     for (const [part] of source.matchAll(/<section[\s\S]*?<\/section>/g)) assert.ok(new Set([...part.matchAll(/\[\[bars ([^|]+)\|/g)].map(m => m[1].trim())).size <= 1, `${at}: bars side by side need one scale`);
     const limits = t => ranges(t).toLowerCase().replace(/\b(above|over|more than)\b/g, '>').replace(/\b(below|under|fewer than|less than)\b/g, '<');
     const say = limits(html.replace(/<(figcaption|cite|small)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' '));
-    for (const [limit] of say.matchAll(/[<>] \d[\d.]*%?/g)) assert.ok(limits(md).includes(limit), `${at}: the text does not say "${limit}"`);
+    for (const [limit] of say.matchAll(/(?:[<>]|grew by) \d[\d.]*%?/g)) assert.ok(limits(md).includes(limit), `${at}: the text does not say "${limit}"`);
     for (const [, name, say] of html.matchAll(/<li><b>([^<]+)<\/b><span>([^<]*\d[^<]*)<\/span>/g)) {
       const values = ranges(say).match(/\d+(?:-\d+)?%?/g);
       assert.ok(together(name, values, md), `${at}: the text does not say ${values} for "${name}"`);
+    }
+  }
+});
+
+test('a count in the line on a folded part is right', () => {
+  // small counts are often a way of speaking ("the two apart"), so this starts at six
+  const MORE = { thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
+  const count = t => digits(t.replace(new RegExp(`\\b(${Object.keys(MORE).join('|')})\\b`, 'gi'), w => MORE[w.toLowerCase()]));
+  for (const at of told()) {
+    const { folds } = readPicturePage(at), parts = page(at).split('<details class="part">').slice(1);
+    for (const part of parts) {
+      const id = part.match(/<h2 id="([^"]+)"/)[1], text = digits(plain(part.slice(part.indexOf('</summary>')))), n = re => (part.match(re) || []).length;
+      // things a reader can count: points of a list, rows of a table (totals are bold), headings, bold openings, points on a map
+      const map = n(/class="data-point"/g);
+      const counted = [n(/<li\b/g), n(/<h3/g), n(/<h4/g), n(/<p><strong>/g), n(/<tr>\s*<td>(?!<strong>)/g), n(/<p\b/g), map];
+      for (const [x] of count(folds[id]).matchAll(/\b\d+\b/g)) if (+x > 5) assert.ok(counted.includes(+x) || figure(x, text), `${at}: "${folds[id]}" but the part has ${counted}`);
     }
   }
 });
