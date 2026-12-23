@@ -1,0 +1,22 @@
+---
+lede: Old model checks expect the same answer every time. Generative AI can give a different one, and it never tells you when it is wrong.
+folds:
+  introduction: Which assumption breaks.
+  why-traditional-model-risk-management-fails-for-genai: Six old risks, and what each looks like with GenAI.
+  the-scale-of-the-problem: Why somebody else's error rate tells you almost nothing.
+  a-genai-specific-risk-framework: The five risks in detail, with the controls for each.
+  model-validation-for-genai: What to test before launch, while it runs and after a change.
+  continuous-monitoring-requirements: Seven things to measure, and why a flag is not yet a finding.
+  summary: The argument in two paragraphs.
+  sources: Where the numbers come from.
+---
+<section class="in opening"><figure>[[pic risk-tomb | Two streams meet at an old tomb. Travelers lie by the left one, eat and drink. The bank of the right one is empty, and a man leads his donkey past it in a wide curve. | first]]
+<figcaption>At the tomb of Euripides two streams met. Travelers lay down by one of them to eat, because its water was good. Nobody went near the other, whose water was “said to be death-dealing”. <cite>Vitruvius, The Ten Books on Architecture, book 8, chapter 3</cite></figcaption></figure></section>
+
+<section class="in ask"><p>A wrong answer looks just like a right one. How many of yours are wrong?</p><ul><li><b>You have a number</b>Measured on your own test questions, and tracked all the time.</li><li><b>You don't</b>Most organizations don't. Somebody else's number tells you almost nothing.</li></ul></section>
+
+<section class="in idea"><h2>Five ways it goes wrong</h2><ul class="risks"><li>[[pic risk-guide | A proud guide points to an empty hill while the town lies behind him.]]<b>Hallucination</b><span>It states false things with confidence.</span></li><li>[[pic risk-scroll | A stranger slips one more letter into a clerk's basket behind his back.]]<b>Prompt injection</b><span>Somebody hides an order in what it reads.</span></li><li>[[pic risk-bag | Letters fall out of a hole in a messenger's bag, and a woman reads one.]]<b>Data leakage</b><span>Private data slips out on the way.</span></li><li>[[pic risk-cups | A man hands one woman a full jar and the woman next to her a tiny cup.]]<b>Bias</b><span>Some groups get worse answers than others.</span></li><li>[[pic risk-copy | A young sculptor stands beside an exact copy of an older sculptor's heron.]]<b>Copyright</b><span>It hands you somebody else's work.</span></li></ul></section>
+
+<section class="in pictalk"><figure>[[pic risk-brook | A tiny brown brook joins a broad clear river, and from there the whole river is brown.]]</figure><div><h2>One hidden line can be enough</h2><p>The river Hypanis ran sweet for about forty miles. Then “a very small brook” joined it and made the whole river bitter. <cite>Vitruvius, The Ten Books on Architecture, book 8, chapter 3</cite></p><p>A hidden instruction in one document can do that to an answer. Don't trust text from outside.</p></div></section>
+
+<section class="in idea"><h2>Test before, during and after</h2><p class="over-line">The same question can get a different answer tomorrow, so one test at the start is not enough.</p><ul class="three"><li>[[pic test-before | A woman holds a glass of spring water against the light. The gate to the new channel is still shut and two workmen wait for her word.]]<b>Before launch</b><span>On your own questions, and with people who try to break it.</span></li><li>[[pic test-during | At a busy fountain the same woman holds a glass under the running water.]]<b>While it runs</b><span>Read a random sample of real answers. No dashboard replaces that.</span></li><li>[[pic test-after | Workmen have joined a new side channel. The gate is shut again while the woman tests the water.]]<b>After every change</b><span>A new model version, system prompt or set of documents. Vendors often change the model without telling you.</span></li></ul></section>

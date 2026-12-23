@@ -199,11 +199,22 @@ test('a number in a chart or a list stands beside its own name in the text', () 
     const limits = t => ranges(t).toLowerCase().replace(/\b(above|over|more than)\b/g, '>').replace(/\b(below|under|fewer than|less than)\b/g, '<');
     const say = limits(html.replace(/<(figcaption|cite|small)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' '));
     for (const [limit] of say.matchAll(/(?:[<>]|grew by) \d[\d.]*%?/g)) assert.ok(new RegExp(`${limit.replace('.', '\\.')}(?![\\d%]|\\.\\d)`).test(limits(md)), `${at}: the text does not say "${limit}"`);
-    for (const [, name, say] of html.matchAll(/<li><b>([^<]+)<\/b><span>([^<]*\d[^<]*)<\/span>/g)) {
+    for (const [, name, say] of html.replace(/<ol class="miles">[\s\S]*?<\/ol>/, '').matchAll(/<li><b>([^<]+)<\/b><span>([^<]*\d[^<]*)<\/span>/g)) {
       const values = ranges(say).match(/\d+(?:-\d+)?%?/g);
       assert.ok(together(name, values, md), `${at}: the text does not say ${values} for "${name}"`);
     }
   }
+});
+
+test('a milestone stands at the date the timeline gives it', () => {
+  const at = 'governance/regulatory-readiness', md = fs.readFileSync(path.join(ROOT, 'content', `${at}.md`), 'utf-8'), when = {};
+  let date = '';
+  for (const l of md.match(/```mermaid\ntimeline([\s\S]*?)```/)[1].split('\n')) { const m = l.match(/^\s*(?:([A-Z][a-z]{2} 20\d\d) )?: (.+)$/); if (m) { date = m[1] || date; when[date] = `${when[date] || ''} ${m[2]}`.toLowerCase(); } }
+  const stones = [...readPicturePage(at).html.match(/<ol class="miles">[\s\S]*?<\/ol>/)[0].matchAll(/<b>([^<]+)<\/b><span>([^<]+)<\/span>/g)];
+  assert.ok(stones.length >= 6);
+  // the longest words of the stone, by their beginning ("duties for providers" stands for "provider obligations")
+  for (const [, d, say] of stones) assert.ok(when[d] && say.toLowerCase().match(/[a-z]{8,}|high-risk/g).some(w => when[d].includes(w.slice(0, 8))) && (say.match(/\d+/g) || []).every(n => figure(n, when[d])), `${d}: the timeline says "${when[d]}", not "${say}"`);
+  const times = stones.map(([, d]) => +new Date(`1 ${d}`)); assert.deepEqual(times, [...times].sort((a, b) => a - b), 'in the order of time');
 });
 
 test('a count in the line on a folded part is right', () => {
@@ -234,6 +245,8 @@ test('every number and every old story on show has its source', () => {
       const credit = plainPart.match(/<small>([^<]*)<\/small>/)?.[1];
       if (figures.length) assert.ok(credit, `${at}: ${figures} without a source`);
       if (!credit || /^This playbook's /.test(credit)) continue; // its own numbers only have to be in the text, see below
+      const law = credit.match(/^Regulation \(EU\) \d+\/\d+/)?.[0];
+      if (law) { assert.ok(list.includes(law), `${at}: ${law} is not in the source list of the page`); for (const f of figures) assert.ok(figure(f, text), `${at}: the text does not say ${f}`); continue; }
       const [, who, year, count] = credit.match(/^(?:[^:]+: )?([A-Z][\w& ]+), (20\d\d)(?:, (?:survey|study) of (?:more than )?([\d,]+) .+)?$/) || assert.fail(`${at}: "${credit}" does not say who and when`);
       assert.ok(list.split('\n').some(l => named(l, who) && l.includes(year) && (!count || (figure(count, l) && [l, ...all.filter(x => named(x, who) && figure(count, x))].some(x => credit.split(count)[1].split(/\W+/).filter(w => w.length > 4).every(w => x.toLowerCase().includes(w.toLowerCase())))))), `${at}: "${credit}" is not in the source list of the page`);
       for (const f of figures) assert.ok(claims.some(c => c.by === `${who}, ${year}` && figure(f, c.said)), `${at}: the text does not give ${f} to ${who}, ${year}`);
@@ -245,8 +258,8 @@ test('every number and every old story on show has its source', () => {
     // an old story names the passage, and the sources page lists that passage
     for (const [, , story] of html.replace(/<li\b[\s\S]*?<\/li>/g, ' ').matchAll(/<(figcaption|p)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
       if (!/\bAD \d|\b(Frontinus|Pliny|Vitruvius|Rome|Romans?|Nicomedia)\b/.test(story)) continue;
-      const [, author, work, book, kind, n] = story.match(/<cite>(\w+), ([^,<]+), (?:book (\d+), )?(section|letter|chapter) (\d+)<\/cite>/) || assert.fail(`${at}: an old story without its passage: ${story.slice(0, 80)}`);
-      assert.ok(books.some(l => l.includes(author) && l.includes(work) && (!book || new RegExp(`Book ${book}\\b`).test(l)) && new RegExp(`${kind}s? [^.]*\\b${n}\\b`).test(l)), `${at}: ${author}, ${kind} ${n} is not on the sources page`);
+      const [, author, work, book, kind, n] = story.match(/<cite>(\w+), ([^,<]+), (?:book (\d+), )?(section|letter|chapter)s? (\d+(?:(?:, | and )\d+)*)<\/cite>/) || assert.fail(`${at}: an old story without its passage: ${story.slice(0, 80)}`);
+      for (const x of n.match(/\d+/g)) assert.ok(books.some(l => l.includes(author) && l.includes(work) && (!book || new RegExp(`Book ${book}\\b`).test(l)) && new RegExp(`${kind}s? [^.]*\\b${x}\\b`).test(l)), `${at}: ${author}, ${kind} ${x} is not on the sources page`);
       const told = digits(books.find(l => l.includes(author) && l.includes(work)));
       for (const [old] of digits(story.replace(/<cite>[\s\S]*/, '')).matchAll(/\d[\d,]*/g)) assert.ok(figure(old, told), `${at}: the sources page does not say ${old} for ${author}`);
     }
