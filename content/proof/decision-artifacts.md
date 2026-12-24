@@ -60,7 +60,7 @@ For architectural decision rationale (why we chose this approach), see [Decision
 | Risk | What We Are Doing |
 |---|---|
 | Unequal treatment in the credit model | In December, approval rates for two customer groups differed by more than our limit. No breach in Q1. Our own team has explained the difference. Confirmation from outside is still missing. The audit has been brought forward and reports on 3 April. No new regions until then. |
-| Shadow AI in the legal department | Controls in place since January. Incidents fell from 14 (Q4) to 3 (Q1). An approved tool is available to 180 people. We estimate that about 60 still use others, from network logs and a survey in February. |
+| Shadow AI in the legal department | Controls in place since January. Incidents fell from 14 (Q4) to 3 (Q1). An approved tool is available to 180 people. We estimate that about 60 still use others, from network logs and a survey in February. The count for the other departments follows in Q2. |
 | Data quality in contract review | Use case paused. Repair plan approved. New start planned for Q2, week 6. |
 
 | Jurisdiction | Status | Notes |
@@ -74,7 +74,7 @@ For architectural decision rationale (why we chose this approach), see [Decision
 | Use Case | Before | Now | Measured in Q1, Signed by Finance | Line of the Accounts | How Sure Are We? |
 |---|---|---|---|---|---|
 | Credit underwriting assist | Decision in 4 days | 1.5 days | $9.1M | Margin | High: compared with regions that do not use it yet |
-| Claims triage | Simple claim closed in 8 days | 5 days | $5.6M | Cost | Medium: compared with the same quarter last year |
+| Claims triage | Simple claim closed in 8 days | 5 days | $5.6M | Cost | Medium: compared with similar claims from the same quarter last year |
 | Procurement spend analysis | 3.1% of invoices above contract price | 1.2% | $3.5M | Cost | High: finance checked the invoices against contract prices itself |
 | **Total** | | | **$18.2M** | | |
 
@@ -186,7 +186,7 @@ A completed gate review is one page of evidence and one decision. The example be
 |---|---|---|
 | Underwriters decide better | Yes | 18% fewer overrides by hand over 90 days. That alone could also mean that people stopped looking, so senior underwriters checked 400 files without knowing who had decided. Wrong decisions fell from 9% to 6% |
 | The data can be trusted from end to end | Yes | Data quality audit completed. 2 issues found and resolved before the gate |
-| The legal position is clear | Yes | EU AI Act: high-risk, because it helps to assess the creditworthiness of people |
+| The legal position is clear | Yes | EU AI Act: high-risk, because many of the small companies belong to one person, and it helps to assess whether that person is creditworthy |
 | Monitoring works | Yes | Dashboard running. Limits set and tested on 60 days of live data |
 | More than 75% of the underwriters use it | Yes | 84% use it for most of the cases it is made for |
 | Customer groups are treated equally | Not yet | A difference above our limit in December. Explained by our own team, not confirmed from outside |
@@ -259,7 +259,7 @@ The full list is in the [framework](https://github.com/sunilp/ai-governance-fram
 | Low | Team lead | Team lead | Short documentation, a yearly self-check |
 | Medium | Team lead | Team lead and business owner | Review by colleagues, automatic monitoring, a yearly review |
 | High | Independent risk function | CAIO and head of the business unit | Validation by the independent risk function in reduced scope, weekly look at the numbers, review twice a year |
-| Critical | Risk committee | Risk committee and CISO, plus the data protection officer if personal data is involved | Full validation by model risk management, which also confirms the level, daily monitoring, review every quarter, report to the board |
+| Critical | Risk committee | Risk committee and CISO, plus the data protection officer if personal data is involved | Full validation by model risk management, which also checks the level, daily monitoring, review every quarter, report to the board |
 
 Answer the questions again at every review, and whenever the model, the supplier, the instructions, the purpose, the data, the freedom to act or the rules change.
 

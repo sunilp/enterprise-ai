@@ -105,7 +105,7 @@ _These conditions are not aspirational. They are the minimum bar for the next ph
 | Technical Lead | | _[Go / Not yet / Stop]_ | |
 | AI Programme Lead | | _[Go / Not yet / Stop]_ | |
 
-**The release** _(only if the system goes live or reaches more people. The risk level decides who signs.)_
+**The release** _(only if the system goes live, reaches more people or may do more than before. The risk level decides who signs.)_
 
 | Risk Level | Who Signs | Name | Date |
 |---|---|---|---|

@@ -85,7 +85,7 @@ The full list: https://github.com/sunilp/ai-governance-framework/blob/main/frame
 | Low | Team lead | Team lead | Short documentation, a yearly self-check |
 | Medium | Team lead | Team lead and business owner | Review by colleagues, automatic monitoring, a yearly review |
 | High | Independent risk function | CAIO and head of the business unit | Validation by the independent risk function in reduced scope, weekly look at the numbers, review twice a year |
-| Critical | Risk committee | Risk committee and CISO, plus the data protection officer if personal data is involved | Full validation by model risk management, which also confirms the level, daily monitoring, review every quarter, report to the board |
+| Critical | Risk committee | Risk committee and CISO, plus the data protection officer if personal data is involved | Full validation by model risk management, which also checks the level, daily monitoring, review every quarter, report to the board |
 
 The approver may raise the level, with a written reason. Nobody may lower it.
 
