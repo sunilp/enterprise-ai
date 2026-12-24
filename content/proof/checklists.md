@@ -90,7 +90,9 @@ Use this checklist at Gate 2 to determine whether a pilot is ready to promote to
 - [ ] Production infrastructure is confirmed ready: capacity, availability, monitoring, and alerting
 - [ ] Rollback procedure for production deployment is documented and tested
 - [ ] Support model is defined: who handles user issues, model degradation, and escalations
-- [ ] Security review is complete, including access controls, audit logging, and vulnerability assessment
+- [ ] **Security review is complete and approved, including access controls, audit logging, and vulnerability assessment** (hard stop)
+- [ ] **The release is signed for its level of risk** (hard stop): low, the team lead; medium, also the business owner; high, the CAIO and the head of the business unit; critical, the risk committee and the CISO, plus the data protection officer if personal data is involved. See [Decision Rights](../operating-model/decision-rights.md#deployment-authorization)
+- [ ] **Every agent, and every critical system that customers deal with, has an emergency stop that has been tried** (hard stop): it takes effect within 15 minutes, and old credentials no longer work afterwards. The test is repeated every quarter and after every change to how the system runs or signs in
 - [ ] The monitoring dashboard is operational and has been reviewed by the operations team
 - [ ] Model performance monitoring is configured with defined thresholds for alerting
 - [ ] Business continuity plan is documented: how does the process operate if the AI system is unavailable?
@@ -100,15 +102,15 @@ Use this checklist at Gate 2 to determine whether a pilot is ready to promote to
 
 ## 4. Agent Deployment Readiness
 
-Use this checklist before deploying any agentic AI system. The higher the agent's action tier (see [ADR-003](/enterprise-ai/proof/decision-records/#adr-003-agent-deployment-authorization-model)), the more rigorously each item must be validated.
+Use this checklist before deploying any agentic AI system, in addition to the production gate above. The more an agent may do (see [ADR-003](/enterprise-ai/proof/decision-records/#adr-003-agent-deployment-authorization-model)), the more rigorously each item must be validated.
 
 - [ ] The agent's action scope is explicitly documented: what can the agent do, what can it not do, and what are the hard limits?
 - [ ] Trust boundaries are defined and technically enforced: which systems, data stores, and external services can the agent access?
-- [ ] Human-in-the-loop checkpoints are defined for decisions above a specified impact threshold
+- [ ] Everything that cannot be undone, or could do serious harm, waits for a person. For the rest, a limit is built in: how much, and how often. Every agent has a budget that it cannot exceed
 - [ ] An escalation protocol exists for situations the agent cannot handle: what triggers escalation, how is it surfaced, and who responds?
-- [ ] A human override mechanism is implemented and tested: any authorized user can halt agent action within a defined timeframe
+- [ ] The stop has been tried: the operator on call, the incident lead and the system owner can each stop the agent without asking first. It stands still within 15 minutes. The test is repeated every quarter and after every change to how the agent runs or signs in, and it shows that waiting jobs stop too and that the old credentials no longer work
 - [ ] Anomaly monitoring is configured to detect agent behavior outside expected parameters
-- [ ] The authorization decision is documented and signed by the CAIO and CISO (and executive sponsor for Tier 3 agents)
+- [ ] The release is documented and signed. Every agent that uses tools is high risk at least: the CAIO and the head of the business unit sign. If it may change live systems, move money, contact customers or change access, or if the [risk sheet](/enterprise-ai/proof/decision-artifacts/#risk-classification-worksheet) says so for another reason, it is critical: the risk committee and the CISO sign, plus the data protection officer if personal data is involved
 - [ ] A tabletop exercise has been conducted simulating an agent failure or unintended action scenario
 - [ ] Data retention and audit logging for all agent actions is confirmed operational
 - [ ] The rollback or containment procedure for the agent has been tested end-to-end
@@ -119,11 +121,11 @@ Use this checklist before deploying any agentic AI system. The higher the agent'
 
 Use this checklist before publishing the quarterly board AI report. Board reports that fail this checklist should be returned to the author for revision, not submitted.
 
+- [ ] The report opens with the decisions the board has to make, followed by portfolio, risk, value and strategy, one page each
 - [ ] All financial impact figures are labeled as either "measured actuals" or "projections." No blending of the two in the same number.
 - [ ] Every measured actual has a documented methodology footnote (what was measured, over what period, using what comparison)
 - [ ] The risk section names specific risks, not generic categories. At least three named risks with current status and mitigation approach.
 - [ ] The portfolio view shows each initiative's current stage, investment to date, and return to date (or leading indicators if return is not yet visible)
 - [ ] Shadow AI exposure is reported, with an estimate basis and mitigation status
-- [ ] The report includes at least one decision the board is being asked to make or ratify
 - [ ] The format is consistent with the previous quarter's report (boards should not need to re-orient to a new format)
 - [ ] The report has been reviewed by the CFO (for financial figures) and the CISO (for risk section) before submission

@@ -1,7 +1,7 @@
 ---
 title: Case Studies
 description: Four anonymized composites of enterprise AI transformation, showing where programs stalled, what leadership changed, and what happened next.
-layout: showcase
+layout: standard
 slug: case-studies
 group: proof
 order: 1

@@ -29,7 +29,7 @@ A framework for assessing an organization's current state of AI capability acros
 A practitioner role responsible for redesigning business processes to capture the value that AI efficiency gains create. Distinct from the AI engineer (who builds the system) and the business analyst (who documents current state). The AI Process Architect designs the future-state workflow that ensures productivity gains appear on the balance sheet rather than evaporating into low-value activity redistribution.
 
 **Authorization Framework**
-The documented rules that govern which AI agents or AI systems are permitted to take which actions, under what conditions, and subject to what oversight. An authorization framework for agents typically defines action tiers, approval authorities, human-in-the-loop requirements, and prohibited actions.
+The documented rules that govern which AI agents or AI systems are permitted to take which actions, under what conditions, and subject to what oversight. An authorization framework for agents typically defines what an agent may do, who signs for it, human-in-the-loop requirements, and prohibited actions.
 
 **CAIO (Chief AI Officer)**
 The executive responsible for the organization's AI strategy, governance, and deployment program. The CAIO role is distinct from the CTO (who owns technology infrastructure) and the CDO (who owns data strategy), though there is overlap in all three. In organizations without a dedicated CAIO, the CIO or CTO typically assumes this mandate with delegated authority.
@@ -95,7 +95,7 @@ The principle that AI investment decisions should be made at the portfolio level
 The accumulated inconsistency, undocumentation, and variation in business processes that makes AI deployment difficult or impossible without prior standardization. Process debt is often invisible until AI deployment makes it visible and consequential. Organizations with high process debt must treat process standardization as a prerequisite for AI scale. See [Case Study 3](/enterprise-ai/proof/case-studies/#case-study-3-healthcare).
 
 **Shadow AI**
-The use of AI tools by employees outside of approved organizational channels, without the knowledge or authorization of the AI governance function. Shadow AI is universal in AI-capable organizations. The appropriate response is not prohibition (which is ineffective) but managed tolerance combined with a fast-track approval process and a competitive approved tool portfolio. See [ADR-005](/enterprise-ai/proof/decision-records/#adr-005-shadow-ai-response-strategy).
+The use of AI tools by employees outside of approved organizational channels, without the knowledge or authorization of the AI governance function. Assume that your organization has it. First find out which data went into these tools, and contain the harm. The lasting response is not prohibition (which is ineffective) but managed tolerance combined with a fast-track approval process and a competitive approved tool portfolio. See [ADR-005](/enterprise-ai/proof/decision-records/#adr-005-shadow-ai-response-strategy).
 
 **System of Action**
 The architectural layer where AI executes operations: workflow orchestration, agent execution, automated processes. Distinct from the System of Intelligence (where AI reasons) and System of Engagement (where users interact).

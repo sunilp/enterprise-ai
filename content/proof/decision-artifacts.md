@@ -7,9 +7,9 @@ group: proof
 order: 3
 dek: Worked board memo, investment scorecard, model inventory, phase-gate review and risk classification worksheet, each with a downloadable template.
 summary:
-  decide: Decide what goes to the board, which use cases earn pilot funding, what risk tier each system carries, and whether a program clears its phase gate.
+  decide: Decide what goes to the board, which use cases earn pilot funding, what risk level each system carries, and whether a program clears its phase gate.
   cost: Without them, board updates blend projections with actuals, no inventory exists to attest against, and governance is discovered after deployment, if at all.
-  metric: Every value figure labelled measured or projected, payback computed on finance-signed actuals only, and every production system in the inventory with a risk tier.
+  metric: Every value figure labelled measured or projected, payback computed on finance-signed actuals only, and every production system in the inventory with a risk level.
 ---
 # Decision Artifacts
 
@@ -21,6 +21,8 @@ For architectural decision rationale (why we chose this approach), see [Decision
 
 ---
 
+## Board AI Status Memo
+
 <div class="board-document">
 <div class="doc-header">
   <span class="doc-type">Executive Template</span>
@@ -28,59 +30,65 @@ For architectural decision rationale (why we chose this approach), see [Decision
 </div>
 <div class="doc-body">
 
-## Board AI Status Memo
-
-**TO:** Board of Directors
-**FROM:** Chief AI Officer
-**DATE:** Q1 2026
+**TO:** Board of Directors  
+**FROM:** Chief AI Officer  
+**DATE:** Q1 2026  
 **RE:** AI Program Status, Quarterly Update
 
-### Executive Summary
+### Decisions We Need From You
 
-The AI portfolio delivered $18.2M in realized value in Q1 against $11.4M in total program spend year-to-date. Three use cases have been promoted from pilot to production. One use case has been paused pending data quality remediation. Regulatory posture across EU and APAC jurisdictions is compliant; the next EU AI Act obligation for high-risk systems requires board ratification of the updated risk classification policy before its compliance date.
+1. **Approve the updated AI policy** with the new risk levels, so that the company is ready for the next EU AI Act obligations for high-risk systems. Legal and the head of risk have reviewed it. Requires a board resolution by the end of Q2.
+2. **Approve $4.2M** to take the credit underwriting program to all regions. The CFO has reviewed the case and recommends approval. The money is released only when the outside fairness audit is clean and the risk committee has signed.
+3. **Settle who decides on agents that work across borders.** The current policy says nothing about it. The CAIO and the General Counsel have drafted the wording.
 
-### Key Decisions Required
+**In short:** AI brought in $18.2M in Q1, signed by finance, against $11.4M spent. Three use cases are live. One is paused until its data is repaired.
 
-1. **Ratify updated AI risk classification policy** to meet the next EU AI Act high-risk obligations. Legal and compliance have reviewed. Requires board resolution by end of Q2.
-2. **Approve $4.2M incremental investment** for Phase 2 of the credit underwriting program. Business case attached. CFO has reviewed; recommends approval.
-3. **Confirm governance authority** for cross-jurisdictional agent deployments. Current policy is silent on agents operating across regulatory boundaries. CAIO and General Counsel have drafted proposed language for board endorsement.
+### Portfolio Health
 
-### Portfolio Status
-
-| Use Case | Status | Value Delivered (YTD) | Risk Level |
-|---|---|---|---|
-| Credit underwriting assist | Production | $9.1M (measured, finance-signed) | High |
-| Claims triage automation | Production | $5.6M (measured, finance-signed) | High |
-| Procurement spend analysis | Production | $3.5M (measured, finance-signed) | Low |
-| Customer churn prediction | Pilot | $0 (not yet promoted) | Medium |
-| Contract review assist | Paused (data quality) | $0 | High |
-
-### Investment vs. Return
-
-| Measure | Amount |
-|---|---|
-| YTD program spend | $11.4M |
-| Realized value (actuals, finance-signed) | $18.2M |
-| Projected value Q2–Q4 (pipeline), if both open use cases go live by Q3 | $26M to $36M |
-| Payback ratio (YTD actuals only) | 1.6x |
-
-Projected value figures are excluded from the payback ratio. Only finance-signed actuals are included in return calculations.
+| Use Case | Stage | Spend (YTD) | Budget (YTD) | Risk Level | Value So Far, or an Early Sign |
+|---|---|---|---|---|---|
+| Credit underwriting assist | Production, two regions | $4.1M | $4.0M | Critical | $9.1M |
+| Claims triage | Production | $2.9M | $3.2M | High | $5.6M |
+| Procurement spend analysis | Production | $1.2M | $1.3M | Medium | $3.5M |
+| Customer churn prediction | Pilot | $1.6M | $1.8M | High | Finds 7 of 10 customers who are about to leave |
+| Contract review assist | Paused (data quality) | $0.9M | $1.0M | Critical | None yet |
+| Shared platform and governance | Running | $0.7M | $0.7M | | |
+| **Total** | | **$11.4M** | **$12.0M** | | **$18.2M** |
 
 ### Risk Posture
 
-| Risk | Mitigation Status |
+| Risk | What We Are Doing |
 |---|---|
-| Credit model drift (fairness metrics) | Monitoring in place; no threshold breach in Q1. Quarterly external audit scheduled for Q2. |
-| Shadow AI in legal department | DLP controls deployed in January. Incident count dropped from 14 (Q4) to 3 (Q1). Approved alternative rolled out to 180 users. |
-| Contract review data quality | Use case paused. Remediation plan approved. Target re-launch: Q2 week 6. |
-
-### Regulatory Compliance
+| Unequal treatment in the credit model | In December, approval rates for two customer groups differed by more than our limit. No breach in Q1. Our own team has explained the difference. Confirmation from outside is still missing. The audit has been brought forward and reports on 3 April. No new regions until then. |
+| Shadow AI in the legal department | Controls in place since January. Incidents fell from 14 (Q4) to 3 (Q1). An approved tool is available to 180 people. We estimate that about 60 still use others, from network logs and a survey in February. The count for the other departments follows in Q2. |
+| Data quality in contract review | Use case paused. Repair plan approved. New start planned for Q2, week 6. |
 
 | Jurisdiction | Status | Notes |
 |---|---|---|
-| EU AI Act | Compliant (current obligations) | Next high-risk obligation requires updated risk classification policy (see Decisions Required) |
-| MAS (Singapore) | Compliant | Internal self-assessment against the MAS FEAT principles completed February 2026 |
-| GDPR | Compliant | Data handling agreements in place for all production use cases |
+| EU AI Act | Compliant with today's obligations | The next obligations for high-risk systems need the updated policy (decision 1) |
+| MAS (Singapore) | Compliant | Own assessment against the MAS FEAT principles completed in February 2026 |
+| GDPR | Compliant | Data handling agreements in place for all live systems |
+
+### Value Delivered
+
+| Use Case | Before | Now | Measured in Q1, Signed by Finance | Line of the Accounts | How Sure Are We? |
+|---|---|---|---|---|---|
+| Credit underwriting assist | Decision in 4 days | 1.5 days | $9.1M | Margin | High: compared with regions that do not use it yet |
+| Claims triage | Simple claim closed in 8 days | 5 days | $5.6M | Cost | Medium: compared with similar claims from the same quarter last year |
+| Procurement spend analysis | 3.1% of invoices above contract price | 1.2% | $3.5M | Cost | High: finance checked the invoices against contract prices itself |
+| **Total** | | | **$18.2M** | | |
+
+Measured value is 1.6 times what was spent. Expected value for Q2 to Q4 is $26M to $36M, if both open use cases go live by Q3. It is shown here on its own and is not part of the 1.6.
+
+### Strategic Alignment
+
+| Use Case | Strategic Priority | Target |
+|---|---|---|
+| Credit underwriting assist | Grow lending to small companies at the same risk | Decision within one day |
+| Claims triage | Customers who stay after a claim | Simple claims closed within three days |
+| Procurement spend analysis | Cost program | 4% less spent on suppliers |
+| Customer churn prediction | Keep existing customers | Go-live decision in Q2 |
+| Contract review assist | Faster deals | On hold |
 
 [Download template](templates/board-memo-template.md)
 
@@ -88,9 +96,13 @@ Projected value figures are excluded from the payback ratio. Only finance-signed
 <div class="doc-footer">The Enterprise AI Operating System | Decision Artifact</div>
 </div>
 
-**On the regulatory row.** The sample above is set in Q1 2026, when the high-risk obligations of the EU AI Act were still expected to apply from 2 August 2026. They no longer do. Regulation (EU) 2026/1744, the AI Omnibus, entered into force on 27 July 2026 and moved the high-risk obligations for Annex III systems to 2 December 2027 and for AI embedded in regulated products under Annex I to 2 August 2028. The Article 50 transparency duties and the Article 4 AI literacy duty were not moved. Use the current dates when you build your own version, and re-check them each quarter: the board is ratifying a policy against a deadline, and the deadline moved once already.
+**On the order.** It is the one from [Board Reporting](../measurement/board-reporting.md): decisions first, then portfolio, risk, value and strategy, one page each.
+
+**On the regulatory row.** The sample above is set in Q1 2026, when the high-risk obligations of the EU AI Act were still expected to apply from 2 August 2026. They no longer do. Regulation (EU) 2026/1744, the AI Omnibus, entered into force on 27 July 2026 and moved the high-risk obligations for Annex III systems to 2 December 2027 and for AI embedded in regulated products under Annex I to 2 August 2028. The Article 50 transparency duties and the Article 4 AI literacy duty were not moved. Use the current dates when you build your own version, and re-check them each quarter: the board is approving a policy against a deadline, and the deadline moved once already.
 
 ---
+
+## AI Investment Scorecard
 
 <div class="board-document">
 <div class="doc-header">
@@ -98,8 +110,6 @@ Projected value figures are excluded from the payback ratio. Only finance-signed
   <span class="doc-classification">Sample</span>
 </div>
 <div class="doc-body">
-
-## AI Investment Scorecard
 
 Use this scorecard to evaluate and compare AI use case candidates before committing to pilot investment. Score each criterion 1 to 5. Aggregate scores guide prioritization, not replace judgment.
 
@@ -125,7 +135,7 @@ Use this scorecard to evaluate and compare AI use case candidates before committ
 | Governance complexity | 2 | 1 | 4 | 5 |
 | Time to value | 3 | 3 | 5 | 5 |
 | **Total** | **23** | **14** | **27** | **23** |
-| **Recommendation** | Proceed (high value, manage governance) | Hold (data and governance gaps) | Proceed (strong on all dimensions) | Proceed (quick win, low risk) |
+| **Recommendation** | Invest with conditions (high value, settle governance first) | Defer (data and governance gaps) | Invest now (strong on every point) | Invest with conditions (quick, but little value) |
 
 **Note on governance complexity:** Lower scores indicate higher complexity, not lower importance. A score of 2 on governance complexity means governance requirements are substantial and must be factored into sequencing and resource allocation.
 
@@ -141,21 +151,19 @@ Use this scorecard to evaluate and compare AI use case candidates before committ
 
 The model inventory is a living register of all AI systems in production or active pilot. It is the foundation for governance coverage reporting, regulatory attestation, and incident tracking. Every AI system the organization operates should have an entry. The inventory owner is the CAIO's office; business owners are responsible for keeping their entries current.
 
-The four rows below are sample entries, filled in to show the level of detail an entry needs.
+The five rows below are sample entries, filled in to show the level of detail an entry needs.
 
-| Model / System | Business Owner | Technical Owner | Data Sources | Risk Tier | Deployment Status | Last Evaluated | Incidents (12 mo) | Regulatory Scope |
+| Model / System | Business Owner | Technical Owner | Data Sources | Risk Level | Deployment Status | Last Evaluated | Incidents (12 mo) | Regulatory Scope |
 |---|---|---|---|---|---|---|---|---|
-| Credit underwriting assist | VP Credit Risk | ML Engineering Lead | Core banking, bureau feeds, CRM | Tier 3 | Production | 2026-02-15 | 1 (resolved) | EU AI Act (high-risk), sector-specific (EBA) |
-| Customer churn prediction | VP Growth | Analytics Platform | CRM, product usage, support tickets | Tier 2 | Pilot | 2026-01-28 | 0 | None |
-| Procurement spend analysis | CPO | Data Engineering | ERP, vendor master, purchase orders | Tier 1 | Production | 2025-12-10 | 0 | GDPR (data minimization review complete) |
-| Contract review assist | General Counsel | Legal Tech Team | Contract repository, SharePoint | Tier 3 | Paused | 2026-02-01 | 0 | EU AI Act (high-risk candidate, under review) |
+| Credit underwriting assist | VP Credit Risk | ML Engineering Lead | Core banking, bureau feeds, CRM | Critical | Production, two regions | 2026-02-15 | 1 (explained, outside check open) | EU AI Act (high-risk), banking supervision, GDPR |
+| Claims triage | VP Claims | ML Engineering Lead | Claims system, policy data | High | Production | 2026-01-20 | 0 | Insurance supervision, GDPR |
+| Customer churn prediction | VP Growth | Analytics Platform | CRM, product usage, support tickets | High | Pilot | 2026-01-28 | 0 | GDPR |
+| Procurement spend analysis | CPO | Data Engineering | ERP, vendor master, purchase orders (added up by supplier, no names, no single invoices) | Medium | Production | 2025-12-10 | 0 | None directly |
+| Contract review assist | General Counsel | Legal Tech Team | Contract repository, SharePoint | Critical | Paused | 2026-02-01 | 0 | Confidentiality duties, GDPR. EU AI Act checked: not high-risk |
 
-**Risk Tier Definitions:**
+Contract review is critical although a lawyer reads every result: a missed clause can do direct legal harm, and the contracts name people.
 
-- Tier 1: Low impact, reversible decisions, no personal data
-- Tier 2: Moderate impact, human review in workflow, limited personal data
-- Tier 3: High impact or consequential decisions affecting individuals, including autonomous action inside a bounded, pre-approved envelope
-- Tier 4: Autonomous action outside a bounded envelope, with financial, legal, or safety consequences
+**The four risk levels** are low, medium, high and critical. The [risk sheet](#risk-classification-worksheet) below shows how a system gets its level, and [Decision Rights](../operating-model/decision-rights.md#deployment-authorization) who signs at each one.
 
 [Download template](templates/model-inventory-template.md)
 
@@ -165,49 +173,48 @@ The four rows below are sample entries, filled in to show the level of detail an
 
 A completed gate review is one page of evidence and one decision. The example below is a sample: the program, the dates, the percentages and the findings are all invented, and they are there to show what a reviewer should be able to see before signing.
 
-**Program:** Enterprise Credit Intelligence (sample)
-**Gate:** Phase 1 to Phase 2
-**Review Date:** 2026-02-20
-**Reviewers:** CAIO, VP Credit Risk, CFO representative, CISO
-**Decision:** Go (with conditions)
+**Program:** Enterprise Credit Intelligence (sample)  
+**Gate:** From two regions to all regions  
+**Risk Level:** Critical  
+**Review Date:** 2026-02-20  
+**Reviewers:** CAIO, VP Credit Risk, CFO representative, head of risk, CISO, data protection officer  
+**Decision:** Not yet. Six more weeks
 
-### Phase 1 Objectives
+### What the First Phase Had to Show
 
 | Objective | Met? | Evidence |
 |---|---|---|
-| Demonstrate measurable improvement in underwriter decision quality | Yes | 18% reduction in manual override rate vs. baseline (finance-signed, 90-day measurement period) |
-| Validate data pipeline integrity end-to-end | Yes | Data quality audit completed; 2 issues identified and resolved prior to gate |
-| Confirm regulatory classification | Partial | EU AI Act high-risk classification confirmed; sector-specific EBA guidance review in progress (not blocking) |
-| Establish monitoring baseline | Yes | Dashboard operational; drift thresholds set and validated against 60 days of production data |
-| User adoption above 75% among target population | Yes | 84% of underwriters using tool on >80% of eligible cases |
+| Underwriters decide better | Yes | 18% fewer overrides by hand over 90 days. That alone could also mean that people stopped looking, so senior underwriters checked 400 files without knowing who had decided. Wrong decisions fell from 9% to 6% |
+| The data can be trusted from end to end | Yes | Data quality audit completed. 2 issues found and resolved before the gate |
+| The legal position is clear | Yes | EU AI Act: high-risk, because many of the small companies belong to one person, and it helps to assess whether that person is creditworthy |
+| Monitoring works | Yes | Dashboard running. Limits set and tested on 60 days of live data |
+| More than 75% of the underwriters use it | Yes | 84% use it for most of the cases it is made for |
+| Customer groups are treated equally | Not yet | A difference above our limit in December. Explained by our own team, not confirmed from outside |
 
 ### Risks Surfaced
 
-- **Data quality in bureau feed (Severity: Medium):** One bureau had 3.2% missing fields during November. Root cause identified (API version mismatch). Resolved January 2026. No evidence of model impact; confirmed by model performance review.
-- **Fairness metric variance across demographic segments (Severity: High):** Approval rate disparity between two demographic segments exceeded internal threshold in December. Investigation concluded variance attributable to legitimate credit factors. External audit scheduled for Q2 as control.
-- **EBA guidance pending (Severity: Low):** Sector-specific guidance not yet final. Legal monitoring; no action required until published.
+- **Unequal approval rates (Severity: High):** In December, approval rates for two customer groups differed by more than our limit. Our own investigation found legitimate credit reasons. Nobody outside the team has checked that yet.
+- **Data quality in a bureau feed (Severity: Medium):** One credit bureau had 3.2% missing fields in November. Cause found and fixed in January 2026. No effect on the model, confirmed by a performance review.
 
 ### Governance Compliance
 
 - [x] Data handling agreement in place and current
-- [x] Risk classification documented and signed by CISO
+- [x] Risk level documented and approved by the risk committee
 - [x] Monitoring and alerting operational
 - [x] Incident response runbook tested
-- [x] User training complete (94% completion rate)
+- [x] Everyone who uses it is trained (94% of the team. The other 6% get access after the training)
 - [x] Rollback procedure documented and tested
-- [ ] External fairness audit complete, *scheduled Q2, required before Phase 3 gate*
+- [ ] Outside fairness audit complete
 
-### Go/No-Go Recommendation
+### Decision
 
-**Recommendation: Go**
+**Not yet.** Five of six objectives are met, and the numbers are good. But for a critical system it is not enough that the team explains a difference between customer groups itself. Someone outside has to confirm it. The system stays in the two regions where it runs, with a person deciding every case.
 
-Phase 1 objectives substantially met. The fairness variance finding is acknowledged and controlled: the Q2 external audit is a binding condition, not an optional follow-on. Phase 2 scope (expanded user population and additional use case verticals) is approved to proceed.
+### What Has to Happen, and By When
 
-### Conditions for Phase 2
-
-1. External fairness audit must be completed and findings reviewed before Phase 3 gate can open
-2. EBA guidance must be incorporated into the regulatory documentation within 30 days of publication
-3. Data quality monitoring on bureau feeds must be maintained at current frequency; any recurrence triggers escalation to CAIO within 24 hours
+1. The outside fairness audit is brought forward from June and reports by 2026-04-03. Owner: head of risk.
+2. The same reviewers meet again as soon as the report is in. If the audit confirms the explanation, the risk committee and the CISO sign the release, and the data protection officer signs too. If not, the model goes back to the team.
+3. If fields go missing in a bureau feed again, the CAIO hears about it within 24 hours.
 
 [Download template](templates/phase-gate-review-template.md)
 
@@ -215,41 +222,65 @@ Phase 1 objectives substantially met. The fairness variance finding is acknowled
 
 ## Risk Classification Worksheet
 
-Use this worksheet to determine the risk tier for any AI use case at intake. Score each dimension independently, then sum for the aggregate tier.
+Use this sheet for every AI use case before work starts. **First ask whether it is allowed at all.** What the law or your own policy [prohibits](../governance/regulatory-readiness.md) gets no level. It is turned down, and the reason is written down.
 
-### Scoring Dimensions
+Then come five questions. **The worst answer sets the level.** Do not add the answers up: four good answers do not make up for one bad one. The questions, the levels and the signatures are those of the open [AI Governance Framework](https://github.com/sunilp/ai-governance-framework/blob/main/framework/risk-classification/risk-matrix.md#classification-criteria), in plainer words.
 
-| Dimension | Score 1 | Score 2 | Score 3 | Score 4 |
+### Five Questions
+
+| Question | Low | Medium | High | Critical |
 |---|---|---|---|---|
-| **Data sensitivity** | Non-personal, public data | Internal business data | Personal data (non-sensitive categories) | Sensitive personal data (financial, health, legal, biometric) |
-| **Decision impact** | Informational only; human decides independently | Influences a human decision | Determines an outcome with human ratification | Determines an outcome autonomously or with minimal human review |
-| **Autonomy level** | Human-driven; AI as reference tool | AI recommendation, human action | AI initiates action, human can intercept | AI takes action; intervention requires explicit override |
-| **Regulatory scope** | No specific regulatory requirement | General data protection requirements | Sector-specific regulations (financial services, healthcare, insurance) | EU AI Act high-risk category or equivalent national law |
+| **How much does it decide alone?** | Background work, no direct effect on a decision | Gives input. A person decides | Recommends, and people nearly always follow | Decides, and nobody checks |
+| **What data does it use?** | Public or synthetic data | Internal or pseudonymized data | Personal data, customer behavior, transactions | Highly sensitive data: financial records, health, biometric data |
+| **Which rules apply?** | None | It supports a regulated process from a distance | General supervision, data protection law | EU AI Act high-risk, model risk rules for banks, laws against discrimination |
+| **Can a mistake be undone?** | Easily | With some effort, little harm done | Yes, but customers or the business feel it | No, or only at great cost |
+| **How far does it reach?** | Fewer than 1,000 customers and less than $1M | More than 1,000 customers or $1M | More than 10,000 customers or $10M | More than 100,000 customers or $100M |
 
-### Tier Assignment
+**Three kinds of system need a few questions more:** those that [write, summarize or talk](https://github.com/sunilp/ai-governance-framework/blob/main/framework/risk-classification/genai-risk-matrix.md), those that [make or read pictures, sound or video](https://github.com/sunilp/ai-governance-framework/blob/main/framework/risk-classification/multimodal-risk-matrix.md), and [agents](https://github.com/sunilp/ai-governance-framework/blob/main/framework/risk-classification/agentic-ai-risk.md). The framework has them. They ask what a wrong answer can do, whether the system can be tricked, and how much you depend on the supplier. The higher of the two results counts.
 
-| Aggregate Score | Risk Tier | Required Controls |
+### Exceptions That Only Go Up
+
+**Always critical, whatever the answers say:**
+
+- It decides or directly influences who gets credit or insurance and at what price, who gets a job, or who is stopped by checks for money laundering and sanctions.
+- It sends customers content that no person has read.
+- It is an agent that may change live systems, move money, contact customers or change who has access.
+- It recognizes or sorts people by their body or voice, can imitate a real person, or works with medical images.
+- It sends personal data of customers to an outside language model, and one of the four safeguards on the form is missing.
+
+**At least high:** every agent that uses tools, even one that only reads.
+
+The full list is in the [framework](https://github.com/sunilp/ai-governance-framework/blob/main/framework/risk-classification/genai-risk-matrix.md#tier-override-rules). The approver may raise a level, with a written reason. Nobody may lower it.
+
+### What Each Level Means
+
+| Level | Who Confirms the Level | Who Signs the Release | What It Needs |
+|---|---|---|---|
+| Low | Team lead | Team lead | Short documentation, a yearly self-check |
+| Medium | Team lead | Team lead and business owner | Review by colleagues, automatic monitoring, a yearly review |
+| High | Independent risk function | CAIO and head of the business unit | Validation by the independent risk function in reduced scope, weekly look at the numbers, review twice a year |
+| Critical | Risk committee | Risk committee and CISO, plus the data protection officer if personal data is involved | Full validation by model risk management, which also checks the level, daily monitoring, review every quarter, report to the board |
+
+Answer the questions again at every review, and whenever the model, the supplier, the instructions, the purpose, the data, the freedom to act or the rules change.
+
+### Worked Example: A Sheet That Changed the Plan
+
+An insurer plans a system that sorts incoming claims for car damage by severity and sends them to the right team. Claims below $5,000 are to be paid automatically. The company and the numbers are invented.
+
+| Question | Answer | Why |
 |---|---|---|
-| 4–6 | Tier 1: Standard | Standard data handling, documented use case, owner assigned |
-| 7–10 | Tier 2: Enhanced | Tier 1 plus: monitoring dashboard, defined metrics, quarterly review |
-| 11–13 | Tier 3: Senior Approval + Audit | Tier 2 plus: CAIO sign-off, CISO review, documented audit trail, annual external review |
-| 14–16 | Tier 4: Board Oversight | Tier 3 plus: board-level reporting, external audit before production, legal opinion |
+| How much does it decide alone? | Critical | Below $5,000 it pays, and nobody checks |
+| What data does it use? | High | Names and details of the insured |
+| Which rules apply? | High | Insurance supervision and data protection law. Not high-risk under the EU AI Act |
+| Can a mistake be undone? | High | Money can be claimed back, but customers feel it |
+| How far does it reach? | High | About 35,000 customers and $60M in claims a year |
+| **Level** | **Critical** | One critical answer is enough |
 
-### Worked Example: Claims Triage Automation
+**What the $5,000 limit does, and what it doesn't.** It keeps the damage of a single mistake small. It does not lower the level, because the system still pays without anyone looking.
 
-A proposed system will automatically classify incoming insurance claims by severity and route them to the appropriate adjuster queue. Claims below $5,000 will be auto-approved if they meet defined criteria; claims above $5,000 or outside criteria will always go to a human adjuster.
+**What changed.** The team redesigned the step. The system sorts every claim and prepares the payment, but it can no longer move money. A claims officer checks each one and pays. All five questions were answered again: “how much does it decide alone” went from critical to high, because officers will nearly always follow a prepared payment. The other four stayed high, and no exception applies. So the level is high, and the CAIO and the head of claims sign the release.
 
-| Dimension | Score | Rationale |
-|---|---|---|
-| Data sensitivity | 3 | Processes personal data (policyholder identity, incident details); not sensitive categories |
-| Decision impact | 3 | Auto-approval for low-value claims; human ratification for all others |
-| Autonomy level | 3 | Auto-approves within defined bounds; human adjuster reviews everything above threshold |
-| Regulatory scope | 3 | Insurance sector regulations apply; not EU AI Act high-risk category under current guidance |
-| **Total** | **12** | **Tier 3: Senior Approval + Audit** |
-
-**Why this lands at Tier 3 and not Tier 4:** the $5,000 ceiling is what holds the autonomy score at 3. The system acts on its own only inside a bounded, pre-approved envelope, and every claim outside that envelope goes to a human adjuster. Raise the ceiling, or drop the human backstop above it, and autonomy scores 4 and decision impact scores 4. The total reaches 14 and the system moves into Tier 4 board oversight. The threshold is a governance control, not a product setting, and it should be changed through the same approval path that set it.
-
-**Outcome:** CAIO and CISO sign-off required before pilot launch. Annual external audit required as a condition of continued production operation. Monitoring dashboard must be operational on day one of pilot.
+If somebody later wants the automatic payment back, the system is critical again. Then the risk committee and the CISO sign, and the data protection officer too, because claims are full of personal data.
 
 [Download template](templates/risk-classification-worksheet.md)
 
@@ -257,14 +288,14 @@ A proposed system will automatically classify incoming insurance claims by sever
 
 ## Before/After Program Redesign
 
-The table below contrasts the structural patterns of ad-hoc AI programs with the patterns of a mature AI operating model. This is not one organization's story. It is the consistent delta observed when programs move from reactive to structured.
+The table below contrasts the structural patterns of ad-hoc AI programs with the patterns of a mature AI operating model. This is not one organization's story. It shows what changes when a program moves from reactive to structured.
 
 | Dimension | Before: Ad-Hoc AI | After: Structured Operating Model |
 |---|---|---|
 | **Team Structure** | Data scientists embedded in business units, no central function, no shared standards, duplicated capability across teams | Hub with central governance, standards, and shared infrastructure; spokes with qualified practitioners in major business units; clear lines of escalation |
-| **Decision Rights** | Use case approvals handled informally by local IT or business unit management; no threshold-based escalation; governance discovered after deployment, if at all | Defined intake process; risk tier determines approval authority; CAIO has program-level authority; board ratifies policy, not individual decisions |
+| **Decision Rights** | Use case approvals handled informally by local IT or business unit management; no threshold-based escalation; governance discovered after deployment, if at all | Defined intake process; the risk level decides who signs; the CAIO runs the program; the board approves the policy and the largest investments |
 | **Governance Process** | Post-hoc review when incidents occur; risk assessment ad-hoc and inconsistent; no model inventory; regulatory compliance handled by legal as one-off requests | Pre-deployment risk classification at intake; living model inventory with governance coverage tracked; regulatory obligations mapped to use cases; quarterly governance review |
 | **Measurement** | Activity metrics (models deployed, users trained); projected savings cited in board updates; no finance sign-off; no baseline documentation; actuals rarely measured | Three-layer measurement (activity, outcome, value); finance sign-off on all value claims; documented baselines before pilots launch; actuals and projections reported separately |
-| **Incident Handling** | No defined escalation path; incidents surfaced by business unit to IT without standard classification; post-mortems inconsistent; no cross-program learning | Classified incident taxonomy (model, data, process, governance); defined escalation by tier; post-mortem format standardized; findings fed back into governance policy |
+| **Incident Handling** | No defined escalation path; incidents surfaced by business unit to IT without standard classification; post-mortems inconsistent; no cross-program learning | Classified incident taxonomy (model, data, process, governance); defined escalation by severity; post-mortem format standardized; findings fed back into governance policy |
 | **Portfolio Management** | No portfolio view; each use case self-reported by its sponsor; redundant initiatives not visible; no mechanism to exit failed use cases | Quarterly portfolio review against strategic alignment, value delivered, and governance compliance; consolidation and exit decisions made at program level; no exceptions to exit criteria |
 | **Regulatory Posture** | Regulatory requirements identified reactively; legal engaged when problems arise; no mapping of obligations to specific use cases; single-jurisdiction thinking | Regulatory horizon scanning embedded in governance calendar; obligations mapped to use cases by jurisdiction; attestation readiness maintained continuously; multi-jurisdiction programs flagged at intake |

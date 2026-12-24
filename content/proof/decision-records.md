@@ -7,7 +7,7 @@ group: proof
 order: 2
 dek: "Five ADR templates for the choices that shape an AI program: operating model, governance build or buy, agent authorization, measurement, and shadow AI response."
 summary:
-  decide: Decide, and record with context and alternatives, the operating model, how governance is sourced, agent authorization tiers, the measurement standard and the shadow AI response.
+  decide: Decide, and record with context and alternatives, the operating model, how governance is sourced, what an agent may do and who signs, the measurement standard and the shadow AI response.
   cost: "Without a record, each unit decides alone: duplicated cost, inconsistent quality, unmanaged risk, and rationale that leaves with the people who held it."
   metric: "Decisions that survive personnel changes, and review dates kept: annual for operating model, semi-annual for governance and shadow AI, quarterly for agent authorization."
 ---
@@ -15,7 +15,7 @@ summary:
 
 Architecture Decision Records (ADRs) are a structured format for documenting significant decisions, the context that drove them, and the consequences that followed. In AI transformation, ADRs serve a dual purpose: they force rigor in the decision-making process and they create an institutional record that survives personnel changes.
 
-These templates are designed for AI transformation decisions specifically. Adapt the fields to your organization's existing ADR format if one exists.
+Each record fits on one page: what you decided, why, what you rejected, and when you look at it again. These templates are designed for AI transformation decisions specifically. Adapt the fields to your organization's existing ADR format if one exists.
 
 For operational executive templates (board memos, scorecards, inventories), see [Decision Artifacts](decision-artifacts.md).
 
@@ -65,7 +65,7 @@ The hub-and-spoke model is appropriate for most large enterprises because it bal
 - Standards must be clear enough for spokes to operate independently. Ambiguous standards produce inconsistent outcomes at the spoke level.
 
 **If federated:**
-- Risk aggregation is the primary concern. Individual units may make locally reasonable decisions that create systemic risk. A minimum viable governance layer at the center is required even in federated models.
+- Risk aggregation is the primary concern. Individual units may make locally reasonable decisions that create systemic risk. Even then, keep one set of rules, one independent risk function and one list of all AI systems for the whole company.
 
 ### Alternatives Considered
 
@@ -87,7 +87,7 @@ The hub-and-spoke model is appropriate for most large enterprises because it bal
 
 Deploying generative AI in enterprise contexts without a governance framework creates legal, reputational, and operational risk. Governance frameworks can be built internally, purchased from vendors, or constructed as a hybrid. Each approach has different capability, cost, and velocity implications.
 
-The governance framework must address: use case intake and classification, risk assessment methodology, approval authority at each risk tier, monitoring and incident response, and employee obligations.
+The governance framework must address: use case intake and classification, risk assessment methodology, who approves at each level of risk, monitoring and incident response, and employee obligations.
 
 ### Decision
 
@@ -98,7 +98,7 @@ The governance framework must address: use case intake and classification, risk 
 **Build:**
 - Full control over framework design and evolution
 - Requires significant internal expertise to design well
-- Takes 3 to 6 months to reach operational state
+- A first version takes about three months. You do not have to start from zero: the [AI Governance Framework](https://github.com/sunilp/ai-governance-framework) is open and free to use
 - No external dependency for framework updates as regulations change
 - Appropriate when the organization has strong existing risk governance capability and the AI program is large enough to justify the investment
 
@@ -148,21 +148,21 @@ An authorization model defines: who can approve agent deployments, what actions 
 
 ### Rationale
 
-Three authorization tiers are typical:
+Three kinds of agent are typical. The kind says what the agent may do. The level of risk says who signs. In the open [AI Governance Framework](https://github.com/sunilp/ai-governance-framework/blob/main/framework/llm-lifecycle/agent-identity-and-tool-governance.md#how-it-fits-the-workflow), every agent that uses tools counts as high risk at least.
 
-**Tier 1: Read-only agents.** Agents that retrieve and synthesize information but take no external actions. Lowest risk. Can be authorized by business unit AI lead within hub-and-spoke governance.
+**It reads.** The agent finds and summarizes information and changes nothing. High risk at least, because it can still see and pass on what it should not. The CAIO signs, and so does the head of the business unit.
 
-**Tier 2: Bounded-action agents.** Agents that take defined, reversible actions within explicit boundaries (e.g., update a CRM field, schedule a meeting, send an internal notification). Moderate risk. Require CAIO-level approval and defined rollback procedures.
+**It prepares.** The agent drafts a reply, a booking or a change. A person checks it and carries it out. High risk at least, the same two signatures, and a tested way back. If a reply goes to a customer and no person has read it, the system is critical, even when a fixed program sends it.
 
-**Tier 3: High-impact agents.** Agents that take external actions with financial, legal, or reputational consequences (e.g., send customer communications, execute transactions, modify production systems). Highest risk. Require executive sponsor and CISO approval, continuous monitoring, and human-in-the-loop at defined checkpoints.
+**It acts.** The agent changes live systems, moves money, contacts customers or changes who has access. A single field in the customer database is enough. Critical risk: the risk committee signs, and so does the CISO. If personal data is involved, the data protection officer signs too. What cannot be undone, or could do serious harm, waits for a person every time.
 
-These authorization tiers describe action scope only. They are a different scale from the four risk tiers in the [risk classification worksheet](decision-artifacts.md), which score a use case across data sensitivity, decision impact, autonomy, and regulatory exposure. A system can be a Tier 2 agent and a Tier 3 risk. Say which scale you mean whenever a tier appears in an approval document.
+High is the lowest level for an agent. The [risk sheet](decision-artifacts.md#risk-classification-worksheet) sets the final one. If it says critical, the critical signatures apply, also for an agent that only reads or prepares. [Decision Rights](../operating-model/decision-rights.md#deployment-authorization) shows who signs at each level.
 
 ### Consequences
 
 An authorization model that is too restrictive will cause business units to deploy agents outside the framework (shadow AI). An authorization model that is too permissive will result in agent incidents that damage confidence in the entire AI program.
 
-All agent deployments must include: defined trust boundaries (what the agent can and cannot access), an escalation protocol for situations the agent cannot handle, a human override mechanism, and monitoring for anomalous behavior.
+All agent deployments must include: defined trust boundaries (what the agent can and cannot access), an escalation protocol for situations the agent cannot handle, a stop that the operator on call, the incident lead and the system owner can each use without asking, and monitoring for anomalous behavior. The stop takes effect within 15 minutes. It is tested every quarter, and after every change to how the agent runs or signs in.
 
 ### Alternatives Considered
 
@@ -194,13 +194,13 @@ The framework must define: the three measurement layers (activity, outcome, valu
 
 ### Rationale
 
-The measurement framework must balance rigor with practicality. Academic-grade attribution methodology is often impractical in operational contexts. The framework should define the minimum acceptable methodology for each use case tier, with more rigorous requirements for higher-value and higher-risk deployments.
+The measurement framework must balance rigor with practicality. Academic-grade attribution methodology is often impractical in operational contexts. The framework should define the minimum acceptable methodology for each kind of use case, with more rigorous requirements for higher-value and higher-risk deployments.
 
 **Key design decisions within the framework:**
 
 **Baseline documentation standard:** What constitutes an acceptable baseline? Minimum: a documented metric, a data source, a time period, and a sign-off from the business owner and a finance partner.
 
-**Attribution methodology by use case tier:** Low-value use cases can use pre/post comparison with documented confound acknowledgment. High-value use cases require controlled comparison or matched cohort analysis.
+**Attribution methodology by value and risk of the use case:** Low-value use cases can use pre/post comparison with documented confound acknowledgment. High-value use cases require controlled comparison or matched cohort analysis.
 
 **Measurement period:** How long before results are considered valid? Recommendation: minimum 90 days for operational use cases, 6 months for strategic use cases.
 
@@ -230,7 +230,7 @@ A measurement framework without enforcement is decorative. Designate a measureme
 
 ### Context
 
-Shadow AI is the use of AI tools by employees outside of approved organizational channels. It is universal. Every enterprise with AI-capable employees has shadow AI. The question is not whether shadow AI exists. It is what the organization's response to it is.
+Shadow AI is the use of AI tools by employees outside of approved organizational channels. Assume that you have it: 69% of organizations suspect or have evidence that their employees use prohibited public GenAI tools (Gartner, 2025). The question is how you respond.
 
 Response options exist on a spectrum from prohibition to permissive. Pure prohibition is ineffective: AI tools are freely available, and employees motivated to use them will use them regardless of policy. Pure permissiveness abandons governance entirely and creates unacceptable data and liability exposure.
 
@@ -240,7 +240,7 @@ Response options exist on a spectrum from prohibition to permissive. Pure prohib
 
 ### Rationale
 
-Three viable response strategies exist:
+Whatever you choose, one step comes first: find out which data went into these tools, and contain the harm. After that, three strategies are possible:
 
 **Managed tolerance:** Establish a clear policy that distinguishes between acceptable and unacceptable shadow AI use. Personal productivity tools used on non-sensitive tasks in personal accounts: tolerated. Sensitive data processed through consumer AI tools: prohibited. Pair the policy with a fast-track intake process so employees can get approved alternatives quickly.
 
