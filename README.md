@@ -29,7 +29,7 @@ Deploys to GitHub Pages from `main` via `.github/workflows/deploy.yml`.
 
 ## Content rules
 
-Plain voice, no em dashes, no unsourced numbers, no employer names. Structure-only rule: nothing from the author's book manuscript appears on the site before publication; the seven discipline names are the only shared structure. `scripts/check-no-book.sh` runs on every build.
+Plain voice, no em dashes, no unsourced numbers, no employer names. Nothing unpublished goes on the site. `scripts/check-no-book.sh` runs on every build.
 
 ## Design
 

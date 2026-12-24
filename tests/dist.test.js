@@ -12,14 +12,14 @@ test('dist has no retired assets, no book material, no em dashes; internal links
   const html = walk(DIST).filter(f => f.endsWith('.html'));
   assert.ok(html.length > 50, 'expected 50+ html files');
   const retired = /obsidian\.css|focus\.css|particles\.js|atmosphere\.js|engagement\.js|fuse\.min\.js|showcase\.css/;
-  const book = /Apress|forthcoming (book|title|with|from)|CXO Playbook|ARAA|Beachhead|Absorption Pyramid|Complexity Appropriateness|Strategic Congruence|Corporate Immune|Product-System Gap|Smallest Governable|Five Voices|Time to Takeoff|Moment Matrix/;
+  const book = /forthcoming (book|title|with|from)/, { has } = require('../scripts/private-words.js');
   const broken = [];
   for (const f of html) {
     const s = fs.readFileSync(f, 'utf-8');
     assert.ok(!retired.test(s), `retired asset in ${f}`);
     assert.ok(!book.test(s), `book term in ${f}`);
     assert.ok(!s.includes('—'), `em dash in ${f}`);
-    assert.ok(!/deutsche bank/i.test(s), `employer name in ${f}`);
+    assert.ok(!has(s, ['book', 'always']), `private word in ${f}`);
     for (const m of s.matchAll(/(?:href|src)="\/enterprise-ai\/([^"#?]*)"/g)) {
       const p = m[1];
       if (/\.(css|js|png|svg|ico|txt|json|xml|webp|woff2?|md|pdf)$/.test(p)) { if (!fs.existsSync(path.join(DIST, p))) broken.push(`${path.relative(DIST, f)} -> ${p}`); continue; }

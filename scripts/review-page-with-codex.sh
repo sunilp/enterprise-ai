@@ -22,7 +22,7 @@ Voice rules (violations are defects):
 - Strategist voice, not developer voice. No "I built X".
 - No employer name. The author works at a global bank; if a specific bank is named, flag it.
 - No invented or unsourced numbers. Every statistic needs an inline attribution (firm and year). Flag any number without one, any attribution that looks wrong, and any two numbers that contradict each other.
-- The site must not contain material from the author's unpublished book manuscript. You cannot see the manuscript; flag only copy that references a book, chapters, a publisher, or says "forthcoming".
+- Flag copy that references a book, chapters, a publisher, or says "forthcoming".
 
 Audience: time-poor executives who own budgets, risk, and outcomes. They reward clarity, judgement, and concreteness; they dislike jargon, vendor language, and lists that could apply to anything.
 
