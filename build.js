@@ -336,7 +336,7 @@ function findMarkdownFiles(dir) {
 
 // ─── Navigation Builder ────────────────────────────────────────────────────
 
-// The spine: seven disciplines (names are the book's structure; questions are the site's own wording)
+// The spine: seven disciplines, each with its question
 const DISCIPLINES = [
   { key: 'diagnose', number: 1, name: 'Diagnose', question: 'Where is the AI program actually stuck, and why?' },
   { key: 'prepare',  number: 2, name: 'Prepare',  question: 'Which foundations have to be in place before scale?' },
