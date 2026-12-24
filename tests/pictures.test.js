@@ -556,6 +556,7 @@ test('the forms and the framework page follow the stages, the guidance and the c
   assert.deepEqual(list(form('phase-gate-review-template'), /^\*\*Phase completing:\*\* _\[(.+)\]_$/m), stages);
   assert.deepEqual(list(form('phase-gate-review-template'), /^\*\*Phase entering \(if approved\):\*\* _\[(.+)\]_$/m), [...stages.slice(1), 'N/A']);
   assert.deepEqual(list(form('board-memo-template'), /_\[(Discovery \/ [^\]]+)\]_/), [...stages, 'Paused']);
+  assert.match(at('content/measurement/board-reporting.md'), new RegExp(`How many are in ${stages.join(', ')} \\|`, 'i'));
   for (const f of fs.readdirSync(path.join(ROOT, 'static', 'proof', 'templates'))) assert.doesNotMatch(at(`static/proof/templates/${f}`), /SR 11-7/, `${f}: SR 26-2 has replaced it`);
   assert.match(at('content/proof/case-studies.md'), /decision-making quality improved by 22%/); assert.match(at('content/framework.md'), /22% improvement in decision-making quality \(an illustrative figure\)/, 'the case studies are composites');
 });
