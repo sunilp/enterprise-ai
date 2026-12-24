@@ -37,7 +37,7 @@ _List all active AI initiatives. Use RAG status (Red / Amber / Green) to signal 
 
 | Initiative | Business Owner | Phase | Risk Level | Spend to Date | Budget | Value So Far, or an Early Sign | RAG Status | Primary Blocker |
 |---|---|---|---|---|---|---|---|---|
-| _[Initiative name]_ | _[Name / Function]_ | _[Discovery / Pilot / Scaling / Production / Paused]_ | _[Low / Medium / High / Critical]_ | _[$]_ | _[$]_ | _[$ signed by finance, or what you see first]_ | _[R/A/G]_ | _[One sentence or "None"]_ |
+| _[Initiative name]_ | _[Name / Function]_ | _[Discovery / POC / Pilot / Production / Scale / Paused]_ | _[Low / Medium / High / Critical]_ | _[$]_ | _[$]_ | _[$ signed by finance, or what you see first]_ | _[R/A/G]_ | _[One sentence or "None"]_ |
 | | | | | | | | | |
 | | | | | | | | | |
 | **Total** | | | | | | | | |
