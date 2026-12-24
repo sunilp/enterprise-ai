@@ -106,7 +106,7 @@ Use this checklist before deploying any agentic AI system, in addition to the pr
 
 - [ ] The agent's action scope is explicitly documented: what can the agent do, what can it not do, and what are the hard limits?
 - [ ] Trust boundaries are defined and technically enforced: which systems, data stores, and external services can the agent access?
-- [ ] Everything that cannot be undone, or could do serious harm, waits for a person. For the rest, a limit is built in: how much, how often and at what cost
+- [ ] Everything that cannot be undone, or could do serious harm, waits for a person. For the rest, a limit is built in: how much, and how often. Every agent has a budget that it cannot exceed
 - [ ] An escalation protocol exists for situations the agent cannot handle: what triggers escalation, how is it surfaced, and who responds?
 - [ ] The stop has been tried: the operator on call, the incident lead and the system owner can each stop the agent without asking first. It stands still within 15 minutes. The test is repeated every quarter and after every change to how the agent runs or signs in, and it shows that waiting jobs stop too and that the old credentials no longer work
 - [ ] Anomaly monitoring is configured to detect agent behavior outside expected parameters
