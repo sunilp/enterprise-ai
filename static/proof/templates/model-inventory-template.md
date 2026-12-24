@@ -52,7 +52,7 @@ Where the model runs. Values: `Production`, `Staging`, `Pilot`, `Development`, `
 `Low`, `Medium`, `High` or `Critical`. Take it from the Risk Classification Worksheet: the worst answer sets the level, and some uses are critical whatever the answers say.
 
 **Regulatory Exposure**
-List applicable regulations or frameworks. Examples: `EU AI Act (High-Risk)`, `SR 11-7`, `GDPR`, `FCA`, `HIPAA`, `None`. Record "None" explicitly rather than leaving blank.
+List applicable regulations or frameworks. Examples: `EU AI Act (High-Risk)`, `SR 26-2`, `GDPR`, `FCA`, `HIPAA`, `None`. Record "None" explicitly rather than leaving blank.
 
 **Data Classification**
 The sensitivity classification of data the model processes. Align to your data classification policy. Common values: `Public`, `Internal`, `Confidential`, `Restricted`.

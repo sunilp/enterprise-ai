@@ -108,7 +108,7 @@ AI rarely replaces a whole role. It reshapes the composition of work within role
 - Middle management equipped to supervise AI-augmented workflows, not just human workflows
 - Workforce planning that answers: "What should humans do with the time AI saves?" before deployment, not after
 
-**The cost of skipping this:** AI that works technically but is rejected operationally. The manufacturing case study in this playbook illustrates this precisely: 22% improvement in decision-making quality, zero balance sheet impact, because no one designed the new workflow.
+**The cost of skipping this:** AI that works technically but is rejected operationally. The manufacturing case study in this playbook illustrates this precisely: 22% improvement in decision-making quality (an illustrative figure), zero balance sheet impact, because no one designed the new workflow.
 
 **Key metric:** Percentage of AI-affected roles with documented transition plans. Below 50% means workforce impact is unmanaged.
 

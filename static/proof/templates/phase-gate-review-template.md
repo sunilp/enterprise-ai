@@ -1,8 +1,8 @@
 # Phase-Gate Review -- Template
 
 **Project:** _[Project or initiative name]_
-**Phase completing:** _[Discovery / Pilot / Scale / Production]_
-**Phase entering (if approved):** _[Pilot / Scale / Production / N/A]_
+**Phase completing:** _[Discovery / POC / Pilot / Production / Scale]_
+**Phase entering (if approved):** _[POC / Pilot / Production / Scale / N/A]_
 **Risk level:** _[Low / Medium / High / Critical]_
 **Review date:** _[Date]_
 **Review chair:** _[Name, Role]_

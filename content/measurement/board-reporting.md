@@ -46,7 +46,7 @@ Show the current state of the AI initiative portfolio in a single view.
 
 | Metric | Description |
 |---|---|
-| Initiatives by stage | How many are in discovery, pilot, scaling, production |
+| Initiatives by stage | How many are in discovery, POC, pilot, production, scale |
 | Investment to date | Cumulative spend by initiative or category |
 | Spend vs. budget | Actual spend against budget, large overruns and the latest forecast |
 | Investment vs. return | Side-by-side of spend and realized value by cohort |

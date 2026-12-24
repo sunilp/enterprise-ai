@@ -547,3 +547,16 @@ test('the framework page and the Proof pages grade, sign, order and add up as th
   assert.deepEqual([...raw('framework').match(/<ol class="four even">[\s\S]*?<\/ol>/)[0].matchAll(/<b>(\w+)<\/b>/g)].map(m => m[1]), tool); assert.deepEqual([...md('framework').matchAll(/^### Stage \d: (\w+)/gm)].map(m => m[1]), tool);
   for (const at of told()) assert.doesNotMatch(fs.readFileSync(path.join(DIST, at, 'index.html'), 'utf-8'), /class="(?:[^"]* )?interactive-mount[^"]*"[^>]*>\s*<\/div>/, `${at}: an empty place for a drawing`);
 });
+
+test('the forms and the framework page follow the stages, the guidance and the case study they borrow from', () => {
+  const at = p => fs.readFileSync(path.join(ROOT, p), 'utf-8'), form = n => at(`static/proof/templates/${n}.md`);
+  const stages = [...at('content/portfolio/pilot-to-production.md').matchAll(/^### Stage \d: (.+)$/gm)].map(m => m[1].trim().replace('Proof of Concept', 'POC'));
+  assert.deepEqual(stages, ['Discovery', 'POC', 'Pilot', 'Production', 'Scale']);
+  const list = (text, start) => { const m = text.match(start); assert.ok(m, `no list of stages after ${start}`); return m[1].split(' / '); };
+  assert.deepEqual(list(form('phase-gate-review-template'), /^\*\*Phase completing:\*\* _\[(.+)\]_$/m), stages);
+  assert.deepEqual(list(form('phase-gate-review-template'), /^\*\*Phase entering \(if approved\):\*\* _\[(.+)\]_$/m), [...stages.slice(1), 'N/A']);
+  assert.deepEqual(list(form('board-memo-template'), /_\[(Discovery \/ [^\]]+)\]_/), [...stages, 'Paused']);
+  assert.match(at('content/measurement/board-reporting.md'), new RegExp(`How many are in ${stages.join(', ')} \\|`, 'i'));
+  for (const f of fs.readdirSync(path.join(ROOT, 'static', 'proof', 'templates'))) assert.doesNotMatch(at(`static/proof/templates/${f}`), /SR 11-7/, `${f}: SR 26-2 has replaced it`);
+  assert.match(at('content/proof/case-studies.md'), /decision-making quality improved by 22%/); assert.match(at('content/framework.md'), /22% improvement in decision-making quality \(an illustrative figure\)/, 'the case studies are composites');
+});
